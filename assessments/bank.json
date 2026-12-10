@@ -1,0 +1,843 @@
+{
+  "format": "academy-bank",
+  "version": 1,
+  "questions": [
+    {
+      "id": "q-estimand-01",
+      "type": "single",
+      "prompt": "The director asks: \"If we opened the training track to everyone registered next year, how much would employment rise across the whole intake?\" Which kind of effect is that?",
+      "options": [
+        "The effect on the seekers who took the training",
+        "The average effect over all registered seekers",
+        "The effect for seekers at a need score of 60",
+        "The difference between trained and untrained seekers this year"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The population is everyone registered, so the request asks for the average effect over all of them (ATE).",
+      "misconceptions": [
+        "Answers for the current takers, who differ from the whole intake",
+        "",
+        "Takes the eligibility line for the population of a question about everyone",
+        "Reads the observed difference as the effect, ignoring who chose training"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day1",
+      "session": 1,
+      "slide": "three-requests",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-estimand-02",
+      "type": "single",
+      "prompt": "A draft estimand reads: \"the effect of training on employment, as a difference in shares.\" Which part is missing that most changes the number?",
+      "options": [
+        "The software used to estimate it",
+        "The sample size",
+        "The time by which employment is measured",
+        "The name of the analyst"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Employment within 3 months and within 12 months are different outcomes; the time is part of the estimand and changes its value.",
+      "misconceptions": [
+        "Confuses the estimator with the estimand",
+        "Confuses precision with the quantity being estimated",
+        "",
+        "Treats the author as part of the question"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day1",
+      "session": 1,
+      "slide": "five-parts",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-graph-01",
+      "type": "single",
+      "prompt": "In the graph, prior wage points to both training and employment. With nothing adjusted, what does the path trained ← prior_wage → employed_12m do?",
+      "options": [
+        "It carries association that is not the effect of training",
+        "It carries part of the effect of training",
+        "It is blocked because prior wage is a collider",
+        "It is irrelevant because prior wage is measured before training"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "It is a fork: an open backdoor path through a common cause, so it adds non-causal association until prior wage is adjusted for.",
+      "misconceptions": [
+        "",
+        "Thinks any path to the outcome carries the effect, whatever the arrow directions",
+        "Mistakes a fork for a collider",
+        "Believes timing alone removes confounding"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day1",
+      "session": 2,
+      "slide": "three-junctions",
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-adjust-01",
+      "type": "single",
+      "prompt": "An analyst adds \"number of interviews in the six months after registration\" to the training model, saying it predicts employment strongly. What does that do to the estimate of the training effect?",
+      "options": [
+        "Nothing, because more predictors only shrink the standard error",
+        "It removes confounding by motivation",
+        "It opens a backdoor path through the need score",
+        "It removes the part of the effect that runs through interviews"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Interviews are caused by training and lead to employment: a mediator. Adjusting for it estimates only the effect that does not pass through interviews (Lab 1.4: 6.4 points against 11.7).",
+      "misconceptions": [
+        "Assumes adding a predictor is always harmless",
+        "Treats a post-treatment variable as a proxy for a confounder",
+        "Confuses the mediator with the collider of the covariates",
+        ""
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day1",
+      "session": 3,
+      "slide": "bad-controls",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-adjust-02",
+      "type": "single",
+      "prompt": "In the subsidy graph, unemployment_before and employer_base both point to the subsidy and to placement, and region_budget points only to the subsidy. Which set is a minimal valid adjustment set?",
+      "options": [
+        "{region_budget}",
+        "{unemployment_before, employer_base}",
+        "{unemployment_before, employer_base, region_budget, subsidised_hires}",
+        "{subsidised_hires, media_coverage}"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The two common causes block both backdoor paths; region_budget is an instrument, subsidised_hires a mediator and media_coverage a collider.",
+      "misconceptions": [
+        "Adjusts for a cause of treatment only, leaving the common causes open",
+        "",
+        "Adds an instrument and a mediator to a valid set, which is no longer minimal or valid",
+        "Picks variables measured after the subsidy"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day1",
+      "session": 3,
+      "slide": "minimal-sets",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-naive-01",
+      "type": "single",
+      "prompt": "On the Fund's records, four estimates of the training effect are: naive -4.2, adjusted for six covariates 11.7, adjusted plus interviews 6.4, responders only 4.5 points. The truth is 10.2. Which reading is right?",
+      "options": [
+        "The naive estimate is closest to the truth because it makes no assumptions",
+        "Responders give the best estimate because their data are complete",
+        "The covariate-adjusted estimate is closest; the other two adjustments add bias",
+        "All four are equally valid views of the effect"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Only the six covariates block the backdoor paths without touching a mediator or a collider, and that estimate is 1.5 points from the truth.",
+      "misconceptions": [
+        "Believes making no adjustment means making no assumption",
+        "Takes complete records for unbiased ones, ignoring the collider",
+        "",
+        "Treats estimates that answer different questions, or none, as equally valid"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day1",
+      "session": 4,
+      "slide": "records-four-estimates",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-propensity-01",
+      "type": "single",
+      "prompt": "Two propensity models for the training track: model A has the six covariates of set B; model B adds the need score and reaches a much higher area under the ROC curve. Which should the analysis use?",
+      "options": [
+        "Model B, because it predicts training better",
+        "Model A, because the need score adds no bias reduction and sharpens scores towards 0 and 1",
+        "Model B, because the need score is the Fund's own targeting rule",
+        "Either, because the effect estimate does not depend on the propensity model"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The need score reaches employment only through the offer and training, so it is an instrument: it worsens overlap and adds variance without removing bias.",
+      "misconceptions": [
+        "Judges a propensity model by prediction instead of balance",
+        "",
+        "Treats the strongest cause of treatment as a confounder",
+        "Assumes any reasonable propensity model gives the same estimate"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day2",
+      "session": 1,
+      "slide": "ps-model-choices",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-overlap-01",
+      "type": "single",
+      "prompt": "Among seekers with a prior wage above 15,000 riyals, 27 of 2,716 took the training. What does that mean for an estimate of the average effect over the whole intake?",
+      "options": [
+        "The effect for well-paid seekers rests on 27 trainees or on the model's extrapolation",
+        "Well-paid seekers can be dropped without changing the estimand",
+        "The effect for well-paid seekers must be zero",
+        "The covariates are not balanced, so the propensity model is misspecified"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Positivity almost fails for them: with so few trained counterparts, their effect is extrapolated, and an average over the intake leans on a handful of heavily weighted trainees.",
+      "misconceptions": [
+        "",
+        "Thinks dropping a group leaves the question unchanged",
+        "Reads rare treatment as evidence of no effect",
+        "Confuses lack of overlap with a modelling error"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day2",
+      "session": 1,
+      "slide": "who-lacks-overlap",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-matching-01",
+      "type": "single",
+      "prompt": "After matching, an analyst reports t-tests of every covariate: all p-values are above 0.05. The standardised mean difference of prior wage is 0.18. Is the matched sample balanced?",
+      "options": [
+        "Yes, because no covariate differs significantly",
+        "Yes, because matching always balances the covariates in the model",
+        "No, because prior wage still differs by more than 0.1 standard deviations",
+        "No, because p-values above 0.05 mean the matching failed"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Balance is judged by the size of the difference, not by a test whose p-value grows as the matched sample shrinks; 0.18 is above the usual 0.1 threshold.",
+      "misconceptions": [
+        "Uses significance tests, which depend on sample size, to judge balance",
+        "Assumes the method guarantees balance without checking",
+        "",
+        "Misreads what a high p-value says"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day2",
+      "session": 2,
+      "slide": "balance-table",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-weighting-01",
+      "type": "single",
+      "prompt": "An IPW estimate of the training effect uses weights up to 1,993; the effective sample size of the 7,567 trained is 370. What is the most useful next step?",
+      "options": [
+        "Report the estimate with its interval, since the sample is large",
+        "Look at overlap and consider trimming, and report whom any trimming removes",
+        "Add more covariates to the propensity model until the weights are smaller",
+        "Switch to the naive difference, which needs no weights"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Huge weights signal poor overlap; trimming or other overlap remedies stabilise the estimate, at the price of a stated change in population.",
+      "misconceptions": [
+        "Trusts the nominal sample size over the effective one",
+        "",
+        "Thinks a richer model cures a lack of counterparts",
+        "Prefers a confounded estimate to an unstable one without seeing it is worse"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day2",
+      "session": 3,
+      "slide": "weights-explode",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-aipw-01",
+      "type": "single",
+      "prompt": "AIPW is computed with a correct propensity model and an outcome model with only sex and region. The weights reach 2,000. The estimate is 18.2 points against a truth of 10.2. Why did double robustness not save it?",
+      "options": [
+        "Because double robustness needs both models to be right",
+        "Because the propensity model must be fitted by machine learning",
+        "Because AIPW only estimates the effect on the trained",
+        "Because the correction term divides by tiny scores, so poor overlap makes it unstable"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "With the outcome model wrong, the estimate relies on the weighted residual correction, which inherits the instability of extreme weights.",
+      "misconceptions": [
+        "Misstates the property: one correct model is enough in principle",
+        "Thinks the fitting method, not overlap, is the issue",
+        "Confuses the estimand of AIPW here, which is the ATE",
+        ""
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day2",
+      "session": 4,
+      "slide": "break-a-model",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-did-01",
+      "type": "single",
+      "prompt": "Before 2021, Hadba and Sidr averaged 34.3% placement and the never-treated regions 33.4%; after, 42.9% and 37.8%. What is the difference-in-differences estimate?",
+      "options": [
+        "5.1 points",
+        "8.6 points",
+        "0.9 points",
+        "4.2 points"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The change in the adopters (8.6) minus the change in the never-treated (4.4) is 4.2 points; the 0.9-point gap before is removed.",
+      "misconceptions": [
+        "Compares levels after adoption and keeps the old gap",
+        "Takes the adopters' change alone and counts the national recovery as effect",
+        "Reports the pre-period gap, which is what differencing removes",
+        ""
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day3",
+      "session": 1,
+      "slide": "compare-changes",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-did-02",
+      "type": "single",
+      "prompt": "A difference-in-differences regression on five regions over nine years reports a clustered standard error of 0.12. What should the report say about it?",
+      "options": [
+        "It is reliable because there are 45 region-years",
+        "With five clusters the usual clustered error is unreliable; use a method made for few clusters or state the limit",
+        "Clustering is unnecessary because region fixed effects are included",
+        "It should be replaced by the ordinary error, which is smaller"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Cluster-robust formulas need many clusters; with five, they understate uncertainty, so a wild cluster bootstrap, randomisation inference or a plain caveat is needed.",
+      "misconceptions": [
+        "Counts region-years as independent observations",
+        "",
+        "Believes fixed effects remove the correlation of shocks within a region",
+        "Prefers the smaller error without reason"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day3",
+      "session": 1,
+      "slide": "did-regression",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-event-01",
+      "type": "single",
+      "prompt": "In an event study, the 2024 cohort's lead in 2023 is -1.8 points while its other leads are near zero; the subsidy was announced in 2023. Without any correction, what happens to that cohort's estimated effects?",
+      "options": [
+        "They are too large, because the dip lowers the base year",
+        "They are too small, because the dip carries into the post period",
+        "They are unchanged, because leads do not enter post-period estimates",
+        "They cannot be computed"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Post-period effects are differences from the base year g - 1; a dip there makes every later difference larger.",
+      "misconceptions": [
+        "",
+        "Gets the direction of a base-year distortion backwards",
+        "Thinks leads and lags are estimated independently of the base",
+        "Confuses a distorted base with a missing one"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day3",
+      "session": 2,
+      "slide": "anticipation",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-staggered-01",
+      "type": "single",
+      "prompt": "Comparing the 2023 cohort with the 2021 cohort, which adopted earlier, gives 0.0 points; comparing it with the never-treated gives 3.0; the truth is 3.1. What explains the first result?",
+      "options": [
+        "The 2023 cohort had no effect",
+        "The 2021 cohort had a pre-trend",
+        "The 2021 cohort's own effect kept growing after 2023 and was subtracted",
+        "Too few regions in the 2021 cohort"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "An already-treated control is still rising because of its own growing effect; as a control, that rise cancels the later cohort's effect.",
+      "misconceptions": [
+        "Takes a biased comparison at face value",
+        "Blames a pre-trend for what happens after both cohorts adopted",
+        "",
+        "Confuses imprecision with bias"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day3",
+      "session": 3,
+      "slide": "forbidden-comparisons",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-scm-01",
+      "type": "single",
+      "prompt": "A synthetic control for a region uses 20 pre-period quarters. Its pre-period RMSPE is 2.5 points and the gap after the programme averages 2.8 points. What should the analyst conclude?",
+      "options": [
+        "The programme raised the outcome by 2.8 points",
+        "The fit before the programme is too poor for the gap to be read as an effect",
+        "The p-value is 1/13 so the effect is real",
+        "The donor weights should be refitted on the post period"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A gap no larger than the pre-period misfit cannot be told apart from it; a credible synthetic control first tracks the treated unit closely before the change.",
+      "misconceptions": [
+        "Reads a gap without checking the pre-period fit",
+        "",
+        "Quotes a placebo rank that was not computed",
+        "Uses post-period data to build the comparison, which bakes the effect into it"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day3",
+      "session": 4,
+      "slide": "synthetic-fit",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-scm-02",
+      "type": "single",
+      "prompt": "In-space placebos give the treated region the largest post-to-pre RMSPE ratio of 13 regions. Why use the ratio instead of the post-period gap alone?",
+      "options": [
+        "A region that was hard to fit before would show a large gap after without any effect",
+        "The ratio measures the size of the effect in points",
+        "The ratio removes the need for a pre-period",
+        "The ratio corrects for anticipation"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Dividing by the pre-period misfit puts every region on the same footing, so only a gap that is large relative to the fit counts as unusual.",
+      "misconceptions": [
+        "",
+        "Mistakes a test statistic for an effect size",
+        "Thinks a placebo can replace the pre-period fit",
+        "Mixes a panel-design problem into synthetic control"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day3",
+      "session": 4,
+      "slide": "placebos",
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-rd-01",
+      "type": "single",
+      "prompt": "A housing agency gives a rent grant to families scoring 40 or more on a need index. Comparing families just above and just below 40 estimates the effect of the grant for which families?",
+      "options": [
+        "All families who received the grant",
+        "Families with a need score near 40",
+        "Families far below 40 if they were given the grant",
+        "The average family in the register"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A discontinuity compares like with like only at the line, so the estimate speaks for families whose score is close to it.",
+      "misconceptions": [
+        "Reads a local estimate as the effect on all recipients",
+        "",
+        "Extrapolates the effect at the line to families far from it",
+        "Confuses the estimand at the cut-off with a population average"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day4",
+      "session": 1,
+      "slide": "the-line",
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-rd-02",
+      "type": "single",
+      "prompt": "At a cut-off, the share enrolled in a programme jumps by 40 points and earnings jump by 600 riyals a month. Not everyone offered enrols, and some below the line enrol. What is the fuzzy estimate of the effect of enrolling?",
+      "options": [
+        "240 riyals",
+        "600 riyals",
+        "1,500 riyals",
+        "640 riyals"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The fuzzy estimate divides the jump in the outcome by the jump in take-up: 600 / 0.40 = 1,500 riyals, for those whose enrolment followed the offer.",
+      "misconceptions": [
+        "Multiplies by the first stage instead of dividing",
+        "Reports the effect of the offer as the effect of enrolling",
+        "",
+        "Adds the two jumps as if they were in the same units"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day4",
+      "session": 1,
+      "slide": "sharp-and-fuzzy",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-rd-03",
+      "type": "single",
+      "prompt": "The density of an eligibility score jumps at the line, and applicants just above it are older than those just below. Which conclusion is right?",
+      "options": [
+        "The age difference proves the programme changes age",
+        "The design is fine because the outcome is smooth away from the line",
+        "A wider bandwidth removes the problem",
+        "Applicants were sorted across the line, so the jump in the outcome mixes the programme with who was sorted"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Bunching and a jump in a characteristic the programme cannot change both say the two sides are no longer alike, which is the design's only assumption.",
+      "misconceptions": [
+        "Treats a pre-treatment characteristic as an outcome",
+        "Lets a passed placebo cancel a failed check",
+        "Thinks more distant observations dilute sorting away",
+        ""
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day4",
+      "session": 2,
+      "slide": "covariate-jumps",
+      "level": "analyse",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-sens-01",
+      "type": "single",
+      "prompt": "A matched estimate stays significant up to a Rosenbaum gamma of 2.5. What does that mean?",
+      "options": [
+        "A hidden trait would have to give one member of a pair 2.5 times the other's odds of treatment to make the finding inconclusive",
+        "Hidden bias multiplied the odds of treatment by 2.5",
+        "The effect is 2.5 times larger than the naive estimate",
+        "The estimate should be divided by 2.5 to remove hidden bias"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Gamma is the amount of hidden bias the finding survives, not the amount that exists and not a correction factor.",
+      "misconceptions": [
+        "",
+        "Reads the sensitivity parameter as measured bias",
+        "Confuses gamma with an effect size",
+        "Thinks a sensitivity analysis corrects the estimate"
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": "day4",
+      "session": 3,
+      "slide": "rosenbaum",
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-sens-02",
+      "type": "single",
+      "prompt": "A regression estimate has a robustness value of 4%. The strongest measured covariate explains 9% of the remaining variation in treatment and 6% in the outcome. What can the report say?",
+      "options": [
+        "The estimate is robust because 4% is small",
+        "The estimate is unbiased",
+        "A hidden confounder as strong as that covariate could bring the estimate to zero",
+        "The covariate should be dropped from the model"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A confounder needs to explain 4% of both to erase the effect; one as strong as the benchmark explains more than that on both, so it could.",
+      "misconceptions": [
+        "Reads a small robustness value as a sign of strength",
+        "Thinks a sensitivity analysis can prove unbiasedness",
+        "",
+        "Confuses a benchmark with a bad control"
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": "day4",
+      "session": 3,
+      "slide": "robustness-value",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-sens-03",
+      "type": "single",
+      "prompt": "An estimate was made without education, which affects both training and employment. When education arrives, its partial R2 is 1% with employment and 0.2% with training; the robustness value was 6%. What follows?",
+      "options": [
+        "The estimate must be redone from the start",
+        "Education could not erase the estimate; adding it should move it little",
+        "Education explains the whole effect",
+        "The robustness value should be recomputed with education as the outcome"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A confounder must reach the robustness value on both strengths to erase the effect; education falls far short of 6% on both.",
+      "misconceptions": [
+        "Assumes any omitted confounder invalidates the estimate",
+        "",
+        "Confuses a weak confounder with a strong one",
+        "Misreads which variables the robustness value refers to"
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": "day4",
+      "session": 3,
+      "slide": "education-arrives",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-sens-04",
+      "type": "single",
+      "prompt": "Which sentence belongs in the sensitivity paragraph of a report to a director?",
+      "options": [
+        "The p-value is below 0.001, so the effect is certain",
+        "Unmeasured confounding cannot be ruled out, so no conclusion is possible",
+        "The effect is unbiased because all observed covariates were included",
+        "An unmeasured trait would need to explain 6% of the remaining variation in both training and employment to erase the effect; months unemployed, our strongest measured driver, would not"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The paragraph states what it would take to overturn the finding and sets it against a benchmark the reader understands.",
+      "misconceptions": [
+        "Treats statistical significance as proof of causation",
+        "Gives up instead of quantifying the threat",
+        "Assumes adjusting for observed covariates removes all confounding",
+        ""
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": "day4",
+      "session": 3,
+      "slide": "sensitivity-paragraph",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-design-01",
+      "type": "single",
+      "prompt": "A ministry opened job centres in eight cities in 2022 and plans the rest for 2025; only city-by-quarter employment counts may be used. Which design should the memo choose?",
+      "options": [
+        "Difference-in-differences: the eight cities against the others, before and after 2022",
+        "Propensity-score matching of individual job seekers",
+        "Regression discontinuity at the city boundary",
+        "A before-and-after comparison in the eight cities"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A rollout to some cities at a known date, with aggregates over time, gives treated and control groups before and after; the other designs need person-level data, a score, or ignore time trends.",
+      "misconceptions": [
+        "",
+        "Ignores that person-level data are not available",
+        "Looks for a cut-off where the rule has none",
+        "Thinks a before-and-after controls for what else changed"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day4",
+      "session": 4,
+      "slide": "alternatives",
+      "level": "analyse",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-design-02",
+      "type": "single",
+      "prompt": "Which statement is a key assumption, as a design memo should write it?",
+      "options": [
+        "We use difference-in-differences with errors clustered by region",
+        "Without the stipend, women's employment in the three regions would have moved in parallel with women's employment elsewhere",
+        "The effect is about two points",
+        "The data are aggregates by region, month and sex"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The key assumption is one sentence about what would have happened without the treatment, and part of it can be tested.",
+      "misconceptions": [
+        "Confuses the method with its assumption",
+        "",
+        "Writes the result in place of the assumption",
+        "Writes the data source in place of the assumption"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day4",
+      "session": 4,
+      "slide": "memo-fields",
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-design-03",
+      "type": "single",
+      "prompt": "A placebo start date a year before a programme gives an estimate near zero. What does this support, and what does it not?",
+      "options": [
+        "It proves the programme had an effect",
+        "It shows the programme had no effect",
+        "It supports parallel trends before the programme, but cannot rule out a shock that coincided with its start",
+        "It makes a sensitivity analysis unnecessary"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A false start tests whether the design finds effects where none can exist; it says nothing about events at the real start date.",
+      "misconceptions": [
+        "Reads a passed placebo as evidence of an effect",
+        "Confuses the placebo period with the treatment period",
+        "",
+        "Thinks one falsification test settles all threats"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day4",
+      "session": 4,
+      "slide": "falsification",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    }
+  ]
+}

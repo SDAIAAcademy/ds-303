@@ -1,0 +1,26 @@
+{
+ "choice": {
+  "chosen": "Difference-in-differences: women in the three stipend regions against women in the ten others, monthly, before and after July 2025, errors clustered by region.",
+  "why": "The stipend started at one date in three regions, the aggregates cover 30 months before it, and nothing else in the inventory is allowed at person level.",
+  "alternatives": {
+   "matching or weighting on individuals": "rejected: needs person-level records, which the access limits refuse; and take-up is not the question.",
+   "regression discontinuity": "rejected: eligibility has no score or cut-off.",
+   "synthetic control for each region": "kept as a check: three treated regions and ten donors with 30 months before.",
+   "triple difference with men": "kept as a check: men in the same regions absorb regional shocks, if the stipend did not affect them."
+  }
+ },
+ "fake": [
+  -0.02135185185184868,
+  0.11930881346889789
+ ],
+ "memo": {
+  "question": "Did the remote-work stipend raise women's employment in Sidr, Thamad and Batin?",
+  "estimand": "Average effect on the treated: the monthly employment rate of registered women in the three regions from July 2025 to June 2026, against the same women without the stipend, in points.",
+  "strategy": "Difference-in-differences: women in the three stipend regions against women in the ten others, monthly, before and after July 2025, errors clustered by region.",
+  "alternatives": "matching or weighting on individuals: rejected: needs person-level records, which the access limits refuse; and take-up is not the question.; regression discontinuity: rejected: eligibility has no score or cut-off.; synthetic control for each region: kept as a check: three treated regions and ten donors with 30 months before.; triple difference with men: kept as a check: men in the same regions absorb regional shocks, if the stipend did not affect them.",
+  "key_assumption": "Without the stipend, women's employment in the three regions would have moved in parallel with women's employment in the other ten regions.",
+  "falsification_tests": "A placebo start in July 2024 on pre-stipend months gives -0.02 points (SE 0.12); event-study leads by month; men in the same regions as a placebo group.",
+  "data_rules": "Aggregates by region, month and sex only, under the Fund's purpose for the stipend data; any person-level linking needs a data-sharing agreement and must meet the Personal Data Protection Law and the General Rules for Secondary Use of Data before it is used.",
+  "who_it_speaks_for": "Registered women job seekers in three regions; not women outside the register, and not other regions without an assumption that the effect travels."
+ }
+}

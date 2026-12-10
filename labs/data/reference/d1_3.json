@@ -1,0 +1,41 @@
+{
+ "minimal": {
+  "training": [
+   [
+    "age",
+    "education",
+    "months_unemployed",
+    "prior_wage",
+    "region",
+    "sex"
+   ],
+   [
+    "age",
+    "education",
+    "months_unemployed",
+    "prior_wage",
+    "region_unemployment",
+    "sex"
+   ]
+  ],
+  "subsidy": [
+   [
+    "employer_base",
+    "unemployment_before"
+   ]
+  ],
+  "apprenticeship": [
+   [
+    "industry_mix",
+    "university_places"
+   ]
+  ]
+ },
+ "excluded": {
+  "survey_responded": "collider: training and employment both raise the chance of answering, so adjusting for it (or analysing responders only) opens a non-causal path",
+  "interviews_6m": "bad control: a mediator that training changes; adjusting removes the part of the effect that runs through interviews",
+  "need_score": "not a confounder once its causes are adjusted for; it drives training only through the offer, and it is a collider of age, education, sex, months and wage",
+  "offered": "affects employment only through training; adjusting adds variance and no protection",
+  "distance_km": "affects employment only through training (an instrument); valid to add but needless, and harmful if hidden confounding exists"
+ }
+}

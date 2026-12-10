@@ -1,0 +1,442 @@
+<section class="slide title" id="title" data-auto="title">
+  <aside class="notes"><p>Last teaching day. Two designs that need no assumption about unmeasured confounders across the whole population (the line of 60), then the question every observational estimate must answer (how wrong could it be?), then the design memo that starts the capstone.</p><p>The supervised exit check on adjustment sets, event studies and design choice is AI-off; schedule it for the end of the day.</p></aside>
+</section>
+
+<section class="slide" id="agenda" data-auto="agenda"></section>
+
+<section class="slide" id="review-day3" data-lo="LO3">
+  <div class="kicker">Review of Day 3</div>
+  <h2>Which comparison should a staggered rollout avoid?</h2>
+  <div class="quiz" data-type="single" data-lo="LO3">
+    <p class="lead">The subsidy reached regions in 2021, 2022, 2023 and 2024, and its effect grows each year after adoption. Which comparison biases the estimate?</p>
+    <div class="opts">
+      <div class="opt" data-why="Treats the never-treated, the cleanest controls, as the problem">2023 adopters against regions that never adopted</div>
+      <div class="opt" data-why="Thinks a not-yet-treated region is already affected">2023 adopters in 2022 against 2024 adopters in 2022</div>
+      <div class="opt" data-why="Confuses leads, which test the design, with a biased comparison">2024 adopters before 2024 against the never-treated</div>
+      <div class="opt" data-ok>2023 adopters against 2021 adopters, after 2021</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> The 2021 adopters' own effect keeps growing after 2023; as controls, that growth is subtracted (Lab 3.3: 0.00 points against a truth of 3.08).</div>
+  </div>
+  <aside class="notes"><p>Answer: D. One minute.</p></aside>
+</section>
+
+<!-- Session 1 -->
+
+<section class="slide section" id="s1" data-auto="section" data-session="1"></section>
+
+<section class="slide" id="the-line" data-lo="LO4">
+  <div class="kicker">Regression discontinuity</div>
+  <h2>Seekers at 59.9 and 60.1 differ in the offer and in almost nothing else</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>The Fund offers the training track at a need score of <b>60 or more</b></li>
+      <li>Just either side of the line, seekers are alike on average, measured or not</li>
+      <li>A jump in employment at the line is the effect of the offer, for seekers at the line</li>
+      <li>The assumption: nothing else changes at 60, and nobody chose their side</li>
+    </ul>
+    <div class="card c-teal"><h4>Request R3</h4><p class="small mb0">"Does offering the training help the seekers who sit right at the line?" This is the design that answers it.</p></div>
+  </div>
+  <aside class="notes"><p>Ask why this needs no list of confounders: because seekers cannot choose a score of 60.1 over 59.9 if the score is set by a formula. The second half of that sentence is session 2.</p></aside>
+</section>
+
+<section class="slide" id="rd-picture" data-lo="LO4">
+  <div class="kicker">Lab 4.1, task 1</div>
+  <h2>Training jumps at 60; employment jumps less</h2>
+  <figure class="figure">
+    <img src="../assets/rd_plot.png" width="1200" alt="Binned shares against the need score from 40 to 80: the share trained rises sharply at 60, from about one in ten to about two thirds; the share employed steps up by a few points at 60.">
+    <figcaption>One-point bins, 60,000 seekers. Grey below the line, teal above.</figcaption>
+  </figure>
+  <aside class="notes"><p>Always plot before estimating. The left panel shows the offer is not destiny: some offered seekers do not train, a few below the line do. That is why there are two designs, sharp and fuzzy.</p></aside>
+</section>
+
+<section class="slide" id="sharp-and-fuzzy" data-lo="LO4">
+  <div class="kicker">Lab 4.1, tasks 2 and 3</div>
+  <h2>Sharp answers for the offer; fuzzy divides by the jump in training</h2>
+  <table class="t">
+    <tr><th>Design</th><th>Effect of</th><th class="num">Estimate</th><th>Robust 95% interval</th><th class="num">Truth</th></tr>
+    <tr><td>Sharp</td><td>the offer</td><td class="num">5.3</td><td>0.9 to 8.9</td><td class="num">6.2</td></tr>
+    <tr><td>First stage</td><td>the offer on training</td><td class="num">58.1</td><td></td><td class="num">56.3</td></tr>
+    <tr class="hl"><td>Fuzzy</td><td>training, for compliers</td><td class="num">9.1</td><td>1.8 to 14.1</td><td class="num">11.1</td></tr>
+  </table>
+  <p class="small mt">Points of employment within 12 months. rdrobust: local linear fits, triangular kernel, MSE-optimal bandwidth (10.6 score points), bias-corrected robust intervals (Calonico, Cattaneo and Titiunik 2014).</p>
+  <aside class="notes"><p>The fuzzy estimate is the sharp jump divided by the first stage: the cut-off is an instrument for training. It speaks for compliers: seekers near 60 whose training followed the offer. The truths come from the generator, for seekers whose true score is within a point of 60.</p></aside>
+</section>
+
+<section class="slide" id="bandwidths" data-lo="LO4">
+  <div class="kicker">Lab 4.1, task 4</div>
+  <h2>Halving the bandwidth keeps the estimate and widens the interval by about 40%</h2>
+  <table class="t">
+    <tr><th>Bandwidth (score points)</th><th class="num">Seekers</th><th class="num">Sharp</th><th>Interval</th><th class="num">Fuzzy</th><th>Interval</th></tr>
+    <tr><td>Chosen, 10.6</td><td class="num">15,611</td><td class="num">5.3</td><td>0.4 to 10.4</td><td class="num">9.1</td><td>0.9 to 17.9</td></tr>
+    <tr><td>Half, 5.3</td><td class="num">7,324</td><td class="num">5.3</td><td>-1.3 to 12.8</td><td class="num">9.3</td><td>-1.9 to 22.5</td></tr>
+  </table>
+  <p class="small mt">A narrower window compares seekers closer to the line: less bias, more noise. A stable estimate across bandwidths is the diagnostic; an interval that crosses zero at half the bandwidth is reported, not hidden.</p>
+  <aside class="notes"><p>With a fixed bandwidth rdrobust uses the same bandwidth for bias correction, so the chosen-bandwidth interval here differs a little from the default run on the previous slide. A local quadratic (stretch) gives 5.4 points.</p></aside>
+</section>
+
+<section class="slide" id="whom-rd-speaks-for" data-lo="LO4">
+  <div class="kicker">Responsible use</div>
+  <h2>A discontinuity estimate speaks for seekers near the line, and they are not typical</h2>
+  <div class="cols cols-3">
+    <div class="stat"><div class="big">52%</div><div class="lbl">women in the window (45% of all seekers)</div></div>
+    <div class="stat"><div class="big">15.9</div><div class="lbl">mean months unemployed in the window (11.1 overall)</div></div>
+    <div class="stat"><div class="big">60</div><div class="lbl">the only score it answers for</div></div>
+  </div>
+  <div class="callout warn mt"><b>What goes wrong.</b> Reading the effect at 60 as the effect of moving the line to 55. Seekers at 55 differ, and so may their effect.</div>
+  <aside class="notes"><p>Window of the chosen bandwidth, from Lab 4.1. This is the answer to the director's request R3: the design says what the offer does at 60; whether to move the line is a policy judgement that also needs the effect further from it.</p></aside>
+</section>
+
+<section class="slide" id="rd-in-code" data-lo="LO4">
+  <div class="kicker">Tools</div>
+  <h2>Two calls estimate both designs</h2>
+  <pre class="code" data-file="Lab 4.1"><code class="language-python">from rdrobust import rdrobust
+sharp = rdrobust(y, score, c=60)                 # effect of the offer
+fuzzy = rdrobust(y, score, c=60, fuzzy=trained)  # effect of training
+sharp.coef, sharp.ci, sharp.bws                  # estimate, intervals, bandwidths</code></pre>
+  <p class="small mt">rdrobust exists for Python, R and Stata (rdpackages.github.io); rddensity tests the density in session 2. Global high-order polynomials are discouraged; use local fits.</p>
+  <aside class="notes"><p>The Python package prints "Mass points detected" because scores are rounded to one decimal; that is expected. Report the conventional estimate with the robust interval.</p></aside>
+</section>
+
+<section class="slide" id="check-rd" data-lo="LO4">
+  <div class="kicker">Checkpoint</div>
+  <h2>Why is the fuzzy estimate larger?</h2>
+  <div class="quiz" data-type="single" data-lo="LO4">
+    <p class="lead">At the line, employment jumps by 5.3 points and training by 58 points. The fuzzy estimate is 9.1 points. Why is it larger than the sharp one?</p>
+    <div class="opts">
+      <div class="opt" data-why="Thinks the fuzzy design uses more data, when it uses the same window">It uses more seekers than the sharp design</div>
+      <div class="opt" data-ok>It divides the jump in employment by the share whose training followed the offer</div>
+      <div class="opt" data-why="Believes a larger number means the design removed a downward bias of the sharp one">The sharp estimate is biased downwards by confounding</div>
+      <div class="opt" data-why="Confuses compliers with all trained seekers">It is the effect on every trained seeker</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> Only about 58 in 100 seekers changed their training because of the offer; the employment jump spread over them is 5.3 / 0.58, about 9 points each.</div>
+  </div>
+  <aside class="notes"><p>Answer: B. Follow up: why compliers? Because those who would train or not train regardless of the offer contribute nothing to the jump.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-4-1" data-auto="lab" data-lab="4.1">
+  <aside class="notes"><p>rdrobust takes a few seconds per call on 60,000 rows; the lab makes about ten calls. Typical problems: passing the score centred at 0 and also c=60; reading the bias-corrected estimate as the point estimate. The check expects the truth for the offer inside the sharp interval.</p></aside>
+</section>
+
+<!-- Session 2 -->
+
+<section class="slide section" id="s2" data-auto="section" data-session="2"></section>
+
+<section class="slide" id="checks-list" data-lo="LO4">
+  <div class="kicker">What a discontinuity must pass</div>
+  <h2>Three checks before anyone believes the jump</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Density</h4><p class="small mb0">No bunching of the score just above (or below) the line: nobody chose their side.</p></div>
+    <div class="card c-cyan"><h4>Covariates</h4><p class="small mb0">No jump in characteristics the offer cannot change: the two sides are alike.</p></div>
+    <div class="card c-purple"><h4>Placebo lines</h4><p class="small mb0">No jump in the outcome where no rule applies.</p></div>
+  </div>
+  <aside class="notes"><p>These are LO4's evidence for regression discontinuity ("bandwidth checks and a manipulation test"). The density test is McCrary's idea (2008), in the local polynomial form of Cattaneo, Jansson and Ma (2020) implemented in rddensity.</p></aside>
+</section>
+
+<section class="slide" id="bunching" data-lo="LO4">
+  <div class="kicker">Lab 4.2, tasks 1 and 2</div>
+  <h2>Seekers pile up just above 60</h2>
+  <div class="cols cols-2">
+    <figure class="figure">
+      <img src="../assets/histogram.png" width="700" alt="Seekers per half point of the score from 50 to 70: around 280 to 330 per bin just below 60, then about 450 per bin from 60 to 61.5, then back to about 300.">
+      <figcaption>Seekers per half point of the score.</figcaption>
+    </figure>
+    <div class="stack">
+      <div class="stat"><div class="big">276 → 448</div><div class="lbl">seekers in the half point below 60, and the one above</div></div>
+      <div class="stat"><div class="big">p = 2 × 10⁻⁹</div><div class="lbl">density test: the density jumps at 60</div></div>
+    </div>
+  </div>
+  <aside class="notes"><p>Density just left 0.0098, just right 0.0172. Ask the room who could move a score: the caseworkers who enter part of it. The data cannot say why; the programme team can.</p></aside>
+</section>
+
+<section class="slide" id="covariate-jumps" data-lo="LO4">
+  <div class="kicker">Lab 4.2, task 3</div>
+  <h2>Seekers just above the line have been unemployed two months longer</h2>
+  <table class="t">
+    <tr><th>Covariate</th><th class="num">Jump at 60</th><th class="num">Robust p-value</th></tr>
+    <tr><td>Age (years)</td><td class="num">0.09</td><td class="num">0.73</td></tr>
+    <tr><td>Women (share)</td><td class="num">-0.03</td><td class="num">0.11</td></tr>
+    <tr class="hl"><td>Months unemployed</td><td class="num">2.20</td><td class="num">below 0.001</td></tr>
+    <tr><td>Prior wage (SAR thousand)</td><td class="num">0.23</td><td class="num">0.25</td></tr>
+  </table>
+  <p class="small mt">Just below the line 58% had 12 or more months of unemployment; just above, 80%. Caseworkers lifted long-unemployed seekers over the line.</p>
+  <aside class="notes"><p>The planted story: caseworkers who sympathised with long-unemployed seekers nudged their scores. Long-unemployed seekers find work less often, so the sharp estimate is pulled down. The generator lifted 445 seekers; the stretch estimates about 530 from the histogram.</p></aside>
+</section>
+
+<section class="slide" id="placebo-lines" data-lo="LO4">
+  <div class="kicker">Lab 4.2, task 4</div>
+  <h2>No jump where no rule applies</h2>
+  <div class="cols cols-2">
+    <div class="stat"><div class="big">-1.5</div><div class="lbl">points at a placebo line of 50 (p = 0.36), seekers below 60 only</div></div>
+    <div class="stat"><div class="big">6.7</div><div class="lbl">points at a placebo line of 70 (p = 0.13), seekers above 60 only</div></div>
+  </div>
+  <p class="small mt">Each placebo uses only one side of the real line, so the real jump cannot leak in through the bandwidth.</p>
+  <aside class="notes"><p>The 70 placebo is large but imprecise: few seekers score that high. Placebos pass, which shows the outcome is smooth in the score away from 60; it does not cancel the density failure.</p></aside>
+</section>
+
+<section class="slide" id="donut" data-lo="LO4">
+  <div class="kicker">Lab 4.2, task 5</div>
+  <h2>Leaving out seekers near the line removes the downward pull and widens the interval</h2>
+  <table class="t">
+    <tr><th>Sample</th><th class="num">Sharp estimate</th><th>Robust 95% interval</th></tr>
+    <tr><td>All seekers</td><td class="num">5.3</td><td>0.9 to 8.9</td></tr>
+    <tr class="hl"><td>Donut: without seekers within 1.5 points of 60</td><td class="num">7.1</td><td>-2.5 to 16.4</td></tr>
+    <tr><td>Truth for the offer at the line</td><td class="num">6.2</td><td></td></tr>
+  </table>
+  <div class="callout tip mt"><b>Verdict.</b> The offer helps, by an amount the data cannot pin down; ask the programme team how scores near 60 were set.</div>
+  <aside class="notes"><p>The donut lands 0.9 above the truth where the full sample landed 0.9 below it: it is not closer, it has lost the bias from the lifted seekers and gained noise. The donut removes the lifted seekers but then extrapolates to the line from 1.5 points away, which costs precision. Real reports should show both and say which assumption each needs.</p></aside>
+</section>
+
+<section class="slide" id="check-density" data-lo="LO4">
+  <div class="kicker">Checkpoint</div>
+  <h2>What does the density test failure mean?</h2>
+  <div class="quiz" data-type="single" data-lo="LO4">
+    <p class="lead">The density of the need score jumps at 60 (p &lt; 0.001), and months unemployed jumps by 2.2 at the line. What follows for the sharp estimate of 5.3 points?</p>
+    <div class="opts">
+      <div class="opt" data-why="Thinks a failed check proves the effect is zero">The offer has no effect</div>
+      <div class="opt" data-why="Ignores the failure because the placebo lines passed">Nothing, because the placebo lines show no jump</div>
+      <div class="opt" data-ok>The two sides differ, so the estimate mixes the offer with who was moved over the line</div>
+      <div class="opt" data-why="Believes a bigger bandwidth dilutes manipulation away, when it adds seekers further from the line">Use a wider bandwidth so the bunching matters less</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> Sorting across the line breaks the comparability of the two sides, which is the design's only assumption.</div>
+  </div>
+  <aside class="notes"><p>Answer: C. Option D is a common reflex; a wider bandwidth trades one problem for another (bias from seekers far from the line).</p></aside>
+</section>
+
+<section class="slide lab" id="lab-4-2" data-auto="lab" data-lab="4.2">
+  <aside class="notes"><p>rddensity takes several seconds. Typical problems: placebo lines estimated on all seekers; covariate tests with a bandwidth chosen for the outcome (acceptable, but say so). The checks expect the density test to reject and months unemployed to jump.</p></aside>
+</section>
+
+<!-- Session 3 -->
+
+<section class="slide section" id="s3" data-auto="section" data-session="3"></section>
+
+<section class="slide" id="how-wrong" data-lo="LO6">
+  <div class="kicker">Sensitivity</div>
+  <h2>Every estimate from selection on observables ends with: how wrong could it be?</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>No test in the data can rule out an unmeasured confounder</li>
+      <li>A sensitivity analysis asks how strong one would have to be to overturn the finding</li>
+      <li>Benchmarks make that strength concrete: "as strong as months unemployed"</li>
+    </ul>
+    <div class="card c-coral"><h4>The supplied estimate</h4><p class="small mb0">An earlier analyst matched 3,315 pairs of the 2025 intake without an education column: the education records sat with another agency and no data-sharing agreement existed.</p></div>
+  </div>
+  <aside class="notes"><p>Education plausibly raises both training and employment, so it is a confounder the analyst could not adjust for. The access story is the reality of administrative data: what you can adjust for depends on what the data rules let you join.</p></aside>
+</section>
+
+<section class="slide" id="rosenbaum" data-lo="LO6">
+  <div class="kicker">Lab 4.3, task 2</div>
+  <h2>The matched estimate survives hidden bias up to a gamma of 1.3</h2>
+  <div class="cols cols-2">
+    <table class="t small">
+      <tr><th>Gamma</th><th class="num">Largest p-value</th></tr>
+      <tr><td>1.0 (no hidden bias)</td><td class="num">below 0.0001</td></tr>
+      <tr><td>1.2</td><td class="num">0.0007</td></tr>
+      <tr class="hl"><td>1.3</td><td class="num">0.055</td></tr>
+    </table>
+    <ul class="bullets small">
+      <li>Estimate: 8.2 points from 3,315 pairs</li>
+      <li>929 discordant pairs favour the trained seeker, 658 the control</li>
+      <li>Gamma: how many times one seeker of a pair may have the other's odds of training</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>Rosenbaum bounds for McNemar's test: under hidden bias up to gamma, the chance that the trained seeker is the employed one in a discordant pair is at most gamma / (1 + gamma). Gamma 1.3 is modest: a confounder that raised the odds of training by 30% within pairs would remove significance (not necessarily the effect).</p></aside>
+</section>
+
+<section class="slide" id="robustness-value" data-lo="LO6">
+  <div class="kicker">Lab 4.3, tasks 3 and 4</div>
+  <h2>A confounder must explain 6.2% of both training and employment to erase the effect</h2>
+  <div class="cols cols-2">
+    <pre class="code s" data-file="Lab 4.3"><code class="language-python">f = abs(t) / np.sqrt(dof)          # t = 11.1, dof = 30,044
+rv = (np.sqrt(f**4 + 4 * f**2) - f**2) / 2
+# rv = 0.062</code></pre>
+    <table class="t small">
+      <tr><th>Benchmark: months unemployed</th><th class="num">Partial R2</th></tr>
+      <tr><td>with employment</td><td class="num">2.1%</td></tr>
+      <tr><td>with training</td><td class="num">13.9%</td></tr>
+      <tr class="hl"><td>could move the estimate</td><td class="num">10.3 → 0.9</td></tr>
+    </table>
+  </div>
+  <p class="small mt">Regression version: 10.3 points (SE 0.9). Robustness value from Cinelli and Hazlett (2020); sensemakr does the formal benchmarking.</p>
+  <aside class="notes"><p>The robustness value is in the units of the problem: shares of the remaining variation. The benchmark uses months unemployed's own strengths as the confounder's, a simplification of sensemakr's benchmarking; say so if asked.</p></aside>
+</section>
+
+<section class="slide" id="education-arrives" data-lo="LO6">
+  <div class="kicker">Lab 4.3 stretch</div>
+  <h2>When education arrived, it was far too weak to matter</h2>
+  <div class="cols cols-3">
+    <div class="stat"><div class="big">1.2%</div><div class="lbl">education's partial R2 with employment</div></div>
+    <div class="stat"><div class="big">0.1%</div><div class="lbl">with training (the RV is 6.2%)</div></div>
+    <div class="stat"><div class="big">10.3 → 10.0</div><div class="lbl">estimate without and with education</div></div>
+  </div>
+  <p class="small mt">The truth for trained seekers of the 2025 intake is 11.0 points. The worry was right in direction and wrong in size, which is what the sensitivity analysis lets you say before the data arrive.</p>
+  <aside class="notes"><p>Only a synthetic case lets you check this. In real work the sensitivity paragraph is what you report while the data-sharing agreement is pending.</p></aside>
+</section>
+
+<section class="slide" id="sensitivity-paragraph" data-lo="LO6">
+  <div class="kicker">Lab 4.3, task 5</div>
+  <h2>The sensitivity paragraph says what it would take, in plain words</h2>
+  <div class="card c-navy flat"><p class="small mb0">"The analyst's matched estimate is 8.2 percentage points. It would stop being statistically significant if an unmeasured trait could give one seeker of a pair 1.3 times the other's odds of being trained. In the regression version, a confounder would have to explain 6% of the remaining variation in both training and employment to bring the effect to zero; a hidden confounder as strong as months unemployed could move it by at most 9.3 points."</p></div>
+  <aside class="notes"><p>This is the shape of LO6's evidence: a sensitivity section with bounds in plain language. The capstone asks for the same on the participant's own estimate.</p></aside>
+</section>
+
+<section class="slide" id="sensitivity-tools" data-lo="LO6">
+  <div class="kicker">Tools</div>
+  <h2>Pick the sensitivity analysis that matches the estimator</h2>
+  <table class="t small">
+    <tr><th>Estimate</th><th>Sensitivity</th><th>Example tools</th></tr>
+    <tr><td>Matched pairs</td><td>Rosenbaum bounds (gamma)</td><td>course functions; rbounds and sensitivitymw for R</td></tr>
+    <tr><td>Regression</td><td>Robustness value, partial R2 bounds</td><td>sensemakr for R; the course's U.robustness_value</td></tr>
+    <tr><td>Risk ratio</td><td>E-value</td><td>VanderWeele and Ding (2017)</td></tr>
+    <tr><td>Difference-in-differences</td><td>How large a trend departure would erase it</td><td>course capstone brief C1</td></tr>
+  </table>
+  <aside class="notes"><p>Tools are examples. The R package names in the first row are given as examples only; check the current CRAN page before recommending one.</p></aside>
+</section>
+
+<section class="slide" id="check-sensitivity" data-lo="LO6">
+  <div class="kicker">Checkpoint</div>
+  <h2>What does a gamma of 1.3 tell the director?</h2>
+  <div class="quiz" data-type="single" data-lo="LO6">
+    <p class="lead">A matched estimate of 8.2 points loses significance at a Rosenbaum gamma of 1.3. Which sentence is right?</p>
+    <div class="opts">
+      <div class="opt" data-ok>A hidden trait giving one seeker of a pair 1.3 times the other's odds of training would be enough to make the finding inconclusive</div>
+      <div class="opt" data-why="Reads the sensitivity parameter as an estimate of the hidden bias that exists">Hidden bias raised the odds of training by 30%</div>
+      <div class="opt" data-why="Thinks a sensitivity analysis corrects the estimate">The corrected effect is 8.2 / 1.3, about 6.3 points</div>
+      <div class="opt" data-why="Believes a small gamma proves the estimate is wrong">The estimate is wrong and should not be reported</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> Gamma states how much hidden bias the finding can survive, not how much exists; whether 1.3 is plausible is argued with benchmarks.</div>
+  </div>
+  <aside class="notes"><p>Answer: A. Option C is a frequent misreading; there is no correction in a sensitivity analysis.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-4-3" data-auto="lab" data-lab="4.3">
+  <aside class="notes"><p>Typical problems: confusing the robustness value for the point estimate with the one for significance (the lab computes the first); benchmarking with the linear months term only, which understates its strength because the square term carries part of it. The stretch joins education from records.csv as if the agreement had been signed.</p></aside>
+</section>
+
+<!-- Session 4 -->
+
+<section class="slide section" id="s4" data-auto="section" data-session="4"></section>
+
+<section class="slide" id="design-menu" data-lo="LO5">
+  <div class="kicker">Choosing a design</div>
+  <h2>The design follows the question, the data and the access rules</h2>
+  <table class="t small">
+    <tr><th>If the treatment was assigned by</th><th>Consider</th><th>Key assumption</th></tr>
+    <tr><td>Choices driven by measured traits</td><td>Matching, weighting, augmented weighting</td><td>No unmeasured confounding; overlap</td></tr>
+    <tr><td>A rollout across groups at known times</td><td>Difference-in-differences, staggered estimators</td><td>Parallel trends; no anticipation</td></tr>
+    <tr><td>One unit changing alone</td><td>Synthetic control</td><td>A donor mix tracks the past; no donor shock</td></tr>
+    <tr><td>A score and a line</td><td>Regression discontinuity, sharp or fuzzy</td><td>No sorting at the line</td></tr>
+  </table>
+  <aside class="notes"><p>This table is the week. Ask the room to place the remote-work stipend in it before the next slide: a rollout to women in three regions at one date, so a panel design.</p></aside>
+</section>
+
+<section class="slide" id="stipend-question" data-lo="LO5">
+  <div class="kicker">Lab 4.4, task 1</div>
+  <h2>The stipend: women in three regions from July 2025, and only aggregates allowed</h2>
+  <div class="cols cols-2">
+    <table class="t small">
+      <tr><th>Source</th><th>Access</th></tr>
+      <tr><td>Region by month by sex, 2023 to mid-2026</td><td>granted, aggregates only</td></tr>
+      <tr><td>Stipend payments by person</td><td>refused: personal data, agreement pending</td></tr>
+      <tr><td>Household survey of remote work</td><td>granted, 2024 only</td></tr>
+      <tr><td>Eligibility rule</td><td>every registered woman in the three regions</td></tr>
+    </table>
+    <div class="card c-purple"><h4>The data governance officer's limits</h4><p class="small mb0">Person-level data need a data-sharing agreement and must meet the Personal Data Protection Law and the General Rules for Secondary Use of Data before anyone links them.</p></div>
+  </div>
+  <aside class="notes"><p>Name the national references as the source of the conditions; do not paraphrase their articles. Their official addresses are in the course README and sources.</p></aside>
+</section>
+
+<section class="slide" id="memo-fields" data-lo="LO5">
+  <div class="kicker">The design memo</div>
+  <h2>Eight fields, one page, written before the estimate</h2>
+  <div class="cols cols-2">
+    <ol class="bullets small">
+      <li>Question, in the requester's words</li>
+      <li>Estimand: population, contrast, outcome, time, summary</li>
+      <li>Strategy, and why</li>
+      <li>At least two alternatives, each rejected or kept as a check</li>
+    </ol>
+    <ol class="bullets small" start="5">
+      <li>Key assumption, in one sentence</li>
+      <li>Falsification tests, with their results</li>
+      <li>Data rules that apply</li>
+      <li>Whom the estimate speaks for</li>
+    </ol>
+  </div>
+  <aside class="notes"><p>LO5's evidence is this memo. The capstone README starts with it, and the panel defence tests field 5: the panel breaks the key assumption and asks how the estimate moves.</p></aside>
+</section>
+
+<section class="slide" id="alternatives" data-lo="LO5">
+  <div class="kicker">Lab 4.4, task 2</div>
+  <h2>Defend the choice against the alternatives the data rule out</h2>
+  <table class="t small">
+    <tr><th>Alternative</th><th>Verdict</th></tr>
+    <tr class="hl"><td>Difference-in-differences, women in three regions against women in ten</td><td>chosen: one start date, 30 months before, aggregates suffice</td></tr>
+    <tr><td>Matching or weighting on individuals</td><td>rejected: needs person-level data the limits refuse</td></tr>
+    <tr><td>Regression discontinuity</td><td>rejected: no score, no line</td></tr>
+    <tr><td>Synthetic control per region</td><td>kept as a check</td></tr>
+    <tr><td>Triple difference with men</td><td>kept as a check</td></tr>
+  </table>
+  <aside class="notes"><p>"At least two alternatives" (LO5) means alternatives with reasons, not a list of methods. The reasons come from the inventory and the access limits.</p></aside>
+</section>
+
+<section class="slide" id="falsification" data-lo="LO5">
+  <div class="kicker">Lab 4.4, task 3</div>
+  <h2>A false start finds nothing, which is what a credible design must do</h2>
+  <div class="cols cols-2">
+    <div class="stat"><div class="big">-0.02</div><div class="lbl">points: placebo start in July 2024, pre-stipend months only (SE 0.12)</div></div>
+    <div class="stat"><div class="big">-0.19</div><div class="lbl">points: men in the same regions, real start (SE 0.06)</div></div>
+  </div>
+  <p class="small mt">The placebo date supports parallel trends before the stipend. Men, who received nothing, move slightly with the stipend regions: a small regional shock the triple difference would absorb.</p>
+  <aside class="notes"><p>The men result is small but its interval excludes zero: a good capstone discussion. It is why brief C3 asks for a second strategy.</p></aside>
+</section>
+
+<section class="slide" id="capstone-briefs" data-lo="LO5">
+  <div class="kicker">Lab 4.4, task 5</div>
+  <h2>Choose your capstone brief today</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal flat"><h4>C1 · Subsidy and women's placement</h4><p class="small mb0">Staggered estimator and a synthetic control; effects by sex and cohort.</p></div>
+    <div class="card c-coral flat"><h4>C2 · Caseworker follow-up calls</h4><p class="small mb0">Matching, weighting, sensitivity; one column is a trap.</p></div>
+    <div class="card c-purple flat"><h4>C3 · The stipend, in full</h4><p class="small mb0">Difference-in-differences and a second strategy, with placebos.</p></div>
+    <div class="card c-navy flat"><h4>Your own public dataset</h4><p class="small mb0">Cleared with the trainer today; public, no identifying data, two designs possible.</p></div>
+  </div>
+  <aside class="notes"><p>Briefs and the submission rules are in labs/capstone/README.md. The follow-up task after the course applies the same memo to a question from the participant's own work (labs/followup/README.md).</p></aside>
+</section>
+
+<section class="slide" id="check-design" data-lo="LO5">
+  <div class="kicker">Checkpoint</div>
+  <h2>Which design fits this question?</h2>
+  <div class="quiz" data-type="single" data-lo="LO5">
+    <p class="lead">A stipend reached every registered woman in three regions from one month on; only regional aggregates by sex and month may be used. Which design should the memo choose?</p>
+    <div class="opts">
+      <div class="opt" data-why="Ignores that person-level data are refused and that take-up is not selected">Propensity-score matching of recipients to non-recipients</div>
+      <div class="opt" data-ok>Difference-in-differences: women in the three regions against women elsewhere, before and after</div>
+      <div class="opt" data-why="Looks for a line where eligibility has none">Regression discontinuity at the regional border</div>
+      <div class="opt" data-why="Thinks a before-and-after in the treated regions alone controls for time">A before-and-after comparison in the three regions</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> A rollout at one date to some regions, with aggregates over time, is what difference-in-differences needs; the other options need data or a rule that do not exist.</div>
+  </div>
+  <aside class="notes"><p>Answer: B. A geographic discontinuity at a border (option C) is a real design in the literature, but needs locations near the border, which aggregates do not give.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-4-4" data-auto="lab" data-lab="4.4">
+  <aside class="notes"><p>AI-off for the choice and the memo. Read three memos aloud and check field 5 (one sentence, testable in part) and field 7 (names the rules without inventing their content). The memo is written to artifacts/d4_4/design_memo.md.</p></aside>
+</section>
+
+<section class="slide" id="wrap-up">
+  <div class="kicker">Day 4 · wrap-up</div>
+  <h2>Three things to keep</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Check the line</h4><p class="small mb0">Density, covariates, placebos. A failed check is reported with what it does to the estimate.</p></div>
+    <div class="card c-coral"><h4>Say how wrong it could be</h4><p class="small mb0">Gamma, robustness value, a benchmark everyone understands.</p></div>
+    <div class="card c-purple"><h4>The memo before the model</h4><p class="small mb0">Estimand, strategy against alternatives, assumption, tests, data rules.</p></div>
+  </div>
+  <aside class="notes"><p>Run the supervised exit check now (AI-off): adjustment sets, an event study to read, a design choice.</p></aside>
+</section>
+
+<section class="slide dark" id="next" data-label="Next">
+  <div class="kicker">Next</div>
+  <h2>Capstone day: the analysis and its defence</h2>
+  <p class="lead">Work on your brief in a public repository, commit as you go, and prepare eight minutes. The panel will break one assumption and ask you to predict how your estimate moves.</p>
+  <aside class="notes"><p>Remind participants to keep a run log and frequent commits: authenticity is checked through both. AI-full applies to the capstone, defended live.</p></aside>
+</section>

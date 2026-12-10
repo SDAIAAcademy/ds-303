@@ -1,0 +1,427 @@
+<section class="slide title" id="title" data-auto="title">
+  <aside class="notes"><p>Open with yesterday's number: the naive comparison said training lowered employment by 4.2 points; the truth is +10.2. Today's question is how close the Fund can get using only the six covariates of set B, and what it costs in whom the answer speaks for.</p><p>All four labs today follow the estimation AI policy: an assistant may explain a function or an error, not write the analysis.</p></aside>
+</section>
+
+<section class="slide" id="agenda" data-auto="agenda"></section>
+
+<section class="slide" id="review-day1" data-lo="LO1">
+  <div class="kicker">Review of Day 1</div>
+  <h2>Which variable belongs in the adjustment set?</h2>
+  <div class="quiz" data-type="single" data-lo="LO1">
+    <p class="lead">You estimate the effect of the wage subsidy on a region's placement rate. Which variable should you adjust for?</p>
+    <div class="opts">
+      <div class="opt" data-why="Treats a mediator as a confounder: the subsidy pays for these hires">The number of subsidised hires</div>
+      <div class="opt" data-why="Adjusts for a collider: coverage follows both the subsidy and the results">Media coverage of the region's job market</div>
+      <div class="opt" data-ok>The region's unemployment before the subsidy</div>
+      <div class="opt" data-why="Takes a cause of treatment only for a confounder: it adds variance, not protection">The region's budget allocation</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> Unemployment before the subsidy causes both adoption and placement, and nothing the subsidy does can change it.</div>
+  </div>
+  <aside class="notes"><p>Answer: C. One minute. If the room splits between A and C, return to the descendant rule: nothing the treatment causes.</p></aside>
+</section>
+
+<!-- Session 1 -->
+
+<section class="slide section" id="s1" data-auto="section" data-session="1"></section>
+
+<section class="slide" id="selection-on-observables" data-lo="LO2">
+  <div class="kicker">The assumption of the day</div>
+  <h2>Selection on observables: within equal covariates, training is as good as random</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li><b>No unmeasured confounding</b>: set B blocks every backdoor path</li>
+      <li><b>Overlap</b>: every kind of seeker could have been trained or not</li>
+      <li><b>Consistency</b>: "trained" means the same programme for everyone</li>
+      <li>The first cannot be tested; the second can, and is today's first check</li>
+    </ul>
+    <div class="card c-teal"><h4>At the Fund</h4><p class="small mb0">Day 1's graph says the six covariates of set B are enough. Day 4 asks what happens if the graph missed something.</p></div>
+  </div>
+  <aside class="notes"><p>Name the three conditions and spend the time on overlap: it is the one people skip, and the one the data can show. The graph of Day 1 is the justification for the first condition; say so explicitly.</p></aside>
+</section>
+
+<section class="slide" id="propensity-score" data-lo="LO2">
+  <div class="kicker">Rosenbaum and Rubin, 1983</div>
+  <h2>One number, the chance of training given the covariates, balances them all</h2>
+  <div class="cols cols-2">
+    <div class="stack">
+      <div class="card c-navy flat"><h4>The balancing property</h4><p class="small mb0">Seekers with the same propensity score have the same distribution of covariates, trained or not.</p></div>
+      <div class="card c-coral flat"><h4>What it does not do</h4><p class="small mb0">Balance a covariate that is not in the model.</p></div>
+    </div>
+    <pre class="code s" data-file="Lab 2.1"><code class="language-python">PS_FORMULA = ("trained ~ age + I(age**2) + C(sex)"
+  " + C(education) + months_unemployed"
+  " + I(months_unemployed**2) + prior_wage_k"
+  " + I(prior_wage_k == 0) + C(region)")
+fit = smf.logit(PS_FORMULA, rec).fit()
+ps = fit.predict(rec)</code></pre>
+  </div>
+  <aside class="notes"><p>The squares and the no-wage indicator are there for balance, not for prediction. The model is judged by balance (session 2), never by its accuracy.</p><p>Source: Rosenbaum and Rubin (1983), Biometrika, in the course sources.</p></aside>
+</section>
+
+<section class="slide" id="trained-score-higher" data-lo="LO2">
+  <div class="kicker">Lab 2.1, 60,000 seekers</div>
+  <h2>Trained seekers had three times the score of the untrained</h2>
+  <div class="cols cols-3">
+    <div class="stat"><div class="big">0.32</div><div class="lbl">mean score of the 7,567 trained</div></div>
+    <div class="stat"><div class="big">0.10</div><div class="lbl">mean score of the 52,433 untrained</div></div>
+    <div class="stat"><div class="big">-0.24</div><div class="lbl">log odds of training per 1,000 riyals of prior wage</div></div>
+  </div>
+  <p class="small mt">Months unemployed raise the score (+0.11 per month on the log-odds scale before the square term); prior wages lower it.</p>
+  <aside class="notes"><p>Numbers from the lab's solution run. The coefficients themselves are not the point; they show the targeting the Fund intended: the long-unemployed and the low-paid.</p></aside>
+</section>
+
+<section class="slide" id="overlap-plot" data-lo="LO2">
+  <div class="kicker">Lab 2.1, task 3</div>
+  <h2>Many untrained seekers sit where almost no trained seeker does</h2>
+  <figure class="figure">
+    <img src="../assets/overlap.png" width="1100" alt="Two histograms of the propensity score and of its logit: untrained seekers pile up below 0.1 while trained seekers spread across the whole range, so the left tail has untrained seekers with almost no trained counterparts.">
+    <figcaption>From the solution run of Lab 2.1 on the 60,000 seekers.</figcaption>
+  </figure>
+  <aside class="notes"><p>The point is the left edge. Overlap depends on the estimand: for the effect on the trained, untrained seekers at the left edge are simply never used; for the average effect over everyone, they have no trained counterparts. The logit panel shows the tails better than the probability panel.</p></aside>
+</section>
+
+<section class="slide" id="who-lacks-overlap" data-lo="LO2">
+  <div class="kicker">Lab 2.1, tasks 4 and 5</div>
+  <h2>Four seekers in ten fall outside the 0.05 to 0.95 band</h2>
+  <div class="cols cols-2">
+    <table class="t small">
+      <tr><th></th><th class="num">Outside</th><th class="num">Inside</th></tr>
+      <tr><td>Mean prior wage (SAR thousand)</td><td class="num">9.3</td><td class="num">3.1</td></tr>
+      <tr><td>Mean months unemployed</td><td class="num">6.8</td><td class="num">14.0</td></tr>
+      <tr><td>Share of men outside</td><td class="num" colspan="2">45.0%</td></tr>
+      <tr><td>Share of women outside</td><td class="num" colspan="2">32.9%</td></tr>
+    </table>
+    <ul class="bullets small">
+      <li>23,727 below 0.05, of whom 614 trained; 23 above 0.95</li>
+      <li>Above 15,000 riyals of prior wage: 2,716 seekers, 27 trained</li>
+      <li>By region from 35.7% (Rawdah) to 44.3% (Batin)</li>
+    </ul>
+  </div>
+  <div class="callout warn mt"><b>What goes wrong.</b> An average effect "for the intake" quietly extrapolates to recently employed, better-paid men the training almost never reached.</div>
+  <aside class="notes"><p>This is the responsible-use point of the catalog: report whom the overlap drops, by sex and region. Ask the room what the director should be told about the 2,716 well-paid seekers.</p></aside>
+</section>
+
+<section class="slide" id="ps-model-choices" data-lo="LO2">
+  <div class="kicker">What goes into the model</div>
+  <h2>A propensity model is chosen for balance, not for accuracy</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal flat"><h4>In</h4><p class="small mb0">The covariates of the adjustment set, with enough flexibility (squares, indicators) to balance them.</p></div>
+    <div class="card c-coral flat"><h4>Out</h4><p class="small mb0">Instruments (distance, need score, offer), mediators, colliders and anything measured after training.</p></div>
+  </div>
+  <p class="small mt">Adding distance to a centre, a pure instrument, pushes the share outside the band from 39.6% to 42.3% (Lab 2.1 stretch) and buys no bias reduction.</p>
+  <aside class="notes"><p>Machine-learning propensity models (boosting, forests) are fine when judged by balance; DS-402 uses them with cross-fitting. The trap is choosing them by AUC.</p></aside>
+</section>
+
+<section class="slide" id="check-overlap" data-lo="LO2">
+  <div class="kicker">Checkpoint</div>
+  <h2>What does a score near zero mean for the estimate?</h2>
+  <div class="quiz" data-type="single" data-lo="LO2">
+    <p class="lead">23,727 untrained seekers have a propensity score below 0.05; only 614 trained seekers do. You want the average effect over the whole intake. What follows?</p>
+    <div class="opts">
+      <div class="opt" data-ok>For those seekers the effect is extrapolated from a handful of trained seekers or a model</div>
+      <div class="opt" data-why="Thinks a large group is well estimated because it is large, whatever its counterparts">The estimate is most precise for them because they are so many</div>
+      <div class="opt" data-why="Believes a better-fitting model removes the problem, when the data simply lack counterparts">A more flexible propensity model would fix it</div>
+      <div class="opt" data-why="Confuses lack of overlap with confounding: the covariates are measured, the comparison is missing">The covariates must be confounded by something unmeasured</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> Overlap is about counterparts. Without trained seekers like them, their effect is not observed, only assumed.</div>
+  </div>
+  <aside class="notes"><p>Answer: A. The 614 trained with tiny scores will carry enormous weights in session 3.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-2-1" data-auto="lab" data-lab="2.1">
+  <aside class="notes"><p>Typical problems: putting need_score or offered into the model "because they predict training"; reading the overlap plot on the probability scale only (the logit panel shows the tails). If the model is not finished, the safety net uses U.propensity.</p></aside>
+</section>
+
+<!-- Session 2 -->
+
+<section class="slide section" id="s2" data-auto="section" data-session="2"></section>
+
+<section class="slide" id="matching-idea" data-lo="LO2">
+  <div class="kicker">Matching</div>
+  <h2>Give each trained seeker an untrained twin with the same score</h2>
+  <div class="flow">
+    <div class="step c-teal"><b>1 · Score</b>logit of the propensity score</div>
+    <div class="arrow frag" data-frag="b">→</div><div class="step c-cyan frag" data-frag="b"><b>2 · Nearest</b>closest untrained seeker</div>
+    <div class="arrow frag" data-frag="c">→</div><div class="step c-purple frag" data-frag="c"><b>3 · Caliper</b>drop pairs further than 0.2 SD</div>
+    <div class="arrow frag" data-frag="d">→</div><div class="step c-amber frag" data-frag="d"><b>4 · Balance</b>check every covariate</div>
+    <div class="arrow frag" data-frag="e">→</div><div class="step c-coral frag" data-frag="e"><b>5 · Estimate</b>mean difference in pairs</div>
+  </div>
+  <div class="callout tip mt frag" data-frag="e"><b>Takeaway.</b> Matching answers for the trained: it estimates the ATT, request R1.</div>
+  <aside class="notes"><p>Press once per step. The caliper of 0.2 standard deviations of the logit is the common choice in Austin (2011). With replacement, a control can serve several trained seekers.</p></aside>
+</section>
+
+<section class="slide" id="nearest-in-code" data-lo="LO2">
+  <div class="kicker">Lab 2.2, task 1</div>
+  <h2>Sorting once finds 7,567 nearest neighbours without a loop</h2>
+  <pre class="code s" data-file="Lab 2.2"><code class="language-python">order = ci[np.argsort(logit[ci])]          # controls, sorted by score
+pos = np.clip(np.searchsorted(logit[order], logit[ti]), 1, len(ci) - 1)
+left, right = order[pos - 1], order[pos]
+best = np.where(abs(logit[left] - logit[ti]) &lt;= abs(logit[right] - logit[ti]),
+                left, right)
+ok = abs(logit[best] - logit[ti]) &lt;= 0.2 * logit.std()</code></pre>
+  <p class="small mt">Every trained seeker found a control within the caliper; 5,338 distinct controls serve 7,567 pairs, and one control serves 22.</p>
+  <aside class="notes"><p>Packages do this for you (MatchIt in R; several in Python). The course writes it so the caliper and the reuse are visible. The most-used controls are long-unemployed seekers with high scores, of whom the untrained pool has few.</p></aside>
+</section>
+
+<section class="slide" id="balance-table" data-lo="LO2">
+  <div class="kicker">Lab 2.2, task 2</div>
+  <h2>After matching, no covariate differs by more than 0.03 standard deviations</h2>
+  <table class="t">
+    <tr><th>Covariate</th><th class="num">SMD before</th><th class="num">SMD after</th></tr>
+    <tr><td>Months unemployed</td><td class="num">0.92</td><td class="num">0.00</td></tr>
+    <tr><td>Prior wage</td><td class="num">-0.75</td><td class="num">0.00</td></tr>
+    <tr><td>Sex: women</td><td class="num">0.18</td><td class="num">0.02</td></tr>
+    <tr><td>Education: diploma</td><td class="num">-0.09</td><td class="num">-0.01</td></tr>
+    <tr class="hl"><td>Largest of any level</td><td class="num">0.92</td><td class="num">0.03</td></tr>
+  </table>
+  <p class="small mt">Standardised mean difference: difference in means over the pooled standard deviation; below 0.1 counts as balanced (Austin 2009).</p>
+  <aside class="notes"><p>This table is LO2's evidence. Insist on the SMD, not p-values: a matched sample is smaller, so p-values rise even when balance did not improve. A love plot of the same numbers is in the lab's artifacts.</p></aside>
+</section>
+
+<section class="slide" id="matched-estimate" data-lo="LO2">
+  <div class="kicker">Lab 2.2, tasks 3 and 4</div>
+  <h2>The matched effect on the trained is 11.7 points; the truth is 11.0</h2>
+  <div class="cols cols-3">
+    <div class="stat"><div class="big">11.7</div><div class="lbl">matched ATT, points</div></div>
+    <div class="stat"><div class="big">10.4 to 12.9</div><div class="lbl">bootstrap 95% interval</div></div>
+    <div class="stat"><div class="big">11.0</div><div class="lbl">true ATT</div></div>
+  </div>
+  <p class="small mt">The bootstrap held the propensity model fixed, so the interval is a little too narrow. Matching without replacement (stretch): 6,285 pairs, 11.1 points.</p>
+  <aside class="notes"><p>Compare with the naive -4.2 points from yesterday. Then the honest caveat: the interval treats the score as known. A bootstrap that refits the model each time, or the matching-specific standard errors of the literature, is wider.</p></aside>
+</section>
+
+<section class="slide" id="balance-is-not-proof" data-lo="LO2">
+  <div class="kicker">The limit of a balance table</div>
+  <h2>Balance on measured covariates says nothing about unmeasured ones</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>A perfect balance table is compatible with a large hidden confounder</li>
+      <li>Balance checks the propensity model, not the graph</li>
+      <li>The graph of Day 1 is the argument for set B; Day 4 tests how much it matters</li>
+    </ul>
+    <div class="card c-purple"><h4>Report both</h4><p class="small mb0">The balance table shows the comparison is fair on what was measured. The sensitivity analysis says how unfair it would have to be on the rest.</p></div>
+  </div>
+  <aside class="notes"><p>Here the synthetic data have no hidden confounder, so the estimate lands near the truth. In real data you would not know; that is the bridge to Lab 4.3.</p></aside>
+</section>
+
+<section class="slide" id="check-matching" data-lo="LO2">
+  <div class="kicker">Checkpoint</div>
+  <h2>What does the matched estimate describe?</h2>
+  <div class="quiz" data-type="single" data-lo="LO2">
+    <p class="lead">Every trained seeker is matched, with replacement, to the nearest untrained seeker on the score. The mean difference in pairs is 11.7 points. Whom does it describe?</p>
+    <div class="opts">
+      <div class="opt" data-why="Thinks matching rebuilds the whole intake, when untrained seekers without a match are never used">All 60,000 seekers of the intake</div>
+      <div class="opt" data-why="Confuses the controls who were used with the people the estimate is about">The 5,338 untrained seekers used as controls</div>
+      <div class="opt" data-why="Reads any comparison near a line as a cut-off effect">Seekers at the need score line of 60</div>
+      <div class="opt" data-ok>The 7,567 seekers who took the training</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> Each pair starts from a trained seeker, so the average is over the trained: the ATT, request R1.</div>
+  </div>
+  <aside class="notes"><p>Answer: D. If the caliper had dropped trained seekers, the answer would be "the matched trained seekers", and the report would have to say who was dropped.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-2-2" data-auto="lab" data-lab="2.2">
+  <aside class="notes"><p>Typical problems: matching on the score instead of its logit (pairs bunch at the edges); computing balance on the trained against all controls instead of the matched controls; forgetting to count reused controls each time. The check expects the largest |SMD| after matching below 0.1 and the estimate within 3 points of the true ATT.</p></aside>
+</section>
+
+<!-- Session 3 -->
+
+<section class="slide section" id="s3" data-auto="section" data-session="3"></section>
+
+<section class="slide" id="weights-rebuild" data-lo="LO2">
+  <div class="kicker">Inverse probability weighting</div>
+  <h2>Weights make each group stand in for the whole intake</h2>
+  <div class="cols cols-2">
+    <table class="t small">
+      <tr><th>Seeker</th><th class="num">Score</th><th class="num">Weight</th></tr>
+      <tr><td>Trained</td><td class="num">0.20</td><td class="num">1 / 0.20 = 5</td></tr>
+      <tr><td>Trained</td><td class="num">0.80</td><td class="num">1 / 0.80 = 1.25</td></tr>
+      <tr><td>Untrained</td><td class="num">0.20</td><td class="num">1 / 0.80 = 1.25</td></tr>
+      <tr><td>Untrained</td><td class="num">0.80</td><td class="num">1 / 0.20 = 5</td></tr>
+    </table>
+    <ul class="bullets small">
+      <li>A rare kind of trainee counts for many</li>
+      <li>Weighted, both groups have the intake's covariate mix</li>
+      <li>The Hájek estimate: each group's weighted mean over its own weights</li>
+      <li>Target: the average effect over everyone (ATE)</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>Work one row aloud. Then warn: a trained seeker with a score of 0.0005 gets a weight of 2,000. That is where the next slide goes.</p></aside>
+</section>
+
+<section class="slide" id="weights-explode" data-lo="LO2">
+  <div class="kicker">Lab 2.3, tasks 1 to 3</div>
+  <h2>One trained seeker stands for 1,993, and the estimate misses by five points</h2>
+  <div class="cols cols-4">
+    <div class="stat"><div class="big">1,993</div><div class="lbl">largest weight</div></div>
+    <div class="stat"><div class="big">370</div><div class="lbl">effective size of 7,567 trained</div></div>
+    <div class="stat"><div class="big">0.50</div><div class="lbl">weighted SMD of prior wage</div></div>
+    <div class="stat"><div class="big">15.1</div><div class="lbl">weighted ATE, points (truth 10.2)</div></div>
+  </div>
+  <div class="callout warn mt"><b>What goes wrong.</b> Poor overlap turns into a handful of enormous weights; balance fails and the estimate follows a few seekers.</div>
+  <aside class="notes"><p>Kish's effective sample size: the square of the sum of weights over the sum of squares. 370 effective trainees from 7,567 means the estimate rests on a few well-paid trainees with tiny scores. Always print the largest weight and the effective sample size next to a weighted estimate.</p></aside>
+</section>
+
+<section class="slide" id="trimming" data-lo="LO2">
+  <div class="kicker">Lab 2.3, task 4</div>
+  <h2>Trimming to 0.05 to 0.95 restores balance and changes the question</h2>
+  <table class="t">
+    <tr><th></th><th class="num">All seekers</th><th class="num">Trimmed</th></tr>
+    <tr><td>Seekers kept</td><td class="num">60,000</td><td class="num">36,250 (60.4%)</td></tr>
+    <tr><td>Largest weight</td><td class="num">1,993</td><td class="num">20</td></tr>
+    <tr><td>Largest weighted |SMD|</td><td class="num">0.50</td><td class="num">0.03</td></tr>
+    <tr class="hl"><td>Weighted estimate, points</td><td class="num">15.1</td><td class="num">11.0</td></tr>
+    <tr><td>Truth for that group, points</td><td class="num">10.2</td><td class="num">11.1</td></tr>
+  </table>
+  <aside class="notes"><p>The trimmed estimate is close to the truth for the kept seekers, which the lab computes from each synthetic seeker's true effect (U.true_effects). Real data never have that column: in real work the trimmed estimate is reported for the trimmed population, described in words. Source for the band: Crump and colleagues (2009).</p></aside>
+</section>
+
+<section class="slide" id="who-trimming-drops" data-lo="LO2">
+  <div class="kicker">Lab 2.3, task 5</div>
+  <h2>Trimming drops men and the better paid more often</h2>
+  <div class="bars">
+    <div class="row"><span>Men dropped</span><div class="bar c-coral" style="--w:45%"></div><span class="val">45.0%</span></div>
+    <div class="row"><span>Women dropped</span><div class="bar c-teal" style="--w:33%"></div><span class="val">32.9%</span></div>
+    <div class="row"><span>Batin dropped</span><div class="bar c-coral" style="--w:44%"></div><span class="val">44.3%</span></div>
+    <div class="row"><span>Rawdah dropped</span><div class="bar c-teal" style="--w:36%"></div><span class="val">35.7%</span></div>
+  </div>
+  <p class="small mt">Women are 37% of the dropped and 50% of the kept. The trimmed effect describes a poorer, longer-unemployed and more female population than the intake.</p>
+  <aside class="notes"><p>This is the sentence the report must carry: whom the estimate speaks for. Programme evaluations shape who receives public support; a trimmed estimate presented as "the effect" hides who was left out.</p></aside>
+</section>
+
+<section class="slide" id="weights-for-att" data-lo="LO2">
+  <div class="kicker">Weights for each estimand</div>
+  <h2>Change the weights and you change the population the answer is about</h2>
+  <table class="t small">
+    <tr><th>Estimand</th><th>Trained weight</th><th>Untrained weight</th><th class="num">Lab 2.3 estimate</th><th class="num">Truth</th></tr>
+    <tr><td>ATE, all seekers</td><td>1 / ps</td><td>1 / (1 - ps)</td><td class="num">15.1</td><td class="num">10.2</td></tr>
+    <tr><td>ATE, trimmed seekers</td><td>1 / ps</td><td>1 / (1 - ps)</td><td class="num">11.0</td><td class="num">11.1</td></tr>
+    <tr><td>ATT</td><td>1</td><td>ps / (1 - ps)</td><td class="num">12.8</td><td class="num">11.0</td></tr>
+  </table>
+  <p class="small mt">The ATT weights never divide by a tiny score for the trained, so the extreme weights disappear.</p>
+  <aside class="notes"><p>The ATT row comes from the lab's stretch. It is 1.8 points off: weighting is noisier than matching here. Overlap weights (each seeker weighted by the chance of the other treatment) are a further option in the literature; not taught here.</p></aside>
+</section>
+
+<section class="slide" id="check-weights" data-lo="LO2">
+  <div class="kicker">Checkpoint</div>
+  <h2>What should the report say after trimming?</h2>
+  <div class="quiz" data-type="single" data-lo="LO2">
+    <p class="lead">After trimming scores outside 0.05 to 0.95, the weighted estimate is 11.0 points on 36,250 of 60,000 seekers. Which sentence belongs in the report?</p>
+    <div class="opts">
+      <div class="opt" data-why="Presents the effect for a selected group as the effect for everyone">Training raised employment by 11 points across the intake</div>
+      <div class="opt" data-ok>Training raised employment by 11 points among seekers with comparable counterparts, a group with fewer men and fewer well-paid seekers than the intake</div>
+      <div class="opt" data-why="Thinks trimming is a data-cleaning step that needs no mention">Training raised employment by 11 points after outliers were removed</div>
+      <div class="opt" data-why="Believes a trimmed estimate is worthless, when it is valid for a stated population">The estimate cannot be reported because 40% of the data were dropped</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> Trimming changes the population, so the estimate is valid for the kept seekers and must say who they are.</div>
+  </div>
+  <aside class="notes"><p>Answer: B. Option C is the most common phrasing in real reports: the seekers trimmed are not outliers, they are people the programme rarely reached.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-2-3" data-auto="lab" data-lab="2.3">
+  <aside class="notes"><p>Typical problems: dividing the weighted sums by the number of seekers instead of the sum of weights (the Horvitz-Thompson form, far noisier here); trimming and then recomputing the scores on the kept seekers. The checks expect the untrimmed weights to fail balance and the trimmed estimate within 2 points of the truth for the kept seekers.</p></aside>
+</section>
+
+<!-- Session 4 -->
+
+<section class="slide section" id="s4" data-auto="section" data-session="4"></section>
+
+<section class="slide" id="two-models" data-lo="LO2">
+  <div class="kicker">Two routes to one effect</div>
+  <h2>An outcome model predicts both potential outcomes; weights correct its mistakes</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal flat"><h4>Outcome model (g-computation)</h4><p class="small mb0">Fit employment on the covariates in each arm; predict every seeker trained and untrained; average the difference. 9.9 points.</p></div>
+    <div class="card c-coral flat"><h4>Treatment model (weighting)</h4><p class="small mb0">Model who trains; reweight. 15.1 points untrimmed.</p></div>
+  </div>
+  <p class="small mt">Augmented weighting (AIPW) adds to the outcome model's prediction a weighted average of its own residuals (Robins, Rotnitzky and Zhao 1994).</p>
+  <aside class="notes"><p>The outcome model is DS-301's regression used for prediction of both potential outcomes, not for reading a coefficient. Both numbers are from Lab 2.4.</p></aside>
+</section>
+
+<section class="slide" id="aipw-formula" data-lo="LO2">
+  <div class="kicker">Lab 2.4, task 2</div>
+  <h2>AIPW is right when either model is right</h2>
+  <pre class="code" data-file="Lab 2.4"><code class="language-python">psi = (mu1 - mu0
+       + t * (y - mu1) / ps
+       - (1 - t) * (y - mu0) / (1 - ps))
+est = psi.mean()                      # 9.4 points
+se = psi.std(ddof=1) / np.sqrt(len(psi))   # 95% interval 6.3 to 12.5</code></pre>
+  <ul class="bullets small mt">
+    <li>Outcome model right: the residuals average to zero, whatever the weights</li>
+    <li>Propensity model right: the weighted residuals repair the outcome model's bias</li>
+  </ul>
+  <aside class="notes"><p>The standard error comes from the influence function: no bootstrap needed. The interval is wide (6.3 to 12.5) because the untrimmed weights are still in the correction term.</p></aside>
+</section>
+
+<section class="slide" id="ranking" data-lo="LO2">
+  <div class="kicker">Lab 2.4, task 3</div>
+  <h2>Five estimates, each set against the truth of its own estimand</h2>
+  <table class="t">
+    <tr><th>Estimator</th><th>Target</th><th class="num">Estimate</th><th class="num">Truth</th><th class="num">Error</th></tr>
+    <tr><td>Outcome model</td><td>ATE</td><td class="num">9.9</td><td class="num">10.2</td><td class="num">0.3</td></tr>
+    <tr><td>Matching</td><td>ATT</td><td class="num">11.7</td><td class="num">11.0</td><td class="num">0.7</td></tr>
+    <tr><td>Augmented weighting</td><td>ATE</td><td class="num">9.4</td><td class="num">10.2</td><td class="num">0.8</td></tr>
+    <tr><td>Inverse probability weights</td><td>ATE</td><td class="num">15.1</td><td class="num">10.2</td><td class="num">4.9</td></tr>
+    <tr><td>Naive difference</td><td>ATE</td><td class="num">-4.2</td><td class="num">10.2</td><td class="num">14.4</td></tr>
+  </table>
+  <aside class="notes"><p>Points of employment probability. The outcome model wins here because the generator's outcome is a logistic model close to the one fitted; with a wrong outcome model it would not. The ranking is one dataset, not a law.</p></aside>
+</section>
+
+<section class="slide" id="break-a-model" data-lo="LO2">
+  <div class="kicker">Lab 2.4, task 4</div>
+  <h2>Break one model and AIPW holds, as long as overlap does</h2>
+  <table class="t small">
+    <tr><th>Weak model (sex and region only)</th><th class="num">Single-model estimate</th><th class="num">AIPW</th></tr>
+    <tr><td>Weak propensity model</td><td class="num">IPW: -3.8</td><td class="num">9.9</td></tr>
+    <tr><td>Weak outcome model</td><td class="num">outcome model: -3.8</td><td class="num">18.2</td></tr>
+  </table>
+  <div class="callout warn mt"><b>What goes wrong.</b> With the outcome model broken, AIPW leans on the weights, and the extreme weights of Lab 2.3 throw it 8 points off. Double robustness does not repair poor overlap.</div>
+  <aside class="notes"><p>Truth 10.2 points. The first row is the textbook result. The second is the honest one: AIPW beats the broken outcome model, but with weights of up to 2,000 the correction is noisy. Trimming or overlap weights would help; DS-402 adds cross-fitting.</p></aside>
+</section>
+
+<section class="slide" id="for-the-director" data-lo="LO2">
+  <div class="kicker">Lab 2.4, task 5</div>
+  <h2>Two sentences a director can repeat</h2>
+  <div class="card c-navy flat"><p class="mb0">"Across the 2024 and 2025 intakes, taking the training track raised the chance of finding a job within 12 months by about 9 percentage points (95% interval 6 to 13). This holds if age, sex, education, months unemployed, prior wage and region capture why seekers took the training."</p></div>
+  <ul class="bullets small mt">
+    <li>The estimand, the number with its interval, one assumption</li>
+    <li>No method names; the memo carries them</li>
+  </ul>
+  <aside class="notes"><p>Read two participants' sentences aloud. Common faults: "caused a 9% increase" (percent against points), or no assumption at all.</p><p>Then ask what the sentence still leaves out: four seekers in ten have no comparable counterpart, so for them the 9 points rest on the outcome model, not on data. A third sentence names that group, or the report gives the trimmed estimate for the seekers with counterparts.</p></aside>
+</section>
+
+<section class="slide" id="check-aipw" data-lo="LO2">
+  <div class="kicker">Checkpoint</div>
+  <h2>When does augmented weighting protect you?</h2>
+  <div class="quiz" data-type="single" data-lo="LO2">
+    <p class="lead">An analyst says: "I used augmented weighting, so my estimate is safe even if my models are wrong." When is that claim true?</p>
+    <div class="opts">
+      <div class="opt" data-why="Reads double robustness as robustness to everything">Always, because AIPW combines two models</div>
+      <div class="opt" data-why="Thinks the method fixes confounders that are not in the data">When a confounder is missing from both models</div>
+      <div class="opt" data-ok>When at least one of the two models is right and overlap is adequate</div>
+      <div class="opt" data-why="Believes a large sample replaces correct models">When the sample has more than 10,000 rows</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> AIPW needs one correct model, and its correction term divides by the scores, so extreme weights still hurt.</div>
+  </div>
+  <aside class="notes"><p>Answer: C. Bring back the 18.2 from the previous slide if the room picks A.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-2-4" data-auto="lab" data-lab="2.4">
+  <aside class="notes"><p>Typical problems: fitting one outcome model with a training term instead of one per arm (fine if interactions are included, otherwise biased when the effect varies); predicting mu1 only for the trained. The bootstrap stretch refits both models and takes a minute or two in full mode.</p></aside>
+</section>
+
+<section class="slide" id="wrap-up">
+  <div class="kicker">Day 2 · wrap-up</div>
+  <h2>Three things to keep</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Overlap first</h4><p class="small mb0">It decides whom the estimate can speak for. Report who lacks it, by sex and region.</p></div>
+    <div class="card c-coral"><h4>Balance, not accuracy</h4><p class="small mb0">Judge the propensity model by the SMD table. Print the largest weight and the effective sample size.</p></div>
+    <div class="card c-purple"><h4>One right model</h4><p class="small mb0">AIPW needs one of two, and overlap. None of them fixes a confounder outside the file.</p></div>
+  </div>
+  <aside class="notes"><p>Ask for one number each table would put in front of the director, with its population.</p></aside>
+</section>
+
+<section class="slide dark" id="next" data-label="Next">
+  <div class="kicker">Next</div>
+  <h2>Day 3: Panels and timing</h2>
+  <p class="lead">Tomorrow the question moves from seekers to regions: the wage subsidy that reached ten regions in four years, and the apprenticeship that only Ghadir has. Finish any lab at home.</p>
+  <aside class="notes"><p>No new installs: linearmodels and statsmodels are in the environment already. Suggest reading the first pages of Goodman-Bacon (2021) for those who want the theory of tomorrow's session 3.</p></aside>
+</section>

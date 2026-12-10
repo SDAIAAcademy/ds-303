@@ -1,0 +1,55 @@
+{
+ "density": [
+  1.7050292289155777e-09,
+  0.009823640422236326,
+  0.017248954939124025
+ ],
+ "jumps": {
+  "__frame__": {
+   "columns": [
+    "covariate",
+    "jump",
+    "p_robust"
+   ],
+   "index": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "data": [
+    [
+     "age",
+     0.0900392818,
+     0.7313235493
+    ],
+    [
+     "female",
+     -0.0259195774,
+     0.1067762897
+    ],
+    [
+     "months_unemployed",
+     2.2025225041,
+     1.0694e-06
+    ],
+    [
+     "prior_wage_k",
+     0.2281612425,
+     0.2487859375
+    ]
+   ]
+  }
+ },
+ "placebo": {
+  "50.0": [
+   -0.015310847304039976,
+   0.3558649101340243
+  ],
+  "70.0": [
+   0.0674264405610484,
+   0.13144555944275169
+  ]
+ },
+ "text": "The score bunches just above 60 and the seekers there have been unemployed about two months longer than those just below, so some scores were moved over the line. The sharp estimate compares unlike groups and is probably too low, since long-unemployed seekers find work less often; the donut estimate removes the moved seekers but is too imprecise to settle the size. Report the effect of the offer as positive but uncertain, and ask the programme team how scores near 60 were set."
+}
