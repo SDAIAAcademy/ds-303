@@ -1,0 +1,11 @@
+{
+ "gamma": 1.3,
+ "rv": [
+  0.1025946858145634,
+  0.009276911904734073,
+  11.059141971824548,
+  30044,
+  0.061800247410703335
+ ],
+ "text": "The analyst's matched estimate is 8.2 percentage points. It would stop being statistically significant if an unmeasured trait could give one seeker of a pair 1.30 times the other's odds of being trained. In the regression version, a confounder would have to explain 6% of the remaining variation in both training and employment to bring the effect to zero; months unemployed, a strong measured driver of training, explains 13.9% of training and 2.1% of employment, and a hidden confounder that strong could move the estimate by at most 9.3 points. Education, which the file lacks, is the obvious candidate, and its strength should be checked before the estimate is used."
+}

@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-ax="deck" data-track="data-science">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 1 · Questions, estimands and graphs · Causal Inference from Observational Data</title>
+<meta name="generator" content="SDAIA Academy engine 1.0.0">
+<link rel="icon" href="../_engine/icon.svg">
+<link rel="alternate" type="text/markdown" href="day1.md">
+<link rel="describedby" href="../llms.txt">
+<link rel="stylesheet" href="../_engine/academy.css">
+</head>
+<body>
+<div class="deck" data-course="Causal Inference from Observational Data" data-track="data-science" data-day="Day 1">
+<section class="slide title" id="title" data-auto="title" data-label="Welcome" data-n="1">
+  <div class="kicker">SDAIA Academy · Causal Inference from Observational Data</div>
+  <h1>Questions, estimands and graphs</h1>
+  <p class="lead mt">Day 1: Write the question before the method, and let the graph decide what to adjust for</p>
+  <div class="meta"><span class="track">Data Science Track</span><span>4 teaching days + capstone day</span><span>4 sessions · 4 labs</span><span>DS-303</span></div>
+  <aside class="notes"><p>Welcome the room and introduce yourself. Ask one question to calibrate: who has had to answer "did the programme work?" without an experiment? Most hands go up; that is the course.</p><p>Check that everyone did the pre-work (potential outcomes, two hours) and the entry quiz; collect the quiz scores privately. Today has no estimation of note: it is about the question and the graph, which is where most observational analyses go wrong. Four sessions, each with a 25-minute lab.</p></aside>
+</section>
+
+<section class="slide" id="agenda" data-auto="agenda" data-label="Agenda" data-n="2">
+  <div class="kicker">Today</div>
+  <h2>Questions, estimands and graphs</h2>
+  <div class="agenda"><div class="item"><div><b>Session 1 · From a question to an estimand</b><small>A causal question becomes a quantity with a population, a contrast, an outcome and a time before any method is chosen</small></div></div><div class="item"><div><b>Session 2 · Causal graphs</b><small>A causal graph writes down which variables cause which; its paths show where association comes from</small></div></div><div class="item"><div><b>Session 3 · What to adjust for</b><small>The backdoor criterion picks an adjustment set; colliders, mediators and other bad controls stay out</small></div></div><div class="item"><div><b>Session 4 · Why naive comparisons fail</b><small>Simulated data with a known effect show how confounding and collider bias move an estimate, and why randomisation does not</small></div></div></div>
+</section>
+
+<!-- Session 1 -->
+
+<section class="slide section" id="s1" data-auto="section" data-session="1" data-n="3">
+  <div class="kicker">Session 1</div>
+  <h1>From a question to an estimand</h1>
+  <ul class="bullets outcomes"><li>Write a causal question as potential outcomes</li><li>Distinguish the average effect, the effect on the treated and the effect on the untreated</li><li>Name the five parts of an estimand for a programme request</li></ul>
+  <div class="sess-no">01</div>
+</section>
+
+<section class="slide" id="no-experiment-was-run" data-lo="LO5" data-n="4" data-session="1">
+  <div class="kicker">The case</div>
+  <h2>The Fund ran three programmes and randomised none of them</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Training track</h4><p class="small mb0">Offered to job seekers with a need score of 60 or more; 7,567 of 60,000 seekers in the 2024 and 2025 intakes took it.</p></div>
+    <div class="card c-coral"><h4>Wage subsidy</h4><p class="small mb0">Reached ten of 13 regions in four different years, 2021 to 2024. Three regions still have none.</p></div>
+    <div class="card c-purple"><h4>Graduate apprenticeship</h4><p class="small mb0">Started in one region, Ghadir, in the first quarter of 2023. No other region has it.</p></div>
+  </div>
+  <p class="small mt">Rimal Employment Fund is fictional; all data are synthetic with known true effects, so every estimate this week can be set against the truth.</p>
+  <aside class="notes"><p>Introduce the people, by role: the director of programme evaluation asks the questions; participants work as an evaluation analyst; the data governance officer says what the data rules allow. Each programme gets its own design this week: selection on observables (Day 2), panels (Day 3), the cut-off (Day 4).</p><p>Stress that real evaluations never have a truth column. Here it is a teaching device: it shows when a method that looks reasonable misses.</p></aside>
+</section>
+
+<section class="slide" id="two-outcomes-one-seen" data-lo="LO5" data-n="5" data-session="1">
+  <div class="kicker">Potential outcomes</div>
+  <h2>Every job seeker has two outcomes, and we only ever see one</h2>
+  <div class="cols cols-2">
+    <table class="t small">
+      <tr><th>Seeker</th><th>Trained</th><th class="num">Employed if trained</th><th class="num">Employed if not</th></tr>
+      <tr><td>A</td><td>yes</td><td class="num">1</td><td class="num">?</td></tr>
+      <tr><td>B</td><td>yes</td><td class="num">1</td><td class="num">?</td></tr>
+      <tr><td>C</td><td>no</td><td class="num">?</td><td class="num">1</td></tr>
+      <tr><td>D</td><td>no</td><td class="num">?</td><td class="num">0</td></tr>
+      <tr><td>E</td><td>no</td><td class="num">?</td><td class="num">1</td></tr>
+      <tr><td>F</td><td>yes</td><td class="num">0</td><td class="num">?</td></tr>
+    </table>
+    <ul class="bullets">
+      <li>The effect for one seeker is the difference between the two columns</li>
+      <li>One of the two is always missing: this is a <b>missing-data problem</b></li>
+      <li>Every method this week fills the question marks with an assumption</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>This is the pre-work in one slide. Ask: what would we need to know about seeker A to say whether training helped A? The answer is A's employment without training, which nobody saw.</p><p>Lab 1.1 shows the same six seekers with both columns filled, the view no real file gives.</p></aside>
+</section>
+
+<section class="slide" id="ate-att-atu" data-lo="LO5" data-n="6" data-session="1">
+  <div class="kicker">Lab 1.1, the six seekers with both outcomes shown</div>
+  <h2>Average effect, effect on the treated and on the untreated can all differ</h2>
+  <div class="cols cols-4">
+    <div class="stat"><div class="big">0.33</div><div class="lbl">ATE: all six</div></div>
+    <div class="stat"><div class="big">0.67</div><div class="lbl">ATT: the three trained</div></div>
+    <div class="stat"><div class="big">0.00</div><div class="lbl">ATU: the three untrained</div></div>
+    <div class="stat"><div class="big">0.00</div><div class="lbl">naive difference the data show</div></div>
+  </div>
+  <div class="callout warn mt"><b>What goes wrong.</b> The naive comparison of trained and untrained seekers says the training did nothing, while it helped two of the three who took it.</div>
+  <aside class="notes"><p>In the full toy table, A and B would not have found work without training; C, D and E would have done the same either way. The seekers who chose training were the ones it helped. That is why ATT and ATU differ, and why the naive difference answers neither.</p><p>On the Fund's real (synthetic) data the generator's truths are ATE 10.2 points, ATT 11.0 and ATU 10.1: close here, but not by necessity.</p></aside>
+</section>
+
+<section class="slide" id="five-parts" data-lo="LO5" data-n="7" data-session="1">
+  <div class="kicker">Step by step</div>
+  <h2>An estimand names five things before any method is chosen</h2>
+  <div class="flow">
+    <div class="step c-teal"><b>1 · Population</b>whose effect, when</div>
+    <div class="arrow frag" data-frag="b">→</div><div class="step c-cyan frag" data-frag="b"><b>2 · Contrast</b>treatment against what</div>
+    <div class="arrow frag" data-frag="c">→</div><div class="step c-purple frag" data-frag="c"><b>3 · Outcome</b>measured how</div>
+    <div class="arrow frag" data-frag="d">→</div><div class="step c-amber frag" data-frag="d"><b>4 · Time</b>by when</div>
+    <div class="arrow frag" data-frag="e">→</div><div class="step c-coral frag" data-frag="e"><b>5 · Summary</b>a difference in shares, in points</div>
+  </div>
+  <div class="callout tip mt frag" data-frag="e"><b>Takeaway.</b> The kind of effect (ATE, ATT, ATU, an effect at a cut-off) follows from the population.</div>
+  <aside class="notes"><p>Press once per step. Use R1 as the running example: the trained seekers of the 2024 and 2025 intakes; training against no training; employed yes or no; within 12 months of registration; a difference in the share employed.</p><p>DS-301 started this habit for regressions (descriptive, predictive or causal use). Here the use is always causal, and the population decides the kind of effect.</p></aside>
+</section>
+
+<section class="slide" id="three-requests" data-lo="LO5" data-n="8" data-session="1">
+  <div class="kicker">Lab 1.1</div>
+  <h2>The director's three requests ask for three different kinds of effect</h2>
+  <table class="t small">
+    <tr><th>Request</th><th>Who it is about</th><th>Kind</th></tr>
+    <tr><td>R1 · Did training raise employment for those who took it?</td><td>the trained seekers</td><td>ATT</td></tr>
+    <tr><td>R2 · How much would placement rise if the three regions without the subsidy got it?</td><td>Ghadir, Batin, Zahr</td><td>ATU</td></tr>
+    <tr><td>R3 · Does offering training help seekers right at the line of 60?</td><td>seekers at a score of 60</td><td>ITT at the cut-off</td></tr>
+  </table>
+  <p class="small mt">Each answer also needs an assumption: no file shows a trained seeker untrained, a subsidy in a region that never had one, or the effect at 55.</p>
+  <aside class="notes"><p>Do not give the table away before the lab if the room is quick: show it after Lab 1.1 as the key. R2 is the one people get wrong: it asks about regions that never had the subsidy, so it borrows the effect from regions that did and assumes it travels.</p><p>R3 is about the offer, not the training itself, because the Fund controls the offer. Day 4 estimates both.</p></aside>
+</section>
+
+<section class="slide" id="estimand-before-estimator" data-lo="LO5" data-n="9" data-session="1">
+  <div class="kicker">The order of work</div>
+  <h2>Question, estimand, assumptions, then the estimator</h2>
+  <div class="cols cols-2">
+    <ol class="bullets">
+      <li>The question in the requester's words</li>
+      <li>The estimand: five parts and a kind</li>
+      <li>The identifying assumption, from a graph or a design</li>
+      <li>The estimator and its diagnostic</li>
+      <li>The sensitivity of the answer to the assumption</li>
+    </ol>
+    <div class="card c-navy flat"><h4>This week</h4><p class="small mb0">Day 1 does steps 1 to 3. Days 2 to 4 add estimators and diagnostics. Day 4 ends with sensitivity and a design memo that holds all five.</p></div>
+  </div>
+  <div class="callout warn mt"><b>What goes wrong.</b> Starting from "which method should I use?" lets the method choose the question.</div>
+  <aside class="notes"><p>The design memo of Lab 4.4 and the capstone has exactly these five parts. Tell the room now so they recognise it on Day 4.</p></aside>
+</section>
+
+<section class="slide" id="check-estimand" data-lo="LO5" data-n="10" data-session="1">
+  <div class="kicker">Checkpoint</div>
+  <h2>Which kind of effect does this request ask for?</h2>
+  <div class="quiz" data-type="single" data-lo="LO5" data-id="check-estimand-q1">
+    <p class="lead">The director asks: "The minister wants to know what the training did for the 7,567 seekers who actually took it." Which estimand fits?</p>
+    <div class="opts">
+      <div class="opt" data-why="Confuses the people asked about with everyone registered: the average effect covers seekers who never took the training" data-k="A">The average effect over all 60,000 seekers</div>
+      <div class="opt" data-ok data-k="B">The average effect on the seekers who took the training</div>
+      <div class="opt" data-why="Takes the difference the data show for the effect: the untrained are not the trained seekers without training" data-k="C">The difference in employment between trained and untrained seekers</div>
+      <div class="opt" data-why="Reads any eligibility rule as the question: the request is about takers, not seekers at the line" data-k="D">The effect for seekers whose need score is exactly 60</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> The population is the seekers who took it, so the estimand is the effect on the treated (ATT). How to estimate it is a later question.</div>
+  </div>
+  <aside class="notes"><p>Answer: B. If many pick C, return to the six-seeker table: the naive difference was 0 while the ATT was 0.67.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-1-1" data-auto="lab" data-lab="1.1" data-label="Lab 1.1" data-n="11" data-session="1">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 1.1 · 25 min</div><h2>Three requests as estimands</h2><p class="lead small">Rewrite three requests from the Fund's director as estimands with population, contrast, outcome, time and summary measure, then check the kind of effect each asks for against the key.</p><a class="nb" href="../labs/D1_1_rewrite_three_requests.ipynb">D1_1_rewrite_three_requests.ipynb</a></div><ul class="checklist"><li>Read the three requests and the data inventory <span class="min">4 min</span></li><li>Write request R1 as an estimand <span class="min">6 min</span></li><li>Write request R2 as an estimand <span class="min">5 min</span></li><li>Write request R3 as an estimand <span class="min">5 min</span></li><li>Check against the key and name what the data lack <span class="min">5 min</span></li><li class="stretch">✱ Stretch: Write a request from your own work as an estimand</li></ul></div>
+  <aside class="notes"><p>Walk the room. Typical problems: a population without a time frame; "employment" with no horizon; R2 written as an ATT because "the subsidy regions" is read as the regions that had it. The check reads only the kind of effect; read two or three cards aloud at the end.</p><p>No earlier lab is needed. If the setup cell fails in Colab, check that the runtime can reach GitHub.</p></aside>
+</section>
+
+<!-- Session 2 -->
+
+<section class="slide section" id="s2" data-auto="section" data-session="2" data-n="12">
+  <div class="kicker">Session 2</div>
+  <h1>Causal graphs</h1>
+  <ul class="bullets outcomes"><li>Draw a causal graph from a description of a programme</li><li>Classify chains, forks and colliders on a path</li><li>List every path between a treatment and an outcome and say which are open</li></ul>
+  <div class="sess-no">02</div>
+</section>
+
+<section class="slide" id="arrows-are-claims" data-lo="LO1" data-n="13" data-session="2">
+  <div class="kicker">Causal graphs</div>
+  <h2>Every arrow is a claim, and every missing arrow is a stronger one</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>A <b>node</b> is a variable; an <b>arrow</b> says it can change the variable it points to</li>
+      <li>No cycles: a directed acyclic graph (DAG)</li>
+      <li>A missing arrow says "no effect at all", which is the strongest claim on the page</li>
+      <li>The graph comes from knowledge of the programme, not from the data</li>
+    </ul>
+    <div class="card c-teal"><h4>At the Fund</h4><p class="small mb0">The evaluation unit drew the training graph from the eligibility rules, caseworker practice and the labour market: 14 variables, 28 arrows (data/dags.json).</p></div>
+  </div>
+  <aside class="notes"><p>Ask the room for one arrow they would argue about. A common one: does distance to a centre affect employment other than through training? The graph says no. If it does, distance becomes a confounder.</p><p>Drawing tools: DAGitty in the browser; DoWhy and networkx in Python. The lab uses networkx so the tests are code.</p></aside>
+</section>
+
+<section class="slide" id="three-junctions" data-lo="LO1" data-n="14" data-session="2">
+  <div class="kicker">The three building blocks</div>
+  <h2>A path is open through chains and forks, and closed at a collider</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Chain</h4><p class="small"><code>trained → interviews → employed</code></p><p class="small mb0">Open. Adjusting for the middle closes it.</p></div>
+    <div class="card c-cyan"><h4>Fork</h4><p class="small"><code>trained ← months → employed</code></p><p class="small mb0">Open. Adjusting for the middle closes it.</p></div>
+    <div class="card c-coral"><h4>Collider</h4><p class="small"><code>trained → survey ← employed</code></p><p class="small mb0">Closed. Adjusting for the middle, or a descendant of it, opens it.</p></div>
+  </div>
+  <div class="callout tip mt"><b>Takeaway.</b> Adjustment closes chains and forks and opens colliders.</div>
+  <aside class="notes"><p>The collider is the one that surprises people. Example: among seekers who answered the survey, the untrained ones answered mostly because they found work. So among responders, training and employment are related even without any effect.</p></aside>
+</section>
+
+<section class="slide" id="training-graph" data-lo="LO1" data-read="scaled" data-n="15" data-session="2">
+  <div class="kicker">data/dags.json, simplified</div>
+  <h2>The training graph: confounders, a mediator, a collider and an instrument</h2>
+  <div class="figure">
+    <svg viewBox="0 0 900 360" role="img" aria-label="Training points to employment directly and through interviews. Age, sex, education, months unemployed, prior wage and region point to both. Distance and the offer point only to training. Training and employment both point to the survey response.">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b7f"/></marker></defs>
+      <g font-family="sans-serif" font-size="15" text-anchor="middle">
+        <rect x="350" y="10" width="200" height="40" rx="8" fill="#fde7c4"/><text x="450" y="36">age, sex, education,</text>
+        <rect x="330" y="52" width="240" height="30" rx="8" fill="#fde7c4"/><text x="450" y="73">months, prior wage, region</text>
+        <rect x="80" y="170" width="150" height="44" rx="8" fill="#c9eeea"/><text x="155" y="198">trained</text>
+        <rect x="670" y="170" width="160" height="44" rx="8" fill="#fadbd3"/><text x="750" y="198">employed_12m</text>
+        <rect x="370" y="140" width="160" height="40" rx="8" fill="#e6e9ef"/><text x="450" y="165">interviews_6m</text>
+        <rect x="370" y="290" width="160" height="40" rx="8" fill="#e6e9ef"/><text x="450" y="315">survey_responded</text>
+        <rect x="20" y="290" width="160" height="40" rx="8" fill="#e6e9ef"/><text x="100" y="315">distance, offer</text>
+        <line x1="400" y1="82" x2="190" y2="168" stroke="#5b6b7f" stroke-width="2" marker-end="url(#ah)"/>
+        <line x1="500" y1="82" x2="710" y2="168" stroke="#5b6b7f" stroke-width="2" marker-end="url(#ah)"/>
+        <line x1="230" y1="185" x2="368" y2="162" stroke="#5b6b7f" stroke-width="2" marker-end="url(#ah)"/>
+        <line x1="530" y1="162" x2="668" y2="185" stroke="#5b6b7f" stroke-width="2" marker-end="url(#ah)"/>
+        <line x1="230" y1="200" x2="668" y2="200" stroke="#5b6b7f" stroke-width="2" marker-end="url(#ah)"/>
+        <line x1="190" y1="214" x2="400" y2="288" stroke="#5b6b7f" stroke-width="2" marker-end="url(#ah)"/>
+        <line x1="710" y1="214" x2="500" y2="288" stroke="#5b6b7f" stroke-width="2" marker-end="url(#ah)"/>
+        <line x1="110" y1="290" x2="140" y2="216" stroke="#5b6b7f" stroke-width="2" marker-end="url(#ah)"/>
+      </g>
+    </svg>
+    <div class="caption">The full graph also has the need score (caused by five of the covariates) leading to the offer.</div>
+  </div>
+  <aside class="notes"><p>Walk the graph from left to right. The yellow box stands for six covariates, each with arrows to both training and employment. Interviews are a mediator: part of the effect. The survey response is a collider. Distance and the offer reach employment only through training.</p><p>In Lab 1.2 participants draft the full graph themselves from the unit's note, then compare it with the file.</p></aside>
+</section>
+
+<section class="slide" id="seventy-paths" data-lo="LO1" data-n="16" data-session="2">
+  <div class="kicker">Lab 1.2, counted by code</div>
+  <h2>Seventy paths join training and employment; two of them are the effect</h2>
+  <div class="cols cols-4">
+    <div class="stat"><div class="big">70</div><div class="lbl">paths in all</div></div>
+    <div class="stat"><div class="big">2</div><div class="lbl">causal: direct and through interviews</div></div>
+    <div class="stat"><div class="big">58</div><div class="lbl">backdoor: start with an arrow into training</div></div>
+    <div class="stat"><div class="big">10</div><div class="lbl">other: turn at a collider</div></div>
+  </div>
+  <p class="small mt">A <b>backdoor path</b> starts with an arrow into the treatment. It carries association from common causes, not effect.</p>
+  <aside class="notes"><p>The counts come from the lab's solution run on data/dags.json. Nobody lists 70 paths by hand: the point of writing the test in code is that the graph can grow.</p></aside>
+</section>
+
+<section class="slide" id="open-backdoors" data-lo="LO1" data-n="17" data-session="2">
+  <div class="kicker">Lab 1.2, with nothing adjusted</div>
+  <h2>Nineteen backdoor paths are open, so the naive comparison is confounded</h2>
+  <table class="t">
+    <tr><th>Kind of path</th><th class="num">Open</th><th class="num">Blocked</th></tr>
+    <tr><td>Causal</td><td class="num">2</td><td class="num">0</td></tr>
+    <tr class="hl"><td>Backdoor</td><td class="num">19</td><td class="num">39</td></tr>
+    <tr><td>Other (through a collider)</td><td class="num">0</td><td class="num">10</td></tr>
+  </table>
+  <p class="small mt">The need score blocks 46 paths by itself, as a collider of the covariates that make it up. Adjusting for it alone would open them.</p>
+  <aside class="notes"><p>Open with nothing adjusted means: no collider on the path. The 19 open backdoor paths all run through one of the six covariates, which is why Lab 1.3's answer is that set.</p><p>The need score is a good discussion: it is the strongest predictor of training, and still not a confounder.</p></aside>
+</section>
+
+<section class="slide" id="graphs-in-code" data-lo="LO1" data-n="18" data-session="2">
+  <div class="kicker">Tools</div>
+  <h2>A graph in code can be tested, not only drawn</h2>
+  <div class="cols cols-2">
+    <pre class="code s" data-file="Lab 1.2"><code class="language-python">g = U.dag(<span class="hljs-string">&quot;training&quot;</span>)          <span class="hljs-comment"># networkx DiGraph</span>
+P = U.paths(g, <span class="hljs-string">&quot;trained&quot;</span>, <span class="hljs-string">&quot;employed_12m&quot;</span>)
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">kind</span>(<span class="hljs-params">path</span>):
+    steps = <span class="hljs-built_in">list</span>(<span class="hljs-built_in">zip</span>(path, path[<span class="hljs-number">1</span>:]))
+    <span class="hljs-keyword">if</span> <span class="hljs-built_in">all</span>(g.has_edge(a, b) <span class="hljs-keyword">for</span> a, b <span class="hljs-keyword">in</span> steps):
+        <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;causal&quot;</span>
+    <span class="hljs-keyword">if</span> g.has_edge(path[<span class="hljs-number">1</span>], path[<span class="hljs-number">0</span>]):
+        <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;backdoor&quot;</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;other&quot;</span></code></pre>
+    <ul class="bullets small">
+      <li><b>DAGitty</b>: draw in the browser, read adjustment sets</li>
+      <li><b>DoWhy</b>: a graph, an estimand and refutation tests in Python</li>
+      <li><b>networkx</b>: d-separation as one function call</li>
+      <li>All three give the same sets for the same graph</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>Tools are examples. The course uses networkx (d-separation is built in) plus small helpers in rimal.py, so participants see every step. Show DAGitty in the browser for one minute if the room has not seen it.</p></aside>
+</section>
+
+<section class="slide" id="check-collider" data-lo="LO1" data-n="19" data-session="2">
+  <div class="kicker">Checkpoint</div>
+  <h2>What happens on this path when you adjust?</h2>
+  <div class="quiz" data-type="single" data-lo="LO1" data-id="check-collider-q1">
+    <p class="lead">The path is <code>trained → survey_responded ← employed_12m</code>. An analyst keeps only seekers who answered the follow-up survey. What happens to this path?</p>
+    <div class="opts">
+      <div class="opt" data-why="Treats every middle variable as a confounder whose adjustment closes the path" data-k="A">It closes, so the comparison is cleaner</div>
+      <div class="opt" data-why="Thinks a path through a variable caused by the treatment carries the effect" data-k="B">It carries more of the training effect</div>
+      <div class="opt" data-ok data-k="C">It opens, and training and employment become associated through it</div>
+      <div class="opt" data-why="Believes restricting a sample is not adjusting: selecting on a variable conditions on it" data-k="D">Nothing, because no variable was added to a model</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> Both arrows point into the survey response, so it is a collider. Selecting on it conditions on it, which opens the path.</div>
+  </div>
+  <aside class="notes"><p>Answer: C. The point of option D: restricting the sample is a form of conditioning. Lab 1.4 measures the damage on the Fund's records: about 6 points.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-1-2" data-auto="lab" data-lab="1.2" data-label="Lab 1.2" data-n="20" data-session="2">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 1.2 · 25 min</div><h2>Every path from training to employment</h2><p class="lead small">Draw the graph for the training track from the evaluation unit's note and compare it with the unit's, list every path between training and employment, label each one causal or backdoor and mark which are open when nothing is adjusted.</p><a class="nb" href="../labs/D1_2_draw_graph_training.ipynb">D1_2_draw_graph_training.ipynb</a></div><ul class="checklist"><li>Draft the training graph from the unit's note and compare it with the unit's <span class="min">8 min</span></li><li>List every path between training and employment <span class="min">3 min</span></li><li>Label each path causal or backdoor <span class="min">6 min</span></li><li>Mark which paths are open with nothing adjusted <span class="min">5 min</span></li><li>Explain two paths in words <span class="min">3 min</span></li><li class="stretch">✱ Stretch: Add an arrow you believe is missing and see which paths change</li></ul></div>
+  <aside class="notes"><p>AI-off lab. Task 1 has participants draft the 28 arrows from the evaluation unit's note before the file is loaded: give them the full eight minutes, then ask which arrow they missed or added and whether the note supports it (prior wage into interviews is easy to miss). Typical problems later: labelling a path "backdoor" because it contains an arrow into training somewhere, when only the first step decides; treating the need score as a confounder. The check expects 2 causal, 58 backdoor and 10 other paths.</p></aside>
+</section>
+
+<!-- Session 3 -->
+
+<section class="slide section" id="s3" data-auto="section" data-session="3" data-n="21">
+  <div class="kicker">Session 3</div>
+  <h1>What to adjust for</h1>
+  <ul class="bullets outcomes"><li>Apply the backdoor criterion to a candidate adjustment set</li><li>Derive the minimal adjustment sets of a graph</li><li>Justify excluding a collider, a mediator and an instrument</li></ul>
+  <div class="sess-no">03</div>
+</section>
+
+<section class="slide" id="backdoor-criterion" data-lo="LO1" data-n="22" data-session="3">
+  <div class="kicker">The backdoor criterion</div>
+  <h2>A set is valid when it blocks every backdoor path and holds no descendant of the treatment</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal"><h4>1 · No descendants</h4><p class="small mb0">Nothing the treatment causes: no mediator, no collider downstream, no outcome proxy.</p></div>
+    <div class="card c-coral"><h4>2 · Every backdoor path blocked</h4><p class="small mb0">Remove the arrows out of the treatment; the set must d-separate treatment and outcome in what is left.</p></div>
+  </div>
+  <pre class="code s mt" data-file="Lab 1.3"><code class="language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">backdoor_ok</span>(<span class="hljs-params">g, X, Y, Z</span>):
+    <span class="hljs-keyword">if</span> <span class="hljs-built_in">set</span>(Z) &amp; nx.descendants(g, X):
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span>
+    g_cut = g.copy()
+    g_cut.remove_edges_from(<span class="hljs-built_in">list</span>(g.out_edges(X)))
+    <span class="hljs-keyword">return</span> U.d_separated(g_cut, X, Y, Z)</code></pre>
+  <aside class="notes"><p>Two conditions, five lines. Removing the arrows out of the treatment leaves only the paths that are not the effect; the set must close all of them.</p><p>Source: Hernán and Robins, What If, chapters 6 and 7 (in the course sources).</p></aside>
+</section>
+
+<section class="slide" id="five-candidate-sets" data-lo="LO1" data-n="23" data-session="3">
+  <div class="kicker">Lab 1.3, task 2</div>
+  <h2>Adding the wrong variable to a valid set makes it invalid</h2>
+  <table class="t">
+    <tr><th>Set</th><th>Verdict</th></tr>
+    <tr><td>A · nothing</td><td>invalid</td></tr>
+    <tr class="hl"><td>B · age, sex, education, months unemployed, prior wage, region</td><td>valid</td></tr>
+    <tr><td>C · B + interviews_6m</td><td>invalid</td></tr>
+    <tr><td>D · B + survey_responded</td><td>invalid</td></tr>
+    <tr class="hl"><td>E · B with region_unemployment for region</td><td>valid</td></tr>
+  </table>
+  <aside class="notes"><p>Ask the room to predict each verdict before revealing. C breaks the first condition (interviews are a descendant of training); D breaks it too and also opens the collider path. E is valid because the region affects employment only through its unemployment rate in this graph.</p></aside>
+</section>
+
+<section class="slide" id="minimal-sets" data-lo="LO1" data-n="24" data-session="3">
+  <div class="kicker">Lab 1.3, task 3</div>
+  <h2>Each question has its own minimal sets</h2>
+  <table class="t small">
+    <tr><th>Question</th><th>Minimal adjustment sets</th></tr>
+    <tr><td>Training → employment</td><td>{age, sex, education, months unemployed, prior wage, region} or the same with regional unemployment</td></tr>
+    <tr><td>Wage subsidy → placement</td><td>{unemployment before, employer base}</td></tr>
+    <tr><td>Apprenticeship → graduate employment</td><td>{university places, industry mix}</td></tr>
+  </table>
+  <p class="small mt">Minimal: no smaller part of the set is valid. Any valid set will do in theory; in practice choose the one you can measure well.</p>
+  <aside class="notes"><p>The search is brute force over subsets of candidates: 4,096 sets for the training question, under a second. In DAGitty the same sets appear in the side panel.</p><p>The subsidy question returns on Day 3: there, the panel design replaces measuring the employer base with region fixed effects, under its own assumption.</p></aside>
+</section>
+
+<section class="slide" id="bad-controls" data-lo="LO1" data-n="25" data-session="3">
+  <div class="kicker">What stays out</div>
+  <h2>Four kinds of variable stay out of the adjustment set</h2>
+  <div class="cols cols-2">
+    <div class="card c-coral flat"><h4>Mediator: interviews_6m</h4><p class="small mb0">Training causes it. Adjusting removes the part of the effect that runs through it.</p></div>
+    <div class="card c-coral flat"><h4>Collider: survey_responded</h4><p class="small mb0">Training and employment both cause it. Adjusting opens a non-causal path.</p></div>
+    <div class="card c-amber flat"><h4>Instrument: distance_km, offered</h4><p class="small mb0">Valid to add but needless; adds variance, and amplifies bias if a confounder is hidden.</p></div>
+    <div class="card c-amber flat"><h4>Collider of covariates: need_score</h4><p class="small mb0">Predicts training strongly, but its only road to employment is through the offer.</p></div>
+  </div>
+  <aside class="notes"><p>"Bad control" is the general name for a variable whose adjustment adds bias. The two coral cards are the planted traps of Lab 1.3; the amber ones are harmless here but costly.</p><p>Each exclusion needs a sentence in the lab: that is the evidence of LO1 ("each exclusion justified").</p></aside>
+</section>
+
+<section class="slide" id="other-graphs-traps" data-lo="LO1" data-n="26" data-session="3">
+  <div class="kicker">The same traps elsewhere</div>
+  <h2>Every graph has a mediator and a collider waiting</h2>
+  <table class="t small">
+    <tr><th>Question</th><th>Mediator</th><th>Collider</th></tr>
+    <tr><td>Wage subsidy → placement</td><td>subsidised hires</td><td>media coverage</td></tr>
+    <tr><td>Apprenticeship → graduate employment</td><td>employer sign-ups</td><td>graduates staying in the region</td></tr>
+  </table>
+  <div class="callout warn mt"><b>What goes wrong.</b> A report that "controls for subsidised hires" asks what the subsidy did apart from the hires it paid for, which is not the director's question.</div>
+  <aside class="notes"><p>Ask: where would "graduates staying in the region" come from in a real analysis? From a dataset of graduates who stayed: selecting on it is the collider again.</p></aside>
+</section>
+
+<section class="slide" id="not-everything" data-lo="LO1" data-n="27" data-session="3">
+  <div class="kicker">A common rule of thumb</div>
+  <h2>Adjusting for everything available is not the safe choice</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>Set D (six covariates plus the survey) adjusts for more, and is biased</li>
+      <li>Set C (plus interviews) adjusts for more, and estimates a different effect</li>
+      <li>Pre-treatment variables are usually safe; post-treatment ones almost never are</li>
+      <li>The graph, not the column list, decides</li>
+    </ul>
+    <div class="card c-teal"><h4>A working rule</h4><p class="small mb0">Adjust for the causes of treatment or outcome measured before treatment, leave out pure instruments, and never adjust for anything the treatment can change.</p></div>
+  </div>
+  <aside class="notes"><p>The working rule is a fallback when the graph is uncertain, not a replacement for drawing it. Ask the room which of the Fund's columns are measured after training: interviews, the survey, the outcome itself.</p></aside>
+</section>
+
+<section class="slide" id="check-adjustment" data-lo="LO1" data-n="28" data-session="3">
+  <div class="kicker">Checkpoint</div>
+  <h2>Which set should the training analysis use?</h2>
+  <div class="quiz" data-type="single" data-lo="LO1" data-id="check-adjustment-q1">
+    <p class="lead">For the effect of training on employment, which set of variables is valid and leaves nothing harmful in?</p>
+    <div class="opts">
+      <div class="opt" data-ok data-k="A">Age, sex, education, months unemployed, prior wage, region</div>
+      <div class="opt" data-why="Assumes adding a strong predictor of the outcome always helps, though interviews are caused by training" data-k="B">The same six plus interviews in the first six months</div>
+      <div class="opt" data-why="Takes the strongest predictor of training for a confounder, though it reaches employment only through the offer" data-k="C">The need score on its own</div>
+      <div class="opt" data-why="Believes adjusting for everything recorded is safest, which includes the collider and the mediator" data-k="D">Every column in the records file</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> The six covariates block every backdoor path and none of them is caused by training.</div>
+  </div>
+  <aside class="notes"><p>Answer: A. If C is popular, show the 46 paths the need score blocks as a collider.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-1-3" data-auto="lab" data-lab="1.3" data-label="Lab 1.3" data-n="29" data-session="3">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 1.3 · 25 min</div><h2>Adjustment sets and two traps</h2><p class="lead small">Write the backdoor test, derive the minimal adjustment sets for three programme questions, and find the seeded collider and bad control with a reason for each exclusion.</p><a class="nb" href="../labs/D1_3_derive_adjustment_sets.ipynb">D1_3_derive_adjustment_sets.ipynb</a></div><ul class="checklist"><li>Write the backdoor test <span class="min">7 min</span></li><li>Test five candidate sets for the training question <span class="min">5 min</span></li><li>Find the minimal sets for the three questions <span class="min">6 min</span></li><li>Name the collider and the bad control, with reasons <span class="min">4 min</span></li><li>Check against the reference sets <span class="min">3 min</span></li><li class="stretch">✱ Stretch: Show that adjusting for distance to a centre is valid but needless</li></ul></div>
+  <aside class="notes"><p>AI-off lab. Typical problems: forgetting the descendant condition, so set C passes; searching all subsets without skipping supersets of sets already found, so "minimal" lists are long. If the backdoor function is not finished, the safety net uses the course's reference test (U.backdoor) so the later tasks still run.</p></aside>
+</section>
+
+<!-- Session 4 -->
+
+<section class="slide section" id="s4" data-auto="section" data-session="4" data-n="30">
+  <div class="kicker">Session 4</div>
+  <h1>Why naive comparisons fail</h1>
+  <ul class="bullets outcomes"><li>Simulate data with a confounder and a known effect</li><li>Compare naive, adjusted and collider-adjusted estimates with the truth</li><li>Explain why the naive training comparison has the wrong sign</li></ul>
+  <div class="sess-no">04</div>
+</section>
+
+<section class="slide" id="randomisation-recap" data-lo="LO1" data-n="31" data-session="4">
+  <div class="kicker">Recap from DS-205</div>
+  <h2>Randomisation cuts every arrow into the treatment</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>A coin decides who is treated, so nothing else can</li>
+      <li>No arrow into treatment means no backdoor path</li>
+      <li>The naive difference then estimates the average effect</li>
+    </ul>
+    <div class="card c-navy flat"><h4>This course</h4><p class="small mb0">No coin was tossed at the Fund. Every method this week replaces the coin with an assumption you must state and test.</p></div>
+  </div>
+  <aside class="notes"><p>This is a prerequisite of the course (DS-205 Designing and Reading Experiments). One slide only: if the room hesitates, ask someone to explain it in their own words before moving on.</p></aside>
+</section>
+
+<section class="slide" id="world-you-wrote" data-lo="LO1" data-n="32" data-session="4">
+  <div class="kicker">Lab 1.4, task 1</div>
+  <h2>A world you wrote is the only place where the truth is known</h2>
+  <pre class="code" data-file="Lab 1.4"><code class="language-python">EFFECT = <span class="hljs-number">1.0</span>
+x = g.normal(size=n)                               <span class="hljs-comment"># the confounder</span>
+t = (g.random(n) &lt; <span class="hljs-number">1</span> / (<span class="hljs-number">1</span> + np.exp(-<span class="hljs-number">1.5</span> * x))).astype(<span class="hljs-built_in">int</span>)
+y = <span class="hljs-number">2</span> + EFFECT * t - <span class="hljs-number">2</span> * x + g.normal(size=n)
+c = t + y + g.normal(size=n)                       <span class="hljs-comment"># a collider</span></code></pre>
+  <p class="small mt">Simulation before analysis: if a method cannot recover an effect you planted, it will not recover one you do not know.</p>
+  <aside class="notes"><p>The habit of fake data first comes from DS-301. Here the fake world is causal: x raises the chance of joining and lowers the outcome, so joiners would have done worse anyway.</p></aside>
+</section>
+
+<section class="slide" id="sim-three-estimates" data-lo="LO1" data-n="33" data-session="4">
+  <div class="kicker">Lab 1.4, 5,000 simulated people, true effect 1.0</div>
+  <h2>The naive estimate has the wrong sign; adjusting for the collider erases the effect</h2>
+  <div class="cols cols-3">
+    <div class="stat"><div class="big">-1.08</div><div class="lbl">naive difference</div></div>
+    <div class="stat"><div class="big">1.04</div><div class="lbl">adjusted for x</div></div>
+    <div class="stat"><div class="big">0.00</div><div class="lbl">adjusted for x and the collider</div></div>
+  </div>
+  <div class="callout warn mt"><b>What goes wrong.</b> Adjusting for x does not protect you: the collider adds its own bias on top of a correct adjustment.</div>
+  <aside class="notes"><p>Numbers from the solution run with seed 0. Over 30 repeated worlds (the stretch, quick mode) the naive estimate averages -1.12 with a spread of 0.09: precise and wrong.</p></aside>
+</section>
+
+<section class="slide" id="records-four-estimates" data-lo="LO1" data-n="34" data-session="4">
+  <div class="kicker">Lab 1.4, the Fund's 60,000 records, true ATE 10.2 points</div>
+  <h2>On the Fund's records the naive comparison says training hurt</h2>
+  <table class="t">
+    <tr><th>Estimate (linear probability model)</th><th class="num">Effect</th><th class="num">Bias</th></tr>
+    <tr><td>Naive difference</td><td class="num">-4.2 points</td><td class="num">-14.4</td></tr>
+    <tr class="hl"><td>Adjusted for set B</td><td class="num">11.7 points</td><td class="num">1.5</td></tr>
+    <tr><td>Set B + interviews (bad control)</td><td class="num">6.4 points</td><td class="num">-3.8</td></tr>
+    <tr><td>Set B, survey responders only (collider)</td><td class="num">4.5 points</td><td class="num">-5.7</td></tr>
+  </table>
+  <aside class="notes"><p>From the lab's solution run. The adjusted estimate is 1.5 points off: a linear model of a binary outcome with an effect that varies is a rough tool. Day 2 does better with propensity scores and augmented weighting.</p></aside>
+</section>
+
+<section class="slide" id="hardest-cases" data-lo="LO1" data-n="35" data-session="4">
+  <div class="kicker">Why the sign flips</div>
+  <h2>The training goes to the hardest cases</h2>
+  <div class="bars">
+    <div class="row"><span>Months unemployed, trained</span><div class="bar c-coral" style="--w:95%"></div><span class="val">19.0</span></div>
+    <div class="row"><span>Months unemployed, untrained</span><div class="bar c-teal" style="--w:50%"></div><span class="val">10.0</span></div>
+    <div class="row"><span>Prior wage, trained (SAR thousand)</span><div class="bar c-coral" style="--w:28%"></div><span class="val">2.8</span></div>
+    <div class="row"><span>Prior wage, untrained (SAR thousand)</span><div class="bar c-teal" style="--w:59%"></div><span class="val">5.9</span></div>
+  </div>
+  <p class="small mt">Both traits lower the chance of a job with or without training, so the untrained are a flattering comparison.</p>
+  <aside class="notes"><p>Means from data/records.csv. This is good programme design (the Fund targets need) and bad news for a naive evaluation. It is also why overlap matters on Day 2: seekers with high prior wages almost never take the training.</p></aside>
+</section>
+
+<section class="slide" id="what-adjustment-cannot" data-lo="LO1" data-n="36" data-session="4">
+  <div class="kicker">The limit</div>
+  <h2>Adjustment fixes only the confounders in the graph and in the file</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>A confounder nobody measured (motivation, a family network) stays in the estimate</li>
+      <li>No test in the data can prove it is absent</li>
+      <li>Two answers: a design that does not need it (Days 3 and 4), or a sensitivity analysis (Day 4)</li>
+    </ul>
+    <div class="card c-purple"><h4>Data rules</h4><p class="small mb0">Prior wages sit with another agency. Adding them takes a data-sharing agreement; the data governance officer checks it against the national Data Sharing Policy before anyone joins files.</p></div>
+  </div>
+  <aside class="notes"><p>The data rules return in Lab 4.3 (an earlier analyst who had no education column) and in the design memo of Lab 4.4. Name the references now; do not summarise their content: the Personal Data Protection Law, the General Rules for Secondary Use of Data and the Data Sharing Policy, all on sdaia.gov.sa.</p></aside>
+</section>
+
+<section class="slide" id="check-naive" data-lo="LO1" data-n="37" data-session="4">
+  <div class="kicker">Checkpoint</div>
+  <h2>Why is the naive estimate negative?</h2>
+  <div class="quiz" data-type="single" data-lo="LO1" data-id="check-naive-q1">
+    <p class="lead">Trained seekers were employed less often than untrained ones (44% against 49%), yet the true effect of training is +10 points. What explains the gap?</p>
+    <div class="opts">
+      <div class="opt" data-why="Reads a negative difference as evidence of harm, ignoring who was compared" data-k="A">The training harmed some seekers and helped others</div>
+      <div class="opt" data-why="Thinks a large sample removes bias: 60,000 rows shrink noise, not confounding" data-k="B">The sample is too small to see the effect</div>
+      <div class="opt" data-why="Blames the outcome measure when the comparison is the problem" data-k="C">Employment within 12 months is too short a horizon</div>
+      <div class="opt" data-ok data-k="D">Trained seekers had longer unemployment and lower prior wages, which lower employment anyway</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> Months unemployed and prior wage cause both training and employment. They open backdoor paths that make the trained look worse than they are.</div>
+  </div>
+  <aside class="notes"><p>Answer: D. Follow up: which two arrows in the graph produce this? months_unemployed into both, prior_wage into both.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-1-4" data-auto="lab" data-lab="1.4" data-label="Lab 1.4" data-n="38" data-session="4">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 1.4 · 25 min</div><h2>Naive, adjusted and the truth</h2><p class="lead small">Simulate a confounded programme with a known effect, set naive, adjusted and collider-adjusted estimates against the truth, then make the same three comparisons on the Fund's records.</p><a class="nb" href="../labs/D1_4_simulate_confounded_data.ipynb">D1_4_simulate_confounded_data.ipynb</a></div><ul class="checklist"><li>Simulate a confounded programme with a known effect <span class="min">6 min</span></li><li>Naive and adjusted estimates against the truth <span class="min">5 min</span></li><li>Add a collider and adjust for it <span class="min">5 min</span></li><li>The same comparisons on the Rimal records <span class="min">6 min</span></li><li>One table of biases <span class="min">3 min</span></li><li class="stretch">✱ Stretch: Repeat the simulation 200 times and plot the spread of each estimate</li></ul></div>
+  <aside class="notes"><p>Typical problems: a simulation where t does not depend on x (then naive equals adjusted, and the point is lost); adjusting for the collider in the records by restricting the wrong group. The checks expect the naive records estimate below zero and set B within 2 points of the truth.</p></aside>
+</section>
+
+<section class="slide" id="wrap-up" data-n="39" data-session="4">
+  <div class="kicker">Day 1 · wrap-up</div>
+  <h2>Three things to keep</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Estimand first</h4><p class="small mb0">Population, contrast, outcome, time, summary. The kind of effect follows from the population.</p></div>
+    <div class="card c-coral"><h4>The graph decides</h4><p class="small mb0">Block every backdoor path; adjust for nothing the treatment causes.</p></div>
+    <div class="card c-purple"><h4>Naive can flip the sign</h4><p class="small mb0">-4.2 points naive, +10.2 true: the training goes to the hardest cases.</p></div>
+  </div>
+  <aside class="notes"><p>Ask each table for one sentence they would say to the director about the training track today. Good answers say what they cannot claim yet.</p></aside>
+</section>
+
+<section class="slide dark" id="next" data-label="Next" data-n="40" data-session="4">
+  <div class="kicker">Next</div>
+  <h2>Day 2: Selection on observables</h2>
+  <p class="lead">Tomorrow the six covariates of set B go into propensity scores, matching and weighting. Finish any lab at home; each starts from the supplied files.</p>
+  <aside class="notes"><p>Nothing to install. Remind the room that tomorrow's labs use the estimation AI policy: an assistant may explain, not write the analysis.</p></aside>
+</section>
+</div>
+<script type="application/json" id="academy-data">{"v":1,"engine":"1.0.0","build":{"at":"2026-12-09T19:10:40Z","version":"2027.1.0","commit":"988c5f8"},"course":{"id":"ds-303","code":"DS-303","title":"Causal Inference from Observational Data","track":"data-science","lang":"en","dir":"ltr","url":"https://sdaiaacademy.github.io/ds-303/","repo":"SDAIAAcademy/ds-303","home":"../index.html"},"deck":{"id":"day1","kind":"day","day":1,"label":"Day 1","title":"Questions, estimands and graphs","prev":null,"next":"day2.html","md":"day1.md","alt":{}},"sessions":[{"n":1,"label":"Session 1","title":"From a question to an estimand","slide":"s1","outcomes":["Write a causal question as potential outcomes","Distinguish the average effect, the effect on the treated and the effect on the untreated","Name the five parts of an estimand for a programme request"],"minutes":50,"lab":{"id":"1.1","title":"Three requests as estimands","minutes":25,"href":"../labs/D1_1_rewrite_three_requests.ipynb"}},{"n":2,"label":"Session 2","title":"Causal graphs","slide":"s2","outcomes":["Draw a causal graph from a description of a programme","Classify chains, forks and colliders on a path","List every path between a treatment and an outcome and say which are open"],"minutes":50,"lab":{"id":"1.2","title":"Every path from training to employment","minutes":25,"href":"../labs/D1_2_draw_graph_training.ipynb"}},{"n":3,"label":"Session 3","title":"What to adjust for","slide":"s3","outcomes":["Apply the backdoor criterion to a candidate adjustment set","Derive the minimal adjustment sets of a graph","Justify excluding a collider, a mediator and an instrument"],"minutes":50,"lab":{"id":"1.3","title":"Adjustment sets and two traps","minutes":25,"href":"../labs/D1_3_derive_adjustment_sets.ipynb"}},{"n":4,"label":"Session 4","title":"Why naive comparisons fail","slide":"s4","outcomes":["Simulate data with a confounder and a known effect","Compare naive, adjusted and collider-adjusted estimates with the truth","Explain why the naive training comparison has the wrong sign"],"minutes":50,"lab":{"id":"1.4","title":"Naive, adjusted and the truth","minutes":25,"href":"../labs/D1_4_simulate_confounded_data.ipynb"}}],"slides":[{"id":"title","n":1,"title":"Questions, estimands and graphs","kind":"title","session":0,"hash":"c74f4419","md":"#### [day1#title] Questions, estimands and graphs\n\n*SDAIA Academy · Causal Inference from Observational Data*\n\nDay 1: Write the question before the method, and let the graph decide what to adjust for\n\nData Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · DS-303","notes":"Welcome the room and introduce yourself. Ask one question to calibrate: who has had to answer \"did the programme work?\" without an experiment? Most hands go up; that is the course.\n\nCheck that everyone did the pre-work (potential outcomes, two hours) and the entry quiz; collect the quiz scores privately. Today has no estimation of note: it is about the question and the graph, which is where most observational analyses go wrong. Four sessions, each with a 25-minute lab.","minutes":null,"lo":[]},{"id":"agenda","n":2,"title":"Questions, estimands and graphs","kind":"content","session":0,"hash":"b1d75e10","md":"#### [day1#agenda] Questions, estimands and graphs\n\n*Today*\n\n- **Session 1 · From a question to an estimand**: A causal question becomes a quantity with a population, a contrast, an outcome and a time before any method is chosen\n- **Session 2 · Causal graphs**: A causal graph writes down which variables cause which; its paths show where association comes from\n- **Session 3 · What to adjust for**: The backdoor criterion picks an adjustment set; colliders, mediators and other bad controls stay out\n- **Session 4 · Why naive comparisons fail**: Simulated data with a known effect show how confounding and collider bias move an estimate, and why randomisation does not","notes":"","minutes":null,"lo":[]},{"id":"s1","n":3,"title":"From a question to an estimand","kind":"section","session":1,"hash":"41150f2b","md":"#### [day1#s1] From a question to an estimand\n\n*Session 1*\n\n- Write a causal question as potential outcomes\n- Distinguish the average effect, the effect on the treated and the effect on the untreated\n- Name the five parts of an estimand for a programme request","notes":"","minutes":null,"lo":["LO5"]},{"id":"no-experiment-was-run","n":4,"title":"The Fund ran three programmes and randomised none of them","kind":"content","session":1,"hash":"04cd95d6","md":"#### [day1#no-experiment-was-run] The Fund ran three programmes and randomised none of them\n\n*The case*\n\n- **Training track.** Offered to job seekers with a need score of 60 or more; 7,567 of 60,000 seekers in the 2024 and 2025 intakes took it.\n- **Wage subsidy.** Reached ten of 13 regions in four different years, 2021 to 2024. Three regions still have none.\n- **Graduate apprenticeship.** Started in one region, Ghadir, in the first quarter of 2023. No other region has it.\n\nRimal Employment Fund is fictional; all data are synthetic with known true effects, so every estimate this week can be set against the truth.","notes":"Introduce the people, by role: the director of programme evaluation asks the questions; participants work as an evaluation analyst; the data governance officer says what the data rules allow. Each programme gets its own design this week: selection on observables (Day 2), panels (Day 3), the cut-off (Day 4).\n\nStress that real evaluations never have a truth column. Here it is a teaching device: it shows when a method that looks reasonable misses.","minutes":null,"lo":["LO5"]},{"id":"two-outcomes-one-seen","n":5,"title":"Every job seeker has two outcomes, and we only ever see one","kind":"content","session":1,"hash":"a315bafa","md":"#### [day1#two-outcomes-one-seen] Every job seeker has two outcomes, and we only ever see one\n\n*Potential outcomes*\n\n| Seeker | Trained | Employed if trained | Employed if not |\n| --- | --- | --- | --- |\n| A | yes | 1 | ? |\n| B | yes | 1 | ? |\n| C | no | ? | 1 |\n| D | no | ? | 0 |\n| E | no | ? | 1 |\n| F | yes | 0 | ? |\n\n- The effect for one seeker is the difference between the two columns\n- One of the two is always missing: this is a **missing-data problem**\n- Every method this week fills the question marks with an assumption","notes":"This is the pre-work in one slide. Ask: what would we need to know about seeker A to say whether training helped A? The answer is A's employment without training, which nobody saw.\n\nLab 1.1 shows the same six seekers with both columns filled, the view no real file gives.","minutes":null,"lo":["LO5"]},{"id":"ate-att-atu","n":6,"title":"Average effect, effect on the treated and on the untreated can all differ","kind":"content","session":1,"hash":"1df40a02","md":"#### [day1#ate-att-atu] Average effect, effect on the treated and on the untreated can all differ\n\n*Lab 1.1, the six seekers with both outcomes shown*\n\n- **0.33** ATE: all six\n- **0.67** ATT: the three trained\n- **0.00** ATU: the three untrained\n- **0.00** naive difference the data show\n\n> **What goes wrong.** The naive comparison of trained and untrained seekers says the training did nothing, while it helped two of the three who took it.","notes":"In the full toy table, A and B would not have found work without training; C, D and E would have done the same either way. The seekers who chose training were the ones it helped. That is why ATT and ATU differ, and why the naive difference answers neither.\n\nOn the Fund's real (synthetic) data the generator's truths are ATE 10.2 points, ATT 11.0 and ATU 10.1: close here, but not by necessity.","minutes":null,"lo":["LO5"]},{"id":"five-parts","n":7,"title":"An estimand names five things before any method is chosen","kind":"content","session":1,"hash":"3b030725","md":"#### [day1#five-parts] An estimand names five things before any method is chosen\n\n*Step by step*\n\n1. **1 · Population** whose effect, when\n2. **2 · Contrast** treatment against what\n3. **3 · Outcome** measured how\n4. **4 · Time** by when\n5. **5 · Summary** a difference in shares, in points\n\n> **Takeaway.** The kind of effect (ATE, ATT, ATU, an effect at a cut-off) follows from the population.","notes":"Press once per step. Use R1 as the running example: the trained seekers of the 2024 and 2025 intakes; training against no training; employed yes or no; within 12 months of registration; a difference in the share employed.\n\nDS-301 started this habit for regressions (descriptive, predictive or causal use). Here the use is always causal, and the population decides the kind of effect.","minutes":null,"lo":["LO5"]},{"id":"three-requests","n":8,"title":"The director's three requests ask for three different kinds of effect","kind":"content","session":1,"hash":"ebb0acd8","md":"#### [day1#three-requests] The director's three requests ask for three different kinds of effect\n\n*Lab 1.1*\n\n| Request | Who it is about | Kind |\n| --- | --- | --- |\n| R1 · Did training raise employment for those who took it? | the trained seekers | ATT |\n| R2 · How much would placement rise if the three regions without the subsidy got it? | Ghadir, Batin, Zahr | ATU |\n| R3 · Does offering training help seekers right at the line of 60? | seekers at a score of 60 | ITT at the cut-off |\n\nEach answer also needs an assumption: no file shows a trained seeker untrained, a subsidy in a region that never had one, or the effect at 55.","notes":"Do not give the table away before the lab if the room is quick: show it after Lab 1.1 as the key. R2 is the one people get wrong: it asks about regions that never had the subsidy, so it borrows the effect from regions that did and assumes it travels.\n\nR3 is about the offer, not the training itself, because the Fund controls the offer. Day 4 estimates both.","minutes":null,"lo":["LO5"]},{"id":"estimand-before-estimator","n":9,"title":"Question, estimand, assumptions, then the estimator","kind":"content","session":1,"hash":"a4b77e25","md":"#### [day1#estimand-before-estimator] Question, estimand, assumptions, then the estimator\n\n*The order of work*\n\n1. The question in the requester's words\n2. The estimand: five parts and a kind\n3. The identifying assumption, from a graph or a design\n4. The estimator and its diagnostic\n5. The sensitivity of the answer to the assumption\n\n- **This week.** Day 1 does steps 1 to 3. Days 2 to 4 add estimators and diagnostics. Day 4 ends with sensitivity and a design memo that holds all five.\n\n> **What goes wrong.** Starting from \"which method should I use?\" lets the method choose the question.","notes":"The design memo of Lab 4.4 and the capstone has exactly these five parts. Tell the room now so they recognise it on Day 4.","minutes":null,"lo":["LO5"]},{"id":"check-estimand","n":10,"title":"Which kind of effect does this request ask for?","kind":"quiz","session":1,"hash":"9ce22774","md":"#### [day1#check-estimand] Which kind of effect does this request ask for?\n\n*Checkpoint*\n\n**Question:** The director asks: \"The minister wants to know what the training did for the 7,567 seekers who actually took it.\" Which estimand fits?\n\n- A. The average effect over all 60,000 seekers\n- B. The average effect on the seekers who took the training\n- C. The difference in employment between trained and untrained seekers\n- D. The effect for seekers whose need score is exactly 60","notes":"Answer: B. If many pick C, return to the six-seeker table: the naive difference was 0 while the ATT was 0.67.","minutes":null,"lo":["LO5"]},{"id":"lab-1-1","n":11,"title":"Three requests as estimands","kind":"lab","session":1,"hash":"51cc0340","md":"#### [day1#lab-1-1] Three requests as estimands\n\nLab 1.1 · 25 min\n\nRewrite three requests from the Fund's director as estimands with population, contrast, outcome, time and summary measure, then check the kind of effect each asks for against the key.\n\n[D1_1_rewrite_three_requests.ipynb](https://sdaiaacademy.github.io/ds-303/labs/D1_1_rewrite_three_requests.ipynb)\n\n- [ ] Read the three requests and the data inventory (4 min)\n- [ ] Write request R1 as an estimand (6 min)\n- [ ] Write request R2 as an estimand (5 min)\n- [ ] Write request R3 as an estimand (5 min)\n- [ ] Check against the key and name what the data lack (5 min)\n- [ ] ✱ Stretch: Write a request from your own work as an estimand","notes":"Walk the room. Typical problems: a population without a time frame; \"employment\" with no horizon; R2 written as an ATT because \"the subsidy regions\" is read as the regions that had it. The check reads only the kind of effect; read two or three cards aloud at the end.\n\nNo earlier lab is needed. If the setup cell fails in Colab, check that the runtime can reach GitHub.","minutes":null,"lo":[]},{"id":"s2","n":12,"title":"Causal graphs","kind":"section","session":2,"hash":"37580686","md":"#### [day1#s2] Causal graphs\n\n*Session 2*\n\n- Draw a causal graph from a description of a programme\n- Classify chains, forks and colliders on a path\n- List every path between a treatment and an outcome and say which are open","notes":"","minutes":null,"lo":["LO1"]},{"id":"arrows-are-claims","n":13,"title":"Every arrow is a claim, and every missing arrow is a stronger one","kind":"content","session":2,"hash":"63774dc5","md":"#### [day1#arrows-are-claims] Every arrow is a claim, and every missing arrow is a stronger one\n\n*Causal graphs*\n\n- A **node** is a variable; an **arrow** says it can change the variable it points to\n- No cycles: a directed acyclic graph (DAG)\n- A missing arrow says \"no effect at all\", which is the strongest claim on the page\n- The graph comes from knowledge of the programme, not from the data\n\n- **At the Fund.** The evaluation unit drew the training graph from the eligibility rules, caseworker practice and the labour market: 14 variables, 28 arrows (data/dags.json).","notes":"Ask the room for one arrow they would argue about. A common one: does distance to a centre affect employment other than through training? The graph says no. If it does, distance becomes a confounder.\n\nDrawing tools: DAGitty in the browser; DoWhy and networkx in Python. The lab uses networkx so the tests are code.","minutes":null,"lo":["LO1"]},{"id":"three-junctions","n":14,"title":"A path is open through chains and forks, and closed at a collider","kind":"content","session":2,"hash":"afdd0b13","md":"#### [day1#three-junctions] A path is open through chains and forks, and closed at a collider\n\n*The three building blocks*\n\n- **Chain.** `trained → interviews → employed` Open. Adjusting for the middle closes it.\n- **Fork.** `trained ← months → employed` Open. Adjusting for the middle closes it.\n- **Collider.** `trained → survey ← employed` Closed. Adjusting for the middle, or a descendant of it, opens it.\n\n> **Takeaway.** Adjustment closes chains and forks and opens colliders.","notes":"The collider is the one that surprises people. Example: among seekers who answered the survey, the untrained ones answered mostly because they found work. So among responders, training and employment are related even without any effect.","minutes":null,"lo":["LO1"]},{"id":"training-graph","n":15,"title":"The training graph: confounders, a mediator, a collider and an instrument","kind":"content","session":2,"hash":"8e600339","md":"#### [day1#training-graph] The training graph: confounders, a mediator, a collider and an instrument\n\n*data/dags.json, simplified*\n\nFigure: The full graph also has the need score (caused by five of the covariates) leading to the offer.","notes":"Walk the graph from left to right. The yellow box stands for six covariates, each with arrows to both training and employment. Interviews are a mediator: part of the effect. The survey response is a collider. Distance and the offer reach employment only through training.\n\nIn Lab 1.2 participants draft the full graph themselves from the unit's note, then compare it with the file.","minutes":null,"lo":["LO1"]},{"id":"seventy-paths","n":16,"title":"Seventy paths join training and employment; two of them are the effect","kind":"content","session":2,"hash":"85489cac","md":"#### [day1#seventy-paths] Seventy paths join training and employment; two of them are the effect\n\n*Lab 1.2, counted by code*\n\n- **70** paths in all\n- **2** causal: direct and through interviews\n- **58** backdoor: start with an arrow into training\n- **10** other: turn at a collider\n\nA **backdoor path** starts with an arrow into the treatment. It carries association from common causes, not effect.","notes":"The counts come from the lab's solution run on data/dags.json. Nobody lists 70 paths by hand: the point of writing the test in code is that the graph can grow.","minutes":null,"lo":["LO1"]},{"id":"open-backdoors","n":17,"title":"Nineteen backdoor paths are open, so the naive comparison is confounded","kind":"content","session":2,"hash":"b85b70ae","md":"#### [day1#open-backdoors] Nineteen backdoor paths are open, so the naive comparison is confounded\n\n*Lab 1.2, with nothing adjusted*\n\n| Kind of path | Open | Blocked |\n| --- | --- | --- |\n| Causal | 2 | 0 |\n| Backdoor | 19 | 39 |\n| Other (through a collider) | 0 | 10 |\n\nThe need score blocks 46 paths by itself, as a collider of the covariates that make it up. Adjusting for it alone would open them.","notes":"Open with nothing adjusted means: no collider on the path. The 19 open backdoor paths all run through one of the six covariates, which is why Lab 1.3's answer is that set.\n\nThe need score is a good discussion: it is the strongest predictor of training, and still not a confounder.","minutes":null,"lo":["LO1"]},{"id":"graphs-in-code","n":18,"title":"A graph in code can be tested, not only drawn","kind":"content","session":2,"hash":"5754ba79","md":"#### [day1#graphs-in-code] A graph in code can be tested, not only drawn\n\n*Tools*\n\n```python\n# file: Lab 1.2\ng = U.dag(\"training\")          # networkx DiGraph\nP = U.paths(g, \"trained\", \"employed_12m\")\n\ndef kind(path):\n    steps = list(zip(path, path[1:]))\n    if all(g.has_edge(a, b) for a, b in steps):\n        return \"causal\"\n    if g.has_edge(path[1], path[0]):\n        return \"backdoor\"\n    return \"other\"\n```\n\n- **DAGitty**: draw in the browser, read adjustment sets\n- **DoWhy**: a graph, an estimand and refutation tests in Python\n- **networkx**: d-separation as one function call\n- All three give the same sets for the same graph","notes":"Tools are examples. The course uses networkx (d-separation is built in) plus small helpers in rimal.py, so participants see every step. Show DAGitty in the browser for one minute if the room has not seen it.","minutes":null,"lo":["LO1"]},{"id":"check-collider","n":19,"title":"What happens on this path when you adjust?","kind":"quiz","session":2,"hash":"a51727a1","md":"#### [day1#check-collider] What happens on this path when you adjust?\n\n*Checkpoint*\n\n**Question:** The path is `trained → survey_responded ← employed_12m`. An analyst keeps only seekers who answered the follow-up survey. What happens to this path?\n\n- A. It closes, so the comparison is cleaner\n- B. It carries more of the training effect\n- C. It opens, and training and employment become associated through it\n- D. Nothing, because no variable was added to a model","notes":"Answer: C. The point of option D: restricting the sample is a form of conditioning. Lab 1.4 measures the damage on the Fund's records: about 6 points.","minutes":null,"lo":["LO1"]},{"id":"lab-1-2","n":20,"title":"Every path from training to employment","kind":"lab","session":2,"hash":"1954cdd8","md":"#### [day1#lab-1-2] Every path from training to employment\n\nLab 1.2 · 25 min\n\nDraw the graph for the training track from the evaluation unit's note and compare it with the unit's, list every path between training and employment, label each one causal or backdoor and mark which are open when nothing is adjusted.\n\n[D1_2_draw_graph_training.ipynb](https://sdaiaacademy.github.io/ds-303/labs/D1_2_draw_graph_training.ipynb)\n\n- [ ] Draft the training graph from the unit's note and compare it with the unit's (8 min)\n- [ ] List every path between training and employment (3 min)\n- [ ] Label each path causal or backdoor (6 min)\n- [ ] Mark which paths are open with nothing adjusted (5 min)\n- [ ] Explain two paths in words (3 min)\n- [ ] ✱ Stretch: Add an arrow you believe is missing and see which paths change","notes":"AI-off lab. Task 1 has participants draft the 28 arrows from the evaluation unit's note before the file is loaded: give them the full eight minutes, then ask which arrow they missed or added and whether the note supports it (prior wage into interviews is easy to miss). Typical problems later: labelling a path \"backdoor\" because it contains an arrow into training somewhere, when only the first step decides; treating the need score as a confounder. The check expects 2 causal, 58 backdoor and 10 other paths.","minutes":null,"lo":[]},{"id":"s3","n":21,"title":"What to adjust for","kind":"section","session":3,"hash":"455b6d89","md":"#### [day1#s3] What to adjust for\n\n*Session 3*\n\n- Apply the backdoor criterion to a candidate adjustment set\n- Derive the minimal adjustment sets of a graph\n- Justify excluding a collider, a mediator and an instrument","notes":"","minutes":null,"lo":["LO1"]},{"id":"backdoor-criterion","n":22,"title":"A set is valid when it blocks every backdoor path and holds no descendant of the treatment","kind":"content","session":3,"hash":"aa9a6fd5","md":"#### [day1#backdoor-criterion] A set is valid when it blocks every backdoor path and holds no descendant of the treatment\n\n*The backdoor criterion*\n\n- **1 · No descendants.** Nothing the treatment causes: no mediator, no collider downstream, no outcome proxy.\n- **2 · Every backdoor path blocked.** Remove the arrows out of the treatment; the set must d-separate treatment and outcome in what is left.\n\n```python\n# file: Lab 1.3\ndef backdoor_ok(g, X, Y, Z):\n    if set(Z) & nx.descendants(g, X):\n        return False\n    g_cut = g.copy()\n    g_cut.remove_edges_from(list(g.out_edges(X)))\n    return U.d_separated(g_cut, X, Y, Z)\n```","notes":"Two conditions, five lines. Removing the arrows out of the treatment leaves only the paths that are not the effect; the set must close all of them.\n\nSource: Hernán and Robins, What If, chapters 6 and 7 (in the course sources).","minutes":null,"lo":["LO1"]},{"id":"five-candidate-sets","n":23,"title":"Adding the wrong variable to a valid set makes it invalid","kind":"content","session":3,"hash":"88e615c0","md":"#### [day1#five-candidate-sets] Adding the wrong variable to a valid set makes it invalid\n\n*Lab 1.3, task 2*\n\n| Set | Verdict |\n| --- | --- |\n| A · nothing | invalid |\n| B · age, sex, education, months unemployed, prior wage, region | valid |\n| C · B + interviews_6m | invalid |\n| D · B + survey_responded | invalid |\n| E · B with region_unemployment for region | valid |","notes":"Ask the room to predict each verdict before revealing. C breaks the first condition (interviews are a descendant of training); D breaks it too and also opens the collider path. E is valid because the region affects employment only through its unemployment rate in this graph.","minutes":null,"lo":["LO1"]},{"id":"minimal-sets","n":24,"title":"Each question has its own minimal sets","kind":"content","session":3,"hash":"636bcb72","md":"#### [day1#minimal-sets] Each question has its own minimal sets\n\n*Lab 1.3, task 3*\n\n| Question | Minimal adjustment sets |\n| --- | --- |\n| Training → employment | {age, sex, education, months unemployed, prior wage, region} or the same with regional unemployment |\n| Wage subsidy → placement | {unemployment before, employer base} |\n| Apprenticeship → graduate employment | {university places, industry mix} |\n\nMinimal: no smaller part of the set is valid. Any valid set will do in theory; in practice choose the one you can measure well.","notes":"The search is brute force over subsets of candidates: 4,096 sets for the training question, under a second. In DAGitty the same sets appear in the side panel.\n\nThe subsidy question returns on Day 3: there, the panel design replaces measuring the employer base with region fixed effects, under its own assumption.","minutes":null,"lo":["LO1"]},{"id":"bad-controls","n":25,"title":"Four kinds of variable stay out of the adjustment set","kind":"content","session":3,"hash":"ed741bbf","md":"#### [day1#bad-controls] Four kinds of variable stay out of the adjustment set\n\n*What stays out*\n\n- **Mediator: interviews_6m.** Training causes it. Adjusting removes the part of the effect that runs through it.\n- **Collider: survey_responded.** Training and employment both cause it. Adjusting opens a non-causal path.\n- **Instrument: distance_km, offered.** Valid to add but needless; adds variance, and amplifies bias if a confounder is hidden.\n- **Collider of covariates: need_score.** Predicts training strongly, but its only road to employment is through the offer.","notes":"\"Bad control\" is the general name for a variable whose adjustment adds bias. The two coral cards are the planted traps of Lab 1.3; the amber ones are harmless here but costly.\n\nEach exclusion needs a sentence in the lab: that is the evidence of LO1 (\"each exclusion justified\").","minutes":null,"lo":["LO1"]},{"id":"other-graphs-traps","n":26,"title":"Every graph has a mediator and a collider waiting","kind":"content","session":3,"hash":"6b51fe2d","md":"#### [day1#other-graphs-traps] Every graph has a mediator and a collider waiting\n\n*The same traps elsewhere*\n\n| Question | Mediator | Collider |\n| --- | --- | --- |\n| Wage subsidy → placement | subsidised hires | media coverage |\n| Apprenticeship → graduate employment | employer sign-ups | graduates staying in the region |\n\n> **What goes wrong.** A report that \"controls for subsidised hires\" asks what the subsidy did apart from the hires it paid for, which is not the director's question.","notes":"Ask: where would \"graduates staying in the region\" come from in a real analysis? From a dataset of graduates who stayed: selecting on it is the collider again.","minutes":null,"lo":["LO1"]},{"id":"not-everything","n":27,"title":"Adjusting for everything available is not the safe choice","kind":"content","session":3,"hash":"89fa19a4","md":"#### [day1#not-everything] Adjusting for everything available is not the safe choice\n\n*A common rule of thumb*\n\n- Set D (six covariates plus the survey) adjusts for more, and is biased\n- Set C (plus interviews) adjusts for more, and estimates a different effect\n- Pre-treatment variables are usually safe; post-treatment ones almost never are\n- The graph, not the column list, decides\n\n- **A working rule.** Adjust for the causes of treatment or outcome measured before treatment, leave out pure instruments, and never adjust for anything the treatment can change.","notes":"The working rule is a fallback when the graph is uncertain, not a replacement for drawing it. Ask the room which of the Fund's columns are measured after training: interviews, the survey, the outcome itself.","minutes":null,"lo":["LO1"]},{"id":"check-adjustment","n":28,"title":"Which set should the training analysis use?","kind":"quiz","session":3,"hash":"861df5f6","md":"#### [day1#check-adjustment] Which set should the training analysis use?\n\n*Checkpoint*\n\n**Question:** For the effect of training on employment, which set of variables is valid and leaves nothing harmful in?\n\n- A. Age, sex, education, months unemployed, prior wage, region\n- B. The same six plus interviews in the first six months\n- C. The need score on its own\n- D. Every column in the records file","notes":"Answer: A. If C is popular, show the 46 paths the need score blocks as a collider.","minutes":null,"lo":["LO1"]},{"id":"lab-1-3","n":29,"title":"Adjustment sets and two traps","kind":"lab","session":3,"hash":"77b300ad","md":"#### [day1#lab-1-3] Adjustment sets and two traps\n\nLab 1.3 · 25 min\n\nWrite the backdoor test, derive the minimal adjustment sets for three programme questions, and find the seeded collider and bad control with a reason for each exclusion.\n\n[D1_3_derive_adjustment_sets.ipynb](https://sdaiaacademy.github.io/ds-303/labs/D1_3_derive_adjustment_sets.ipynb)\n\n- [ ] Write the backdoor test (7 min)\n- [ ] Test five candidate sets for the training question (5 min)\n- [ ] Find the minimal sets for the three questions (6 min)\n- [ ] Name the collider and the bad control, with reasons (4 min)\n- [ ] Check against the reference sets (3 min)\n- [ ] ✱ Stretch: Show that adjusting for distance to a centre is valid but needless","notes":"AI-off lab. Typical problems: forgetting the descendant condition, so set C passes; searching all subsets without skipping supersets of sets already found, so \"minimal\" lists are long. If the backdoor function is not finished, the safety net uses the course's reference test (U.backdoor) so the later tasks still run.","minutes":null,"lo":[]},{"id":"s4","n":30,"title":"Why naive comparisons fail","kind":"section","session":4,"hash":"c3951b2e","md":"#### [day1#s4] Why naive comparisons fail\n\n*Session 4*\n\n- Simulate data with a confounder and a known effect\n- Compare naive, adjusted and collider-adjusted estimates with the truth\n- Explain why the naive training comparison has the wrong sign","notes":"","minutes":null,"lo":["LO1"]},{"id":"randomisation-recap","n":31,"title":"Randomisation cuts every arrow into the treatment","kind":"content","session":4,"hash":"07207d50","md":"#### [day1#randomisation-recap] Randomisation cuts every arrow into the treatment\n\n*Recap from DS-205*\n\n- A coin decides who is treated, so nothing else can\n- No arrow into treatment means no backdoor path\n- The naive difference then estimates the average effect\n\n- **This course.** No coin was tossed at the Fund. Every method this week replaces the coin with an assumption you must state and test.","notes":"This is a prerequisite of the course (DS-205 Designing and Reading Experiments). One slide only: if the room hesitates, ask someone to explain it in their own words before moving on.","minutes":null,"lo":["LO1"]},{"id":"world-you-wrote","n":32,"title":"A world you wrote is the only place where the truth is known","kind":"content","session":4,"hash":"4fca25a7","md":"#### [day1#world-you-wrote] A world you wrote is the only place where the truth is known\n\n*Lab 1.4, task 1*\n\n```python\n# file: Lab 1.4\nEFFECT = 1.0\nx = g.normal(size=n)                               # the confounder\nt = (g.random(n) \u003c 1 / (1 + np.exp(-1.5 * x))).astype(int)\ny = 2 + EFFECT * t - 2 * x + g.normal(size=n)\nc = t + y + g.normal(size=n)                       # a collider\n```\n\nSimulation before analysis: if a method cannot recover an effect you planted, it will not recover one you do not know.","notes":"The habit of fake data first comes from DS-301. Here the fake world is causal: x raises the chance of joining and lowers the outcome, so joiners would have done worse anyway.","minutes":null,"lo":["LO1"]},{"id":"sim-three-estimates","n":33,"title":"The naive estimate has the wrong sign; adjusting for the collider erases the effect","kind":"content","session":4,"hash":"2c02261e","md":"#### [day1#sim-three-estimates] The naive estimate has the wrong sign; adjusting for the collider erases the effect\n\n*Lab 1.4, 5,000 simulated people, true effect 1.0*\n\n- **-1.08** naive difference\n- **1.04** adjusted for x\n- **0.00** adjusted for x and the collider\n\n> **What goes wrong.** Adjusting for x does not protect you: the collider adds its own bias on top of a correct adjustment.","notes":"Numbers from the solution run with seed 0. Over 30 repeated worlds (the stretch, quick mode) the naive estimate averages -1.12 with a spread of 0.09: precise and wrong.","minutes":null,"lo":["LO1"]},{"id":"records-four-estimates","n":34,"title":"On the Fund's records the naive comparison says training hurt","kind":"content","session":4,"hash":"517de949","md":"#### [day1#records-four-estimates] On the Fund's records the naive comparison says training hurt\n\n*Lab 1.4, the Fund's 60,000 records, true ATE 10.2 points*\n\n| Estimate (linear probability model) | Effect | Bias |\n| --- | --- | --- |\n| Naive difference | -4.2 points | -14.4 |\n| Adjusted for set B | 11.7 points | 1.5 |\n| Set B + interviews (bad control) | 6.4 points | -3.8 |\n| Set B, survey responders only (collider) | 4.5 points | -5.7 |","notes":"From the lab's solution run. The adjusted estimate is 1.5 points off: a linear model of a binary outcome with an effect that varies is a rough tool. Day 2 does better with propensity scores and augmented weighting.","minutes":null,"lo":["LO1"]},{"id":"hardest-cases","n":35,"title":"The training goes to the hardest cases","kind":"content","session":4,"hash":"56aca650","md":"#### [day1#hardest-cases] The training goes to the hardest cases\n\n*Why the sign flips*\n\n| Item | Value |\n| --- | --- |\n| Months unemployed, trained | 19.0 |\n| Months unemployed, untrained | 10.0 |\n| Prior wage, trained (SAR thousand) | 2.8 |\n| Prior wage, untrained (SAR thousand) | 5.9 |\n\nBoth traits lower the chance of a job with or without training, so the untrained are a flattering comparison.","notes":"Means from data/records.csv. This is good programme design (the Fund targets need) and bad news for a naive evaluation. It is also why overlap matters on Day 2: seekers with high prior wages almost never take the training.","minutes":null,"lo":["LO1"]},{"id":"what-adjustment-cannot","n":36,"title":"Adjustment fixes only the confounders in the graph and in the file","kind":"content","session":4,"hash":"18519a49","md":"#### [day1#what-adjustment-cannot] Adjustment fixes only the confounders in the graph and in the file\n\n*The limit*\n\n- A confounder nobody measured (motivation, a family network) stays in the estimate\n- No test in the data can prove it is absent\n- Two answers: a design that does not need it (Days 3 and 4), or a sensitivity analysis (Day 4)\n\n- **Data rules.** Prior wages sit with another agency. Adding them takes a data-sharing agreement; the data governance officer checks it against the national Data Sharing Policy before anyone joins files.","notes":"The data rules return in Lab 4.3 (an earlier analyst who had no education column) and in the design memo of Lab 4.4. Name the references now; do not summarise their content: the Personal Data Protection Law, the General Rules for Secondary Use of Data and the Data Sharing Policy, all on sdaia.gov.sa.","minutes":null,"lo":["LO1"]},{"id":"check-naive","n":37,"title":"Why is the naive estimate negative?","kind":"quiz","session":4,"hash":"7ecd5048","md":"#### [day1#check-naive] Why is the naive estimate negative?\n\n*Checkpoint*\n\n**Question:** Trained seekers were employed less often than untrained ones (44% against 49%), yet the true effect of training is +10 points. What explains the gap?\n\n- A. The training harmed some seekers and helped others\n- B. The sample is too small to see the effect\n- C. Employment within 12 months is too short a horizon\n- D. Trained seekers had longer unemployment and lower prior wages, which lower employment anyway","notes":"Answer: D. Follow up: which two arrows in the graph produce this? months_unemployed into both, prior_wage into both.","minutes":null,"lo":["LO1"]},{"id":"lab-1-4","n":38,"title":"Naive, adjusted and the truth","kind":"lab","session":4,"hash":"b6070063","md":"#### [day1#lab-1-4] Naive, adjusted and the truth\n\nLab 1.4 · 25 min\n\nSimulate a confounded programme with a known effect, set naive, adjusted and collider-adjusted estimates against the truth, then make the same three comparisons on the Fund's records.\n\n[D1_4_simulate_confounded_data.ipynb](https://sdaiaacademy.github.io/ds-303/labs/D1_4_simulate_confounded_data.ipynb)\n\n- [ ] Simulate a confounded programme with a known effect (6 min)\n- [ ] Naive and adjusted estimates against the truth (5 min)\n- [ ] Add a collider and adjust for it (5 min)\n- [ ] The same comparisons on the Rimal records (6 min)\n- [ ] One table of biases (3 min)\n- [ ] ✱ Stretch: Repeat the simulation 200 times and plot the spread of each estimate","notes":"Typical problems: a simulation where t does not depend on x (then naive equals adjusted, and the point is lost); adjusting for the collider in the records by restricting the wrong group. The checks expect the naive records estimate below zero and set B within 2 points of the truth.","minutes":null,"lo":[]},{"id":"wrap-up","n":39,"title":"Three things to keep","kind":"content","session":4,"hash":"2caee6ed","md":"#### [day1#wrap-up] Three things to keep\n\n*Day 1 · wrap-up*\n\n- **Estimand first.** Population, contrast, outcome, time, summary. The kind of effect follows from the population.\n- **The graph decides.** Block every backdoor path; adjust for nothing the treatment causes.\n- **Naive can flip the sign.** -4.2 points naive, +10.2 true: the training goes to the hardest cases.","notes":"Ask each table for one sentence they would say to the director about the training track today. Good answers say what they cannot claim yet.","minutes":null,"lo":[]},{"id":"next","n":40,"title":"Day 2: Selection on observables","kind":"content","session":4,"hash":"e40269ae","md":"#### [day1#next] Day 2: Selection on observables\n\n*Next*\n\nTomorrow the six covariates of set B go into propensity scores, matching and weighting. Finish any lab at home; each starts from the supplied files.","notes":"Nothing to install. Remind the room that tomorrow's labs use the estimation AI policy: an assistant may explain, not write the analysis.","minutes":null,"lo":[]}],"activities":[{"id":"check-estimand-q1","slide":"check-estimand","type":"single","prompt":"The director asks: \"The minister wants to know what the training did for the 7,567 seekers who actually took it.\" Which estimand fits?","options":[{"key":"A","text":"The average effect over all 60,000 seekers"},{"key":"B","text":"The average effect on the seekers who took the training"},{"key":"C","text":"The difference in employment between trained and untrained seekers"},{"key":"D","text":"The effect for seekers whose need score is exactly 60"}],"correct":[1],"explanation":"The population is the seekers who took it, so the estimand is the effect on the treated (ATT). How to estimate it is a later question.","misconceptions":["Confuses the people asked about with everyone registered: the average effect covers seekers who never took the training","","Takes the difference the data show for the effect: the untrained are not the trained seekers without training","Reads any eligibility rule as the question: the request is about takers, not seekers at the line"],"lo":["LO5"]},{"id":"check-collider-q1","slide":"check-collider","type":"single","prompt":"The path is trained → survey_responded ← employed_12m. An analyst keeps only seekers who answered the follow-up survey. What happens to this path?","options":[{"key":"A","text":"It closes, so the comparison is cleaner"},{"key":"B","text":"It carries more of the training effect"},{"key":"C","text":"It opens, and training and employment become associated through it"},{"key":"D","text":"Nothing, because no variable was added to a model"}],"correct":[2],"explanation":"Both arrows point into the survey response, so it is a collider. Selecting on it conditions on it, which opens the path.","misconceptions":["Treats every middle variable as a confounder whose adjustment closes the path","Thinks a path through a variable caused by the treatment carries the effect","","Believes restricting a sample is not adjusting: selecting on a variable conditions on it"],"lo":["LO1"]},{"id":"check-adjustment-q1","slide":"check-adjustment","type":"single","prompt":"For the effect of training on employment, which set of variables is valid and leaves nothing harmful in?","options":[{"key":"A","text":"Age, sex, education, months unemployed, prior wage, region"},{"key":"B","text":"The same six plus interviews in the first six months"},{"key":"C","text":"The need score on its own"},{"key":"D","text":"Every column in the records file"}],"correct":[0],"explanation":"The six covariates block every backdoor path and none of them is caused by training.","misconceptions":["","Assumes adding a strong predictor of the outcome always helps, though interviews are caused by training","Takes the strongest predictor of training for a confounder, though it reaches employment only through the offer","Believes adjusting for everything recorded is safest, which includes the collider and the mediator"],"lo":["LO1"]},{"id":"check-naive-q1","slide":"check-naive","type":"single","prompt":"Trained seekers were employed less often than untrained ones (44% against 49%), yet the true effect of training is +10 points. What explains the gap?","options":[{"key":"A","text":"The training harmed some seekers and helped others"},{"key":"B","text":"The sample is too small to see the effect"},{"key":"C","text":"Employment within 12 months is too short a horizon"},{"key":"D","text":"Trained seekers had longer unemployment and lower prior wages, which lower employment anyway"}],"correct":[3],"explanation":"Months unemployed and prior wage cause both training and employment. They open backdoor paths that make the trained look worse than they are.","misconceptions":["Reads a negative difference as evidence of harm, ignoring who was compared","Thinks a large sample removes bias: 60,000 rows shrink noise, not confounding","Blames the outcome measure when the comparison is the problem",""],"lo":["LO1"]}],"ai":{"context":{"course":"../context/course.md","courseJs":"../context/course.js","day":"day1.md","llms":"../llms.txt"},"tasks":[],"tools":[]},"bridge":{"allowedOrigins":[]},"features":{},"strings":{}}</script>
+<script src="../_engine/academy.js"></script>
+</body>
+</html>

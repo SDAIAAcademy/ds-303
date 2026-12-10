@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-ax="deck" data-track="data-science">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capstone · Capstone project presentations · Causal Inference from Observational Data</title>
+<meta name="generator" content="SDAIA Academy engine 1.0.0">
+<link rel="icon" href="../_engine/icon.svg">
+<link rel="alternate" type="text/markdown" href="capstone.md">
+<link rel="describedby" href="../llms.txt">
+<link rel="stylesheet" href="../_engine/academy.css">
+</head>
+<body>
+<div class="deck" data-course="Causal Inference from Observational Data" data-track="data-science" data-day="Capstone">
+<section class="slide title" id="title" data-auto="title" data-label="Welcome" data-n="1">
+  <div class="kicker">SDAIA Academy · Causal Inference from Observational Data</div>
+  <h1>Capstone project presentations</h1>
+  <p class="lead mt">Capstone: An eight-minute defence of an observational analysis, then four minutes of questions in which the panel breaks one assumption</p>
+  <div class="meta"><span class="track">Data Science Track</span><span>4 teaching days + capstone day</span><span>8 min talk and demo · 4 min Q&amp;A</span><span>DS-303</span></div>
+  <aside class="notes"><p>Today is theirs: keep your own talking to the opening and the closing. The room is the director of programme evaluation's panel for the day: each participant defends one observational analysis. Confirm the running order and that every repository opens and reruns on this screen.</p></aside>
+</section>
+
+<section class="slide" id="agenda" data-label="Agenda" data-n="2">
+  <div class="kicker">Capstone</div>
+  <h2>How the evaluation panel runs</h2>
+  <div class="agenda">
+    <div class="item now"><div><b>The briefs and final prep</b><small>the rubric, the panel's questions, a last rerun of each analysis</small></div></div>
+    <div class="item"><div><b>Defences</b><small>eight minutes to present, four for the panel, one participant at a time</small></div></div>
+    <div class="item"><div><b>Review and closing</b><small>peer feedback, the trainer's review, the follow-up task</small></div></div>
+  </div>
+  <aside class="notes"><p>With eight participants the defences take about two hours including changeovers. Breaks are not slides: press B when the room needs one.</p></aside>
+</section>
+
+<section class="slide" id="the-briefs" data-label="The briefs" data-n="3">
+  <div class="kicker">The briefs</div>
+  <h2>One causal question, two strategies, one sensitivity analysis</h2>
+  <table class="t small">
+    <tr><th>Brief</th><th>Data</th><th>Strategies expected</th></tr>
+    <tr><td>C1 · Wage subsidy and women's placement</td><td>panel.csv, 13 regions, 2018 to 2026</td><td>staggered estimator with leads; synthetic control for one early region</td></tr>
+    <tr><td>C2 · Caseworker follow-up calls</td><td>followup_calls.csv, 12,000 seekers</td><td>two of matching, weighting, augmented weighting</td></tr>
+    <tr><td>C3 · The remote-work stipend</td><td>stipend_panel.csv, monthly, by sex</td><td>difference-in-differences; triple difference or synthetic control</td></tr>
+    <tr><td>Own public dataset</td><td>cleared with the trainer on Day 4</td><td>two designs the data allow</td></tr>
+  </table>
+  <p class="small mt">Every README opens with the design memo of Lab 4.4. Brief and submission rules: <code>labs/capstone/README.md</code>.</p>
+  <aside class="notes"><p>The true effects of the Fund's briefs are in labs/data/truth.json and labs/capstone/data/truth_c2.json; the capstone is assessed on the design and the defence, not on recovering them. C2's trap is the column rated_service: it is measured after the call and depends on both the call and employment, so adjusting for it opens a collider path. A memo that adjusts for it loses marks under estimand and design.</p></aside>
+</section>
+
+<section class="slide" id="rubric" data-label="The rubric" data-n="4">
+  <div class="kicker">How analyses are scored</div>
+  <h2>The rubric</h2>
+  <div class="bars">
+    <div class="row"><span>Estimand and design</span><div class="bar c-teal" style="--w:100%"></div><span class="val">25%</span></div>
+    <div class="row"><span>Estimation and diagnostics</span><div class="bar c-cyan" style="--w:100%"></div><span class="val">25%</span></div>
+    <div class="row"><span>Sensitivity</span><div class="bar c-coral" style="--w:80%"></div><span class="val">20%</span></div>
+    <div class="row"><span>Interpretation</span><div class="bar c-purple" style="--w:80%"></div><span class="val">20%</span></div>
+    <div class="row"><span>Reproducibility</span><div class="bar c-amber" style="--w:40%"></div><span class="val">10%</span></div>
+  </div>
+  <div class="callout tip mt"><b>Every number reruns.</b> A number the panel cannot regenerate from the repository scores as a claim, not a result.</div>
+  <aside class="notes"><p>Full marks, briefly. Estimand and design: the five parts of the estimand, a strategy defended against two alternatives, the adjustment set justified by a graph. Estimation and diagnostics: two strategies, each with its diagnostic (balance and overlap; leads; pre-period fit and placebos; density and covariates). Sensitivity: a bound in plain words set against a benchmark. Interpretation: whom the estimate speaks for, effects by sex and region, limits. Reproducibility: a clean clone reruns it with a fixed seed.</p></aside>
+</section>
+
+<section class="slide" id="format" data-label="Format" data-n="5">
+  <div class="kicker">Format</div>
+  <h2>Twelve minutes: eight to present, four for the panel</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>1 · The question and the estimand</h4><p class="small mb0">Who asked, for whom, compared with what. One slide.</p></div>
+    <div class="card c-cyan"><h4>2 · The design</h4><p class="small mb0">The graph or the rollout, the two strategies, the key assumption, the diagnostics.</p></div>
+    <div class="card c-coral"><h4>3 · The answer and how wrong it could be</h4><p class="small mb0">Both estimates with intervals, the sensitivity bound, the limits.</p></div>
+  </div>
+  <div class="callout note mt"><b>Peer feedback.</b> After each defence, everyone writes one strength, one question and one suggestion.</div>
+  <aside class="notes"><p>Stop the presenter at eight minutes; what was not said is not scored. The four minutes of questions are the defence.</p></aside>
+</section>
+
+<section class="slide" id="panel-questions" data-label="The panel's questions" data-n="6">
+  <div class="kicker">What the panel asks</div>
+  <h2>One broken assumption, predicted then shown</h2>
+  <div class="cols cols-2">
+    <div class="card c-navy"><h4>The live change</h4><p class="small mb0">The panel breaks one assumption: drops a covariate, moves the base year, shrinks the donor pool or halves the bandwidth. The participant first predicts the direction and rough size of the change, then reruns and shows it.</p></div>
+    <ul class="bullets small">
+      <li>"Which column did you leave out of the adjustment set, and why?"</li>
+      <li>"Your leads are not zero in one year. What does that do to your estimate?"</li>
+      <li>"How strong would a hidden confounder have to be to erase this?"</li>
+      <li>"Whom does your estimate not speak for?"</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>Use the same kind of change for everyone on the same brief so defences are comparable. C1: move the base period one year earlier or drop two donor regions. C2: add rated_service to the adjustment set (the estimate should fall) or drop months unemployed. C3: start the "after" period three months later. A good prediction gives a direction and a reason; the size can be rough.</p></aside>
+</section>
+
+<section class="slide order" id="running-order" data-label="Running order" data-n="7">
+  <div class="kicker">Running order</div>
+  <h2>Who defends when</h2>
+  <table class="t small">
+    <tr><th>#</th><th>Participant</th><th>Brief</th></tr>
+    <tr><td>1</td><td><input placeholder="name"></td><td><input placeholder="C1, C2, C3 or own"></td></tr>
+    <tr><td>2</td><td><input placeholder="name"></td><td><input placeholder="C1, C2, C3 or own"></td></tr>
+    <tr><td>3</td><td><input placeholder="name"></td><td><input placeholder="C1, C2, C3 or own"></td></tr>
+    <tr><td>4</td><td><input placeholder="name"></td><td><input placeholder="C1, C2, C3 or own"></td></tr>
+    <tr><td>5</td><td><input placeholder="name"></td><td><input placeholder="C1, C2, C3 or own"></td></tr>
+    <tr><td>6</td><td><input placeholder="name"></td><td><input placeholder="C1, C2, C3 or own"></td></tr>
+    <tr><td>7</td><td><input placeholder="name"></td><td><input placeholder="C1, C2, C3 or own"></td></tr>
+    <tr><td>8</td><td><input placeholder="name"></td><td><input placeholder="C1, C2, C3 or own"></td></tr>
+  </table>
+  <aside class="notes"><p>Type the names in at the start; the fields can be edited live and are not saved, so keep the list in your notes too. Group participants by brief so the panel compares like with like.</p></aside>
+</section>
+
+<section class="slide dark" id="final-prep" data-label="Before the first defence" data-n="8">
+  <div class="kicker">Before the first defence</div>
+  <h1>Final prep · 20 minutes</h1>
+  <div class="timer" data-minutes="20"></div>
+  <p class="lead">Rerun your analysis from a clean clone, rehearse once, open your repository on this screen.</p>
+  <aside class="notes"><p>Press T to start the timer. Walk the room and ask each participant to rerun one estimate: anyone whose code does not rerun has twenty minutes to fix it.</p></aside>
+</section>
+
+<section class="slide dark presenting" id="now-presenting" data-label="Now presenting" data-n="9">
+  <div class="kicker center">Now defending</div>
+  <div class="center"><input placeholder="Participant · brief"></div>
+  <div class="timers mt">
+    <div><h3>Present</h3><div class="timer" data-minutes="8"></div></div>
+    <div><h3>The panel</h3><div class="timer" data-minutes="4"></div></div>
+  </div>
+  <aside class="notes"><p>Type the participant's name and press T to start the timer. Reuse this slide for every defence. Score the rubric during the talk and the defence during the questions; check the commit history and run log before the next participant.</p></aside>
+</section>
+
+<section class="slide" id="review" data-label="Trainer review" data-n="10">
+  <div class="kicker">Trainer review</div>
+  <h2>What the defences showed</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Strongest patterns</h4><p class="small mb0">What several analyses got right.</p></div>
+    <div class="card c-coral"><h4>Common gaps</h4><p class="small mb0">What most analyses would fix next.</p></div>
+    <div class="card c-purple"><h4>One surprise</h4><p class="small mb0">Something nobody expected.</p></div>
+  </div>
+  <aside class="notes"><p>Fill these in from your scoring notes during the last break. Name analyses for strengths; keep gaps anonymous. Gaps worth looking for: an estimand without a population, a post-treatment column in the adjustment set, two-way fixed effects on a staggered rollout, a sensitivity bound with no benchmark, effects reported only on average.</p></aside>
+</section>
+
+<section class="slide" id="what-next" data-label="After the course" data-n="11">
+  <div class="kicker">After the course</div>
+  <h2>Keep going</h2>
+  <ul class="bullets">
+    <li><b>Follow-up task:</b> write a design memo for one causal question from your own work, with its data rules, and review it with your manager (<code>labs/followup/README.md</code>).</li>
+    <li><b>Your analysis stays yours:</b> keep it rerunnable and add the strategy you named as the next check.</li>
+    <li><b>When effects differ by person:</b> DS-402 Causal Machine Learning and Policy Evaluation.</li>
+  </ul>
+  <aside class="notes"><p>The follow-up task is tracked; tell participants when it is due and where to submit it.</p></aside>
+</section>
+
+<section class="slide dark" id="thanks" data-label="Thank you" data-n="12">
+  <div class="kicker">SDAIA Academy</div>
+  <h1>Thank you</h1>
+  <p class="lead">Causal Inference from Observational Data</p>
+</section>
+</div>
+<script type="application/json" id="academy-data">{"v":1,"engine":"1.0.0","build":{"at":"2026-12-09T19:10:40Z","version":"2027.1.0","commit":"988c5f8"},"course":{"id":"ds-303","code":"DS-303","title":"Causal Inference from Observational Data","track":"data-science","lang":"en","dir":"ltr","url":"https://sdaiaacademy.github.io/ds-303/","repo":"SDAIAAcademy/ds-303","home":"../index.html"},"deck":{"id":"capstone","kind":"capstone","day":5,"label":"Capstone","title":"Capstone project presentations","prev":"day4.html","next":null,"md":"capstone.md","alt":{}},"sessions":[],"slides":[{"id":"title","n":1,"title":"Capstone project presentations","kind":"title","session":0,"hash":"2302eaa7","md":"#### [capstone#title] Capstone project presentations\n\n*SDAIA Academy · Causal Inference from Observational Data*\n\nCapstone: An eight-minute defence of an observational analysis, then four minutes of questions in which the panel breaks one assumption\n\nData Science Track · 4 teaching days + capstone day · 8 min talk and demo · 4 min Q&A · DS-303","notes":"Today is theirs: keep your own talking to the opening and the closing. The room is the director of programme evaluation's panel for the day: each participant defends one observational analysis. Confirm the running order and that every repository opens and reruns on this screen.","minutes":null,"lo":[]},{"id":"agenda","n":2,"title":"How the evaluation panel runs","kind":"content","session":0,"hash":"2a43e95b","md":"#### [capstone#agenda] How the evaluation panel runs\n\n*Capstone*\n\n- **The briefs and final prep**: the rubric, the panel's questions, a last rerun of each analysis\n- **Defences**: eight minutes to present, four for the panel, one participant at a time\n- **Review and closing**: peer feedback, the trainer's review, the follow-up task","notes":"With eight participants the defences take about two hours including changeovers. Breaks are not slides: press B when the room needs one.","minutes":null,"lo":[]},{"id":"the-briefs","n":3,"title":"One causal question, two strategies, one sensitivity analysis","kind":"content","session":0,"hash":"33890675","md":"#### [capstone#the-briefs] One causal question, two strategies, one sensitivity analysis\n\n*The briefs*\n\n| Brief | Data | Strategies expected |\n| --- | --- | --- |\n| C1 · Wage subsidy and women's placement | panel.csv, 13 regions, 2018 to 2026 | staggered estimator with leads; synthetic control for one early region |\n| C2 · Caseworker follow-up calls | followup_calls.csv, 12,000 seekers | two of matching, weighting, augmented weighting |\n| C3 · The remote-work stipend | stipend_panel.csv, monthly, by sex | difference-in-differences; triple difference or synthetic control |\n| Own public dataset | cleared with the trainer on Day 4 | two designs the data allow |\n\nEvery README opens with the design memo of Lab 4.4. Brief and submission rules: `labs/capstone/README.md`.","notes":"The true effects of the Fund's briefs are in labs/data/truth.json and labs/capstone/data/truth_c2.json; the capstone is assessed on the design and the defence, not on recovering them. C2's trap is the column rated_service: it is measured after the call and depends on both the call and employment, so adjusting for it opens a collider path. A memo that adjusts for it loses marks under estimand and design.","minutes":null,"lo":[]},{"id":"rubric","n":4,"title":"The rubric","kind":"content","session":0,"hash":"a256a87f","md":"#### [capstone#rubric] The rubric\n\n*How analyses are scored*\n\n| Item | Value |\n| --- | --- |\n| Estimand and design | 25% |\n| Estimation and diagnostics | 25% |\n| Sensitivity | 20% |\n| Interpretation | 20% |\n| Reproducibility | 10% |\n\n> **Every number reruns.** A number the panel cannot regenerate from the repository scores as a claim, not a result.","notes":"Full marks, briefly. Estimand and design: the five parts of the estimand, a strategy defended against two alternatives, the adjustment set justified by a graph. Estimation and diagnostics: two strategies, each with its diagnostic (balance and overlap; leads; pre-period fit and placebos; density and covariates). Sensitivity: a bound in plain words set against a benchmark. Interpretation: whom the estimate speaks for, effects by sex and region, limits. Reproducibility: a clean clone reruns it with a fixed seed.","minutes":null,"lo":[]},{"id":"format","n":5,"title":"Twelve minutes: eight to present, four for the panel","kind":"content","session":0,"hash":"715fd289","md":"#### [capstone#format] Twelve minutes: eight to present, four for the panel\n\n*Format*\n\n- **1 · The question and the estimand.** Who asked, for whom, compared with what. One slide.\n- **2 · The design.** The graph or the rollout, the two strategies, the key assumption, the diagnostics.\n- **3 · The answer and how wrong it could be.** Both estimates with intervals, the sensitivity bound, the limits.\n\n> **Peer feedback.** After each defence, everyone writes one strength, one question and one suggestion.","notes":"Stop the presenter at eight minutes; what was not said is not scored. The four minutes of questions are the defence.","minutes":null,"lo":[]},{"id":"panel-questions","n":6,"title":"One broken assumption, predicted then shown","kind":"content","session":0,"hash":"29744d5f","md":"#### [capstone#panel-questions] One broken assumption, predicted then shown\n\n*What the panel asks*\n\n- **The live change.** The panel breaks one assumption: drops a covariate, moves the base year, shrinks the donor pool or halves the bandwidth. The participant first predicts the direction and rough size of the change, then reruns and shows it.\n\n- \"Which column did you leave out of the adjustment set, and why?\"\n- \"Your leads are not zero in one year. What does that do to your estimate?\"\n- \"How strong would a hidden confounder have to be to erase this?\"\n- \"Whom does your estimate not speak for?\"","notes":"Use the same kind of change for everyone on the same brief so defences are comparable. C1: move the base period one year earlier or drop two donor regions. C2: add rated_service to the adjustment set (the estimate should fall) or drop months unemployed. C3: start the \"after\" period three months later. A good prediction gives a direction and a reason; the size can be rough.","minutes":null,"lo":[]},{"id":"running-order","n":7,"title":"Who defends when","kind":"order","session":0,"hash":"c9b72f0b","md":"#### [capstone#running-order] Who defends when\n\n*Running order*\n\n| # | Participant | Brief |\n| --- | --- | --- |\n| 1 |  |  |\n| 2 |  |  |\n| 3 |  |  |\n| 4 |  |  |\n| 5 |  |  |\n| 6 |  |  |\n| 7 |  |  |\n| 8 |  |  |","notes":"Type the names in at the start; the fields can be edited live and are not saved, so keep the list in your notes too. Group participants by brief so the panel compares like with like.","minutes":null,"lo":[]},{"id":"final-prep","n":8,"title":"Final prep · 20 minutes","kind":"content","session":0,"hash":"0ae359e4","md":"#### [capstone#final-prep] Final prep · 20 minutes\n\n*Before the first defence*\n\nRerun your analysis from a clean clone, rehearse once, open your repository on this screen.","notes":"Press T to start the timer. Walk the room and ask each participant to rerun one estimate: anyone whose code does not rerun has twenty minutes to fix it.","minutes":null,"lo":[]},{"id":"now-presenting","n":9,"title":"Present","kind":"presenting","session":0,"hash":"828de4fd","md":"#### [capstone#now-presenting] Present\n\n*Now defending*\n\n##### The panel","notes":"Type the participant's name and press T to start the timer. Reuse this slide for every defence. Score the rubric during the talk and the defence during the questions; check the commit history and run log before the next participant.","minutes":null,"lo":[]},{"id":"review","n":10,"title":"What the defences showed","kind":"content","session":0,"hash":"5cdf0c3a","md":"#### [capstone#review] What the defences showed\n\n*Trainer review*\n\n- **Strongest patterns.** What several analyses got right.\n- **Common gaps.** What most analyses would fix next.\n- **One surprise.** Something nobody expected.","notes":"Fill these in from your scoring notes during the last break. Name analyses for strengths; keep gaps anonymous. Gaps worth looking for: an estimand without a population, a post-treatment column in the adjustment set, two-way fixed effects on a staggered rollout, a sensitivity bound with no benchmark, effects reported only on average.","minutes":null,"lo":[]},{"id":"what-next","n":11,"title":"Keep going","kind":"content","session":0,"hash":"f42395ab","md":"#### [capstone#what-next] Keep going\n\n*After the course*\n\n- **Follow-up task:** write a design memo for one causal question from your own work, with its data rules, and review it with your manager (`labs/followup/README.md`).\n- **Your analysis stays yours:** keep it rerunnable and add the strategy you named as the next check.\n- **When effects differ by person:** DS-402 Causal Machine Learning and Policy Evaluation.","notes":"The follow-up task is tracked; tell participants when it is due and where to submit it.","minutes":null,"lo":[]},{"id":"thanks","n":12,"title":"Thank you","kind":"content","session":0,"hash":"75ac063d","md":"#### [capstone#thanks] Thank you\n\n*SDAIA Academy*\n\nCausal Inference from Observational Data","notes":"","minutes":null,"lo":[]}],"activities":[],"ai":{"context":{"course":"../context/course.md","courseJs":"../context/course.js","day":"capstone.md","llms":"../llms.txt"},"tasks":[],"tools":[]},"bridge":{"allowedOrigins":[]},"features":{},"strings":{}}</script>
+<script src="../_engine/academy.js"></script>
+</body>
+</html>

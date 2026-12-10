@@ -1,0 +1,11 @@
+{
+ "twfe": [
+  2.4920731707317074,
+  0.3770188610052327
+ ],
+ "pairs": [
+  2.9816666666666656,
+  0.0016666666666651508
+ ],
+ "text": "The usual regression gives 2.5 points because part of it compares regions that adopted later with regions that had adopted earlier, whose placement was still rising as their effect grew. The group-time estimator compares each cohort only with regions that never had the subsidy and gives 3.3 points, close to the 3.5 the synthetic data hold. Both still assume that, without the subsidy, adopting regions would have moved in parallel with the never-treated ones."
+}

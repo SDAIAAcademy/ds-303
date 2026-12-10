@@ -1,0 +1,34 @@
+{
+ "R1": {
+  "population": "job seekers of the 2024 and 2025 intakes who took the training track",
+  "treatment": "the training track",
+  "comparison": "the same job seekers had they not taken it",
+  "outcome": "employed (yes or no)",
+  "time": "within 12 months of registration",
+  "summary": "difference in the share employed, in percentage points",
+  "effect": "ATT"
+ },
+ "R2": {
+  "population": "the three regions without the subsidy: Ghadir, Batin and Zahr",
+  "treatment": "the wage subsidy from next year",
+  "comparison": "the same regions without it",
+  "outcome": "placement rate of registered job seekers, in %",
+  "time": "in the years after adoption, year by year",
+  "summary": "difference in the regional placement rate, in points, averaged over the three regions",
+  "effect": "ATU"
+ },
+ "R3": {
+  "population": "job seekers whose need score is at the line of 60",
+  "treatment": "an offer of the training track",
+  "comparison": "no offer",
+  "outcome": "employed (yes or no)",
+  "time": "within 12 months of registration",
+  "summary": "difference in the share employed, in percentage points",
+  "effect": "ITT at the cut-off"
+ },
+ "lack": {
+  "R1": "Nobody sees a trained seeker's employment without the training; the untrained stand in for it only after adjusting for what drove take-up.",
+  "R2": "The three regions have never had the subsidy; their effect is borrowed from regions that did, which assumes the effect travels.",
+  "R3": "Only seekers near 60 are comparable across the line; the answer says nothing about moving the line to 55 without extrapolating."
+ }
+}

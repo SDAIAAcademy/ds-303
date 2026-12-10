@@ -1,0 +1,81 @@
+{
+ "seed": 303,
+ "training": {
+  "ate": 0.102,
+  "att": 0.1099,
+  "atu": 0.1009,
+  "att_women": 0.1068,
+  "att_men": 0.1133,
+  "att_2025": 0.1102,
+  "share_trained": 0.1261,
+  "units": "difference in the probability of employment within 12 months (0.05 is 5 points)"
+ },
+ "rd": {
+  "itt_at_cutoff": 0.0622,
+  "first_stage_at_cutoff": 0.5631,
+  "late_at_cutoff": 0.1105,
+  "lifted_seekers": 445,
+  "cutoff": 60.0
+ },
+ "subsidy": {
+  "att_overall": 3.4508,
+  "att_by_cohort": {
+   "2021": 4.1,
+   "2022": 3.5875,
+   "2023": 3.075,
+   "2024": 2.5625
+  },
+  "att_by_event_time": {
+   "0": 1.5375,
+   "1": 2.5625,
+   "2": 3.5875,
+   "3": 4.6125,
+   "4": 5.6375,
+   "5": 6.6625
+  },
+  "first_adopters_2021_att": 4.1,
+  "effect_rule": "1.5 points in the adoption year, 1.0 more each year after; women 1.3 times, men 0.8 times",
+  "anticipation": {
+   "cohort": 2024,
+   "year": 2023,
+   "points": -1.2
+  }
+ },
+ "apprenticeship": {
+  "region": "Ghadir",
+  "start": "2023Q1",
+  "effect_by_quarter": [
+   0.75,
+   1.5,
+   2.25,
+   3.0,
+   3.0,
+   3.0,
+   3.0,
+   3.0,
+   3.0,
+   3.0,
+   3.0,
+   3.0,
+   3.0,
+   3.0,
+   3.0,
+   3.0
+  ],
+  "mean_post_effect": 2.7188,
+  "true_donor_mix": {
+   "Sahm": 0.45,
+   "Batin": 0.35,
+   "Jurf": 0.2
+  }
+ },
+ "stipend": {
+  "regions": [
+   "Batin",
+   "Sidr",
+   "Thamad"
+  ],
+  "start": "2025-07",
+  "effect_women_points": 2.0
+ }
+}
