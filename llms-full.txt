@@ -151,7 +151,7 @@ Lab 1.1 · 25 min
 
 Rewrite three requests from the Fund's director as estimands with population, contrast, outcome, time and summary measure, then check the kind of effect each asks for against the key.
 
-[D1_1_rewrite_three_requests.ipynb](https://sdaiaacademy.github.io/ds-303/labs/D1_1_rewrite_three_requests.ipynb)
+[D1_1_rewrite_three_requests.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D1_1_rewrite_three_requests.ipynb)
 
 - [ ] Read the three requests and the data inventory (4 min)
 - [ ] Write request R1 as an estimand (6 min)
@@ -260,7 +260,7 @@ Lab 1.2 · 25 min
 
 Draw the graph for the training track from the evaluation unit's note and compare it with the unit's, list every path between training and employment, label each one causal or backdoor and mark which are open when nothing is adjusted.
 
-[D1_2_draw_graph_training.ipynb](https://sdaiaacademy.github.io/ds-303/labs/D1_2_draw_graph_training.ipynb)
+[D1_2_draw_graph_training.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D1_2_draw_graph_training.ipynb)
 
 - [ ] Draft the training graph from the unit's note and compare it with the unit's (8 min)
 - [ ] List every path between training and employment (3 min)
@@ -368,7 +368,7 @@ Lab 1.3 · 25 min
 
 Write the backdoor test, derive the minimal adjustment sets for three programme questions, and find the seeded collider and bad control with a reason for each exclusion.
 
-[D1_3_derive_adjustment_sets.ipynb](https://sdaiaacademy.github.io/ds-303/labs/D1_3_derive_adjustment_sets.ipynb)
+[D1_3_derive_adjustment_sets.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D1_3_derive_adjustment_sets.ipynb)
 
 - [ ] Write the backdoor test (7 min)
 - [ ] Test five candidate sets for the training question (5 min)
@@ -473,7 +473,7 @@ Lab 1.4 · 25 min
 
 Simulate a confounded programme with a known effect, set naive, adjusted and collider-adjusted estimates against the truth, then make the same three comparisons on the Fund's records.
 
-[D1_4_simulate_confounded_data.ipynb](https://sdaiaacademy.github.io/ds-303/labs/D1_4_simulate_confounded_data.ipynb)
+[D1_4_simulate_confounded_data.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D1_4_simulate_confounded_data.ipynb)
 
 - [ ] Simulate a confounded programme with a known effect (6 min)
 - [ ] Naive and adjusted estimates against the truth (5 min)
@@ -625,7 +625,7 @@ Lab 2.1 · 25 min
 
 Fit a logistic propensity model for the training track on the Day 1 adjustment set, plot overlap and count by sex and region the job seekers for whom no comparison exists.
 
-[D2_1_fit_propensity_model.ipynb](https://sdaiaacademy.github.io/ds-303/labs/D2_1_fit_propensity_model.ipynb)
+[D2_1_fit_propensity_model.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D2_1_fit_propensity_model.ipynb)
 
 - [ ] Choose the covariates from the Day 1 graph (3 min)
 - [ ] Fit the logistic propensity model (6 min)
@@ -723,7 +723,7 @@ Lab 2.2 · 25 min
 
 Match trained to untrained job seekers on the logit propensity score with a caliper, report a balance table before and after, and set the matched effect on the trained against the truth.
 
-[D2_2_match_participants_non.ipynb](https://sdaiaacademy.github.io/ds-303/labs/D2_2_match_participants_non.ipynb)
+[D2_2_match_participants_non.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D2_2_match_participants_non.ipynb)
 
 - [ ] Nearest-neighbour matching with a caliper (8 min)
 - [ ] Balance table before and after (6 min)
@@ -823,7 +823,7 @@ Lab 2.3 · 25 min
 
 Estimate the average effect of training with inverse probability weights, check weighted balance and effective sample size, then trim extreme scores and report whom trimming drops by sex and region.
 
-[D2_3_estimate_effect_inverse.ipynb](https://sdaiaacademy.github.io/ds-303/labs/D2_3_estimate_effect_inverse.ipynb)
+[D2_3_estimate_effect_inverse.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D2_3_estimate_effect_inverse.ipynb)
 
 - [ ] Inverse probability weights for the average effect (6 min)
 - [ ] Weighted balance and effective sample size (5 min)
@@ -916,7 +916,7 @@ Lab 2.4 · 25 min
 
 Estimate the training effect with augmented inverse probability weighting, break one of its two models on purpose, and rank the naive, regression, matching, weighting and augmented estimates against the truth.
 
-[D2_4_estimate_augmented_weighting.ipynb](https://sdaiaacademy.github.io/ds-303/labs/D2_4_estimate_augmented_weighting.ipynb)
+[D2_4_estimate_augmented_weighting.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D2_4_estimate_augmented_weighting.ipynb)
 
 - [ ] Outcome models for each arm (6 min)
 - [ ] The augmented estimate with its standard error (7 min)
@@ -1059,7 +1059,7 @@ Lab 3.1 · 25 min
 
 Estimate the wage subsidy's effect for the two regions that adopted first against the never-treated regions, by hand and by regression with clustered errors, and plot the years before adoption.
 
-[D3_1_estimate_effect_first.ipynb](https://sdaiaacademy.github.io/ds-303/labs/D3_1_estimate_effect_first.ipynb)
+[D3_1_estimate_effect_first.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D3_1_estimate_effect_first.ipynb)
 
 - [ ] Pick the first adopters and the never-treated regions (4 min)
 - [ ] Plot both groups' placement by year (5 min)
@@ -1146,7 +1146,7 @@ Lab 3.2 · 25 min
 
 Estimate group-time effects before and after adoption, draw the event-study plot, read the leads cohort by cohort to find the planted anticipation, and re-estimate allowing for it.
 
-[D3_2_read_event_study.ipynb](https://sdaiaacademy.github.io/ds-303/labs/D3_2_read_event_study.ipynb)
+[D3_2_read_event_study.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D3_2_read_event_study.ipynb)
 
 - [ ] Group-time effects before and after adoption (6 min)
 - [ ] The event-study plot by event time (6 min)
@@ -1234,7 +1234,7 @@ Lab 3.3 · 25 min
 
 Estimate the wage subsidy rollout with two-way fixed effects and with a group-time estimator, set both against the truth and explain the gap by the already-treated comparisons.
 
-[D3_3_estimate_rollout_two.ipynb](https://sdaiaacademy.github.io/ds-303/labs/D3_3_estimate_rollout_two.ipynb)
+[D3_3_estimate_rollout_two.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D3_3_estimate_rollout_two.ipynb)
 
 - [ ] Two-way fixed effects with clustered errors (5 min)
 - [ ] The staggered estimator, overall and by cohort (6 min)
@@ -1321,7 +1321,7 @@ Lab 3.4 · 25 min
 
 Build a synthetic control for Ghadir, the only region with the graduate apprenticeship, read the gap after 2023, and run a placebo for every donor region.
 
-[D3_4_build_synthetic_control.ipynb](https://sdaiaacademy.github.io/ds-303/labs/D3_4_build_synthetic_control.ipynb)
+[D3_4_build_synthetic_control.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D3_4_build_synthetic_control.ipynb)
 
 - [ ] Donor weights from the pre-period (6 min)
 - [ ] Pre-period fit and the gap after 2023 (5 min)
@@ -1467,7 +1467,7 @@ Lab 4.1 · 25 min
 
 Plot employment and training against the need score, estimate the sharp effect of the offer and the fuzzy effect of training at the cut-off of 60 with two bandwidths, and set both against the truth.
 
-[D4_1_estimate_sharp_fuzzy.ipynb](https://sdaiaacademy.github.io/ds-303/labs/D4_1_estimate_sharp_fuzzy.ipynb)
+[D4_1_estimate_sharp_fuzzy.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D4_1_estimate_sharp_fuzzy.ipynb)
 
 - [ ] Plot employment and training against the score (5 min)
 - [ ] The sharp estimate at the cut-off (5 min)
@@ -1554,7 +1554,7 @@ Lab 4.2 · 25 min
 
 Run the density test and covariate balance tests at the cut-off, try placebo cut-offs, find the planted bunching above 60 and re-estimate without the seekers closest to the line.
 
-[D4_2_run_density_covariate.ipynb](https://sdaiaacademy.github.io/ds-303/labs/D4_2_run_density_covariate.ipynb)
+[D4_2_run_density_covariate.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D4_2_run_density_covariate.ipynb)
 
 - [ ] Histogram of the score around 60 (4 min)
 - [ ] The density test (5 min)
@@ -1660,7 +1660,7 @@ Lab 4.3 · 25 min
 
 Take an earlier analyst's matched estimate made without education, find the confounder strength that erases it with Rosenbaum bounds and with a robustness value, and benchmark it against months unemployed.
 
-[D4_3_find_confounder_strength.ipynb](https://sdaiaacademy.github.io/ds-303/labs/D4_3_find_confounder_strength.ipynb)
+[D4_3_find_confounder_strength.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D4_3_find_confounder_strength.ipynb)
 
 - [ ] Re-read the analyst's estimate from the pairs (4 min)
 - [ ] Rosenbaum bounds and the gamma that erases significance (7 min)
@@ -1764,7 +1764,7 @@ Lab 4.4 · 25 min
 
 Draft a design memo for the remote-work stipend question with estimand, strategy, key assumption, falsification tests and data rules, run one falsification test on the supplied data and choose the capstone brief.
 
-[D4_4_draft_design_memo.ipynb](https://sdaiaacademy.github.io/ds-303/labs/D4_4_draft_design_memo.ipynb)
+[D4_4_draft_design_memo.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D4_4_draft_design_memo.ipynb)
 
 - [ ] Read the question, the data inventory and the access limits (4 min)
 - [ ] Choose a strategy against two alternatives (6 min)

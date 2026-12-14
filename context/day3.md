@@ -131,7 +131,7 @@ Lab 3.1 · 25 min
 
 Estimate the wage subsidy's effect for the two regions that adopted first against the never-treated regions, by hand and by regression with clustered errors, and plot the years before adoption.
 
-[D3_1_estimate_effect_first.ipynb](https://sdaiaacademy.github.io/ds-303/labs/D3_1_estimate_effect_first.ipynb)
+[D3_1_estimate_effect_first.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D3_1_estimate_effect_first.ipynb)
 
 - [ ] Pick the first adopters and the never-treated regions (4 min)
 - [ ] Plot both groups' placement by year (5 min)
@@ -218,7 +218,7 @@ Lab 3.2 · 25 min
 
 Estimate group-time effects before and after adoption, draw the event-study plot, read the leads cohort by cohort to find the planted anticipation, and re-estimate allowing for it.
 
-[D3_2_read_event_study.ipynb](https://sdaiaacademy.github.io/ds-303/labs/D3_2_read_event_study.ipynb)
+[D3_2_read_event_study.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D3_2_read_event_study.ipynb)
 
 - [ ] Group-time effects before and after adoption (6 min)
 - [ ] The event-study plot by event time (6 min)
@@ -306,7 +306,7 @@ Lab 3.3 · 25 min
 
 Estimate the wage subsidy rollout with two-way fixed effects and with a group-time estimator, set both against the truth and explain the gap by the already-treated comparisons.
 
-[D3_3_estimate_rollout_two.ipynb](https://sdaiaacademy.github.io/ds-303/labs/D3_3_estimate_rollout_two.ipynb)
+[D3_3_estimate_rollout_two.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D3_3_estimate_rollout_two.ipynb)
 
 - [ ] Two-way fixed effects with clustered errors (5 min)
 - [ ] The staggered estimator, overall and by cohort (6 min)
@@ -393,7 +393,7 @@ Lab 3.4 · 25 min
 
 Build a synthetic control for Ghadir, the only region with the graduate apprenticeship, read the gap after 2023, and run a placebo for every donor region.
 
-[D3_4_build_synthetic_control.ipynb](https://sdaiaacademy.github.io/ds-303/labs/D3_4_build_synthetic_control.ipynb)
+[D3_4_build_synthetic_control.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D3_4_build_synthetic_control.ipynb)
 
 - [ ] Donor weights from the pre-period (6 min)
 - [ ] Pre-period fit and the gap after 2023 (5 min)

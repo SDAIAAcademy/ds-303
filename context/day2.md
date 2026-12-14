@@ -140,7 +140,7 @@ Lab 2.1 · 25 min
 
 Fit a logistic propensity model for the training track on the Day 1 adjustment set, plot overlap and count by sex and region the job seekers for whom no comparison exists.
 
-[D2_1_fit_propensity_model.ipynb](https://sdaiaacademy.github.io/ds-303/labs/D2_1_fit_propensity_model.ipynb)
+[D2_1_fit_propensity_model.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D2_1_fit_propensity_model.ipynb)
 
 - [ ] Choose the covariates from the Day 1 graph (3 min)
 - [ ] Fit the logistic propensity model (6 min)
@@ -238,7 +238,7 @@ Lab 2.2 · 25 min
 
 Match trained to untrained job seekers on the logit propensity score with a caliper, report a balance table before and after, and set the matched effect on the trained against the truth.
 
-[D2_2_match_participants_non.ipynb](https://sdaiaacademy.github.io/ds-303/labs/D2_2_match_participants_non.ipynb)
+[D2_2_match_participants_non.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D2_2_match_participants_non.ipynb)
 
 - [ ] Nearest-neighbour matching with a caliper (8 min)
 - [ ] Balance table before and after (6 min)
@@ -338,7 +338,7 @@ Lab 2.3 · 25 min
 
 Estimate the average effect of training with inverse probability weights, check weighted balance and effective sample size, then trim extreme scores and report whom trimming drops by sex and region.
 
-[D2_3_estimate_effect_inverse.ipynb](https://sdaiaacademy.github.io/ds-303/labs/D2_3_estimate_effect_inverse.ipynb)
+[D2_3_estimate_effect_inverse.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D2_3_estimate_effect_inverse.ipynb)
 
 - [ ] Inverse probability weights for the average effect (6 min)
 - [ ] Weighted balance and effective sample size (5 min)
@@ -431,7 +431,7 @@ Lab 2.4 · 25 min
 
 Estimate the training effect with augmented inverse probability weighting, break one of its two models on purpose, and rank the naive, regression, matching, weighting and augmented estimates against the truth.
 
-[D2_4_estimate_augmented_weighting.ipynb](https://sdaiaacademy.github.io/ds-303/labs/D2_4_estimate_augmented_weighting.ipynb)
+[D2_4_estimate_augmented_weighting.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D2_4_estimate_augmented_weighting.ipynb)
 
 - [ ] Outcome models for each arm (6 min)
 - [ ] The augmented estimate with its standard error (7 min)

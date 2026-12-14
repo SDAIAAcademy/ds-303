@@ -134,7 +134,7 @@ Lab 4.1 · 25 min
 
 Plot employment and training against the need score, estimate the sharp effect of the offer and the fuzzy effect of training at the cut-off of 60 with two bandwidths, and set both against the truth.
 
-[D4_1_estimate_sharp_fuzzy.ipynb](https://sdaiaacademy.github.io/ds-303/labs/D4_1_estimate_sharp_fuzzy.ipynb)
+[D4_1_estimate_sharp_fuzzy.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D4_1_estimate_sharp_fuzzy.ipynb)
 
 - [ ] Plot employment and training against the score (5 min)
 - [ ] The sharp estimate at the cut-off (5 min)
@@ -221,7 +221,7 @@ Lab 4.2 · 25 min
 
 Run the density test and covariate balance tests at the cut-off, try placebo cut-offs, find the planted bunching above 60 and re-estimate without the seekers closest to the line.
 
-[D4_2_run_density_covariate.ipynb](https://sdaiaacademy.github.io/ds-303/labs/D4_2_run_density_covariate.ipynb)
+[D4_2_run_density_covariate.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D4_2_run_density_covariate.ipynb)
 
 - [ ] Histogram of the score around 60 (4 min)
 - [ ] The density test (5 min)
@@ -327,7 +327,7 @@ Lab 4.3 · 25 min
 
 Take an earlier analyst's matched estimate made without education, find the confounder strength that erases it with Rosenbaum bounds and with a robustness value, and benchmark it against months unemployed.
 
-[D4_3_find_confounder_strength.ipynb](https://sdaiaacademy.github.io/ds-303/labs/D4_3_find_confounder_strength.ipynb)
+[D4_3_find_confounder_strength.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D4_3_find_confounder_strength.ipynb)
 
 - [ ] Re-read the analyst's estimate from the pairs (4 min)
 - [ ] Rosenbaum bounds and the gamma that erases significance (7 min)
@@ -431,7 +431,7 @@ Lab 4.4 · 25 min
 
 Draft a design memo for the remote-work stipend question with estimand, strategy, key assumption, falsification tests and data rules, run one falsification test on the supplied data and choose the capstone brief.
 
-[D4_4_draft_design_memo.ipynb](https://sdaiaacademy.github.io/ds-303/labs/D4_4_draft_design_memo.ipynb)
+[D4_4_draft_design_memo.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D4_4_draft_design_memo.ipynb)
 
 - [ ] Read the question, the data inventory and the access limits (4 min)
 - [ ] Choose a strategy against two alternatives (6 min)
