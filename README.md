@@ -58,22 +58,22 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 
 | | Session | Lab | File |
 |---|---|---|---|
-| 1.1 | Day 1 · Session 1 | Three requests as estimands | [`D1_1_rewrite_three_requests.ipynb`](labs/D1_1_rewrite_three_requests.ipynb) |
-| 1.2 | Day 1 · Session 2 | Every path from training to employment | [`D1_2_draw_graph_training.ipynb`](labs/D1_2_draw_graph_training.ipynb) |
-| 1.3 | Day 1 · Session 3 | Adjustment sets and two traps | [`D1_3_derive_adjustment_sets.ipynb`](labs/D1_3_derive_adjustment_sets.ipynb) |
-| 1.4 | Day 1 · Session 4 | Naive, adjusted and the truth | [`D1_4_simulate_confounded_data.ipynb`](labs/D1_4_simulate_confounded_data.ipynb) |
-| 2.1 | Day 2 · Session 1 | Propensity and overlap | [`D2_1_fit_propensity_model.ipynb`](labs/D2_1_fit_propensity_model.ipynb) |
-| 2.2 | Day 2 · Session 2 | A matched estimate and its balance | [`D2_2_match_participants_non.ipynb`](labs/D2_2_match_participants_non.ipynb) |
-| 2.3 | Day 2 · Session 3 | Weights and trimming | [`D2_3_estimate_effect_inverse.ipynb`](labs/D2_3_estimate_effect_inverse.ipynb) |
-| 2.4 | Day 2 · Session 4 | Augmented weighting and a ranking | [`D2_4_estimate_augmented_weighting.ipynb`](labs/D2_4_estimate_augmented_weighting.ipynb) |
-| 3.1 | Day 3 · Session 1 | First adopters, two by two | [`D3_1_estimate_effect_first.ipynb`](labs/D3_1_estimate_effect_first.ipynb) |
-| 3.2 | Day 3 · Session 2 | Reading the leads | [`D3_2_read_event_study.ipynb`](labs/D3_2_read_event_study.ipynb) |
-| 3.3 | Day 3 · Session 3 | Two-way fixed effects against a staggered estimator | [`D3_3_estimate_rollout_two.ipynb`](labs/D3_3_estimate_rollout_two.ipynb) |
-| 3.4 | Day 3 · Session 4 | Synthetic Ghadir and placebos | [`D3_4_build_synthetic_control.ipynb`](labs/D3_4_build_synthetic_control.ipynb) |
-| 4.1 | Day 4 · Session 1 | Sharp and fuzzy at 60 | [`D4_1_estimate_sharp_fuzzy.ipynb`](labs/D4_1_estimate_sharp_fuzzy.ipynb) |
-| 4.2 | Day 4 · Session 2 | Density, covariates and a donut | [`D4_2_run_density_covariate.ipynb`](labs/D4_2_run_density_covariate.ipynb) |
-| 4.3 | Day 4 · Session 3 | How strong a hidden confounder must be | [`D4_3_find_confounder_strength.ipynb`](labs/D4_3_find_confounder_strength.ipynb) |
-| 4.4 | Day 4 · Session 4 | A design memo and the capstone question | [`D4_4_draft_design_memo.ipynb`](labs/D4_4_draft_design_memo.ipynb) |
+| 1.1 | Day 1 · Session 1 | Three requests as estimands | [`D1_1_rewrite_three_requests.ipynb`](labs/D1_1_rewrite_three_requests.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D1_1_rewrite_three_requests.ipynb) |
+| 1.2 | Day 1 · Session 2 | Every path from training to employment | [`D1_2_draw_graph_training.ipynb`](labs/D1_2_draw_graph_training.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D1_2_draw_graph_training.ipynb) |
+| 1.3 | Day 1 · Session 3 | Adjustment sets and two traps | [`D1_3_derive_adjustment_sets.ipynb`](labs/D1_3_derive_adjustment_sets.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D1_3_derive_adjustment_sets.ipynb) |
+| 1.4 | Day 1 · Session 4 | Naive, adjusted and the truth | [`D1_4_simulate_confounded_data.ipynb`](labs/D1_4_simulate_confounded_data.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D1_4_simulate_confounded_data.ipynb) |
+| 2.1 | Day 2 · Session 1 | Propensity and overlap | [`D2_1_fit_propensity_model.ipynb`](labs/D2_1_fit_propensity_model.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D2_1_fit_propensity_model.ipynb) |
+| 2.2 | Day 2 · Session 2 | A matched estimate and its balance | [`D2_2_match_participants_non.ipynb`](labs/D2_2_match_participants_non.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D2_2_match_participants_non.ipynb) |
+| 2.3 | Day 2 · Session 3 | Weights and trimming | [`D2_3_estimate_effect_inverse.ipynb`](labs/D2_3_estimate_effect_inverse.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D2_3_estimate_effect_inverse.ipynb) |
+| 2.4 | Day 2 · Session 4 | Augmented weighting and a ranking | [`D2_4_estimate_augmented_weighting.ipynb`](labs/D2_4_estimate_augmented_weighting.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D2_4_estimate_augmented_weighting.ipynb) |
+| 3.1 | Day 3 · Session 1 | First adopters, two by two | [`D3_1_estimate_effect_first.ipynb`](labs/D3_1_estimate_effect_first.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D3_1_estimate_effect_first.ipynb) |
+| 3.2 | Day 3 · Session 2 | Reading the leads | [`D3_2_read_event_study.ipynb`](labs/D3_2_read_event_study.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D3_2_read_event_study.ipynb) |
+| 3.3 | Day 3 · Session 3 | Two-way fixed effects against a staggered estimator | [`D3_3_estimate_rollout_two.ipynb`](labs/D3_3_estimate_rollout_two.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D3_3_estimate_rollout_two.ipynb) |
+| 3.4 | Day 3 · Session 4 | Synthetic Ghadir and placebos | [`D3_4_build_synthetic_control.ipynb`](labs/D3_4_build_synthetic_control.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D3_4_build_synthetic_control.ipynb) |
+| 4.1 | Day 4 · Session 1 | Sharp and fuzzy at 60 | [`D4_1_estimate_sharp_fuzzy.ipynb`](labs/D4_1_estimate_sharp_fuzzy.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D4_1_estimate_sharp_fuzzy.ipynb) |
+| 4.2 | Day 4 · Session 2 | Density, covariates and a donut | [`D4_2_run_density_covariate.ipynb`](labs/D4_2_run_density_covariate.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D4_2_run_density_covariate.ipynb) |
+| 4.3 | Day 4 · Session 3 | How strong a hidden confounder must be | [`D4_3_find_confounder_strength.ipynb`](labs/D4_3_find_confounder_strength.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D4_3_find_confounder_strength.ipynb) |
+| 4.4 | Day 4 · Session 4 | A design memo and the capstone question | [`D4_4_draft_design_memo.ipynb`](labs/D4_4_draft_design_memo.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D4_4_draft_design_memo.ipynb) |
 <!-- /academy:labs -->
 
 ## Capstone
