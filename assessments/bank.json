@@ -29,7 +29,7 @@
       "session": 1,
       "slide": "three-requests",
       "level": "apply",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1,
       "timer": 90
     },
@@ -60,7 +60,7 @@
       "session": 1,
       "slide": "five-parts",
       "level": "analyze",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1,
       "timer": 90
     },
@@ -91,7 +91,7 @@
       "session": 2,
       "slide": "three-junctions",
       "level": "understand",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1,
       "timer": 90
     },
@@ -122,7 +122,7 @@
       "session": 3,
       "slide": "bad-controls",
       "level": "apply",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1,
       "timer": 90
     },
@@ -153,7 +153,7 @@
       "session": 3,
       "slide": "minimal-sets",
       "level": "analyze",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1,
       "timer": 90
     },
@@ -184,7 +184,7 @@
       "session": 4,
       "slide": "records-four-estimates",
       "level": "evaluate",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1,
       "timer": 90
     },
@@ -215,7 +215,7 @@
       "session": 1,
       "slide": "ps-model-choices",
       "level": "apply",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1,
       "timer": 90
     },
@@ -246,7 +246,7 @@
       "session": 1,
       "slide": "who-lacks-overlap",
       "level": "analyze",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1,
       "timer": 90
     },
@@ -277,7 +277,7 @@
       "session": 2,
       "slide": "balance-table",
       "level": "evaluate",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1,
       "timer": 90
     },
@@ -308,7 +308,7 @@
       "session": 3,
       "slide": "weights-explode",
       "level": "analyze",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1,
       "timer": 90
     },
@@ -339,7 +339,7 @@
       "session": 4,
       "slide": "break-a-model",
       "level": "evaluate",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1,
       "timer": 90
     },
@@ -370,7 +370,7 @@
       "session": 1,
       "slide": "compare-changes",
       "level": "apply",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1,
       "timer": 90
     },
@@ -401,7 +401,7 @@
       "session": 1,
       "slide": "did-regression",
       "level": "evaluate",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1,
       "timer": 90
     },
@@ -432,7 +432,7 @@
       "session": 2,
       "slide": "anticipation",
       "level": "analyze",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1,
       "timer": 90
     },
@@ -463,7 +463,7 @@
       "session": 3,
       "slide": "forbidden-comparisons",
       "level": "analyze",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1,
       "timer": 90
     },
@@ -494,7 +494,7 @@
       "session": 4,
       "slide": "synthetic-fit",
       "level": "apply",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1,
       "timer": 90
     },
@@ -525,7 +525,7 @@
       "session": 4,
       "slide": "placebos",
       "level": "understand",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1,
       "timer": 90
     },
@@ -556,7 +556,7 @@
       "session": 1,
       "slide": "the-line",
       "level": "understand",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1,
       "timer": 90
     },
@@ -587,7 +587,7 @@
       "session": 1,
       "slide": "sharp-and-fuzzy",
       "level": "apply",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1,
       "timer": 90
     },
@@ -618,7 +618,7 @@
       "session": 2,
       "slide": "covariate-jumps",
       "level": "analyse",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1,
       "timer": 90
     },
@@ -649,7 +649,7 @@
       "session": 3,
       "slide": "rosenbaum",
       "level": "understand",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1,
       "timer": 90
     },
@@ -680,7 +680,7 @@
       "session": 3,
       "slide": "robustness-value",
       "level": "apply",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1,
       "timer": 90
     },
@@ -711,7 +711,7 @@
       "session": 3,
       "slide": "education-arrives",
       "level": "evaluate",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1,
       "timer": 90
     },
@@ -742,7 +742,7 @@
       "session": 3,
       "slide": "sensitivity-paragraph",
       "level": "apply",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1,
       "timer": 90
     },
@@ -773,7 +773,7 @@
       "session": 4,
       "slide": "alternatives",
       "level": "analyse",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1,
       "timer": 90
     },
@@ -804,7 +804,7 @@
       "session": 4,
       "slide": "memo-fields",
       "level": "understand",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1,
       "timer": 90
     },
@@ -835,6 +835,628 @@
       "session": 4,
       "slide": "falsification",
       "level": "evaluate",
+      "pool": "checkpoint",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-estimand-21",
+      "type": "single",
+      "prompt": "In a simulated intake with known true effects, 9,000 of 36,000 job seekers took the Fund's training track. Training raised employment within 12 months by 14 points for those who took it. It would have raised employment by 6 points for those who did not. The director asks how much employment would change if every seeker were trained, against no one trained. What is the best estimate?",
+      "options": [
+        "6 points, the effect training would have had on the seekers who did not take it",
+        "8 points, the two group effects weighted by each group's share of the intake",
+        "10 points, the simple average of the two group effects, with each group counted equally",
+        "14 points, the effect of training on the seekers who actually took the training track"
+      ],
+      "correct": [
+        1
+      ],
+      "misconceptions": [
+        "Answers for the untrained seekers only (the effect on the untreated), though the request covers everyone",
+        "",
+        "Averages the two effects as if the two groups were the same size",
+        "Answers for those who took the training (the effect on the treated), not for the whole intake"
+      ],
+      "explanation": "The request covers every seeker in the intake, so it asks for the average treatment effect (ATE), not the effect on the treated. Weight each group's effect by its share: 9,000 / 36,000 = 0.25 trained and 27,000 / 36,000 = 0.75 untrained. ATE = 0.25 × 14 + 0.75 × 6 = 3.5 + 4.5 = 8 points.",
+      "lo": [
+        "LO5"
+      ],
+      "day": "day1",
+      "session": 1,
+      "slide": "ate-att-atu",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-graph-21",
+      "type": "single",
+      "prompt": "In a causal graph, training → survey answered ← employment. Answering the survey creates a 'file complete' flag in the records. The analyst keeps only seekers whose file is complete. What happens on this path?",
+      "options": [
+        "It opens, because selecting on a descendant of a collider works like adjusting for the collider",
+        "It stays blocked, because the analyst never adjusted for the survey variable on the path itself",
+        "It stays blocked, because the flag is recorded after both training and employment have happened",
+        "It opens, but it carries only the part of the training effect that runs through the survey"
+      ],
+      "correct": [
+        0
+      ],
+      "misconceptions": [
+        "",
+        "Thinks only conditioning on the collider itself opens the path, not conditioning on something it causes",
+        "Believes a variable recorded after the outcome cannot bias the comparison",
+        "Mistakes a collider for a mediator that carries part of the effect"
+      ],
+      "explanation": "Both arrows point into 'survey answered', so it is a collider, and the path is closed when nothing is adjusted. The 'file complete' flag is caused by the collider, so it is a descendant of it. Keeping only complete files conditions on that descendant. This opens the path and links training with employment without any causal effect.",
+      "lo": [
+        "LO1"
+      ],
+      "day": "day1",
+      "session": 2,
+      "slide": "three-junctions",
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-adjust-21",
+      "type": "single",
+      "prompt": "A city's permits office wants the total effect of an online application guide on approval within 30 days. Business size and past permits affect both guide use and approval. The guide lowers the number of corrections requested, and fewer corrections speed approval. Guide users and quickly approved applicants are both more likely to answer a satisfaction survey. Which adjustment set should the analyst use?",
+      "options": [
+        "Business size, past permits and corrections requested, since corrections strongly predict how fast approval comes",
+        "Business size, past permits and survey answered, since the survey shows how applicants found the process",
+        "Business size and past permits only, since together they block every backdoor path to approval",
+        "Business size, past permits, corrections and survey, since adjusting for every available variable is safest"
+      ],
+      "correct": [
+        2
+      ],
+      "misconceptions": [
+        "Adjusts for a mediator because it predicts the outcome, which removes the part of the effect that runs through corrections",
+        "Adjusts for a collider, which opens a non-causal path between guide use and approval",
+        "",
+        "Believes adjusting for every available variable is safe, which brings in both a mediator and a collider"
+      ],
+      "explanation": "Business size and past permits cause both guide use and approval, so adjusting for them closes the backdoor paths. Corrections requested lies on the path guide → corrections → approval: it is a mediator, and adjusting for it removes part of the total effect. Survey answered is caused by both guide use and quick approval: it is a collider, and adjusting for it opens a non-causal path.",
+      "lo": [
+        "LO1"
+      ],
+      "day": "day1",
+      "session": 3,
+      "slide": "bad-controls",
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-adjust-22",
+      "type": "multi",
+      "prompt": "The Fund's note lists these arrows for a job-search workshop and employment within 6 months.\nRegion unemployment rate: points to the workshop and to employment;\nCaseworker workload: points to the workshop and to vacancies sent;\nVacancies sent before the workshop: points to employment;\nDistance to the centre: points to the workshop only;\nInterviews after the workshop: caused by the workshop, points to employment.\nWhich TWO sets are valid adjustment sets for the workshop's total effect on employment? (Choose TWO.)",
+      "options": [
+        "Region unemployment rate and caseworker workload, with no other variable added",
+        "Region unemployment rate and distance to the centre, with no other variable added",
+        "Region unemployment rate and interviews after the workshop, with no other variable added",
+        "Region unemployment rate and vacancies sent before the workshop, with no other variable added"
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "misconceptions": [
+        "",
+        "Treats a strong predictor of the workshop as a confounder, and leaves the path through workload and vacancies open",
+        "Adds a mediator, which removes part of the effect, and leaves the path through workload and vacancies open",
+        ""
+      ],
+      "explanation": "There are two backdoor paths. Path 1: workshop ← region unemployment → employment, blocked only by region unemployment. Path 2: workshop ← caseworker workload → vacancies sent → employment, blocked by either workload or vacancies sent, since neither is a collider on it. So {region unemployment, workload} and {region unemployment, vacancies sent} are both valid. Distance points only to the workshop, so it blocks no backdoor path. Interviews are caused by the workshop, so a set that holds them fails the backdoor criterion.",
+      "lo": [
+        "LO1"
+      ],
+      "day": "day1",
+      "session": 3,
+      "slide": "minimal-sets",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-naive-21",
+      "type": "single",
+      "prompt": "The Fund's mentoring scheme was not randomised. The analyst tabulates employment within 12 months.\nUnder 12 months unemployed, mentored: 200 seekers; 60% employed.\nUnder 12 months unemployed, not mentored: 1,800 seekers; 52% employed.\n12 months or more unemployed, mentored: 1,800 seekers; 30% employed.\n12 months or more unemployed, not mentored: 200 seekers; 22% employed.\nWhich conclusion about the effect of mentoring is best supported?",
+      "options": [
+        "Mentoring lowered employment by 16 points, as the overall rates of the two groups show",
+        "Mentoring helped short-unemployed seekers but harmed long-unemployed ones, whose employment rate is only 30%",
+        "Mentoring raised employment by 8 points; the mentored were mostly long-unemployed, who find jobs less often",
+        "The effect cannot be judged, since the overall and the within-group comparisons point in opposite directions"
+      ],
+      "correct": [
+        2
+      ],
+      "misconceptions": [
+        "Reads the naive difference as the effect, ignoring that mentored seekers were mostly long-unemployed",
+        "Compares the 30% of mentored long-unemployed seekers with other groups instead of with the 22% of their own group",
+        "",
+        "Treats the reversal between the total and the groups as a contradiction instead of a sign of confounding"
+      ],
+      "explanation": "Within each group, mentored seekers do better: 60 - 52 = 8 points and 30 - 22 = 8 points. But 1,800 of the 2,000 mentored seekers (90%) were long-unemployed, against 200 of the 2,000 others (10%). Check the totals: mentored (200 × 0.60 + 1,800 × 0.30) / 2,000 = 660 / 2,000 = 33%; others (1,800 × 0.52 + 200 × 0.22) / 2,000 = 980 / 2,000 = 49%. Long unemployment lowers employment and was common among the mentored, so the naive -16 points is confounding, and the within-group +8 points is the better estimate.",
+      "lo": [
+        "LO1"
+      ],
+      "day": "day1",
+      "session": 4,
+      "slide": "hardest-cases",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-propensity-21",
+      "type": "single",
+      "prompt": "The Fund's analyst fits a propensity model for a job-readiness course on 40,000 seekers, of whom 6,180 took the course. Scores below 0.05 cover 9,300 untrained and 200 trained seekers. Scores above 0.95 cover 20 untrained and 480 trained seekers. Every other seeker falls inside the 0.05 to 0.95 band. The director asked for the average effect over the whole intake. What should the analyst report?",
+      "options": [
+        "The estimate for the 30,000 inside the band, stated as the effect for that group only",
+        "The estimate for the 30,000 inside the band, stated as the effect for the whole intake",
+        "The estimate for all 40,000 seekers, noting only that 680 trained seekers have extreme scores",
+        "The estimate for all 40,000 seekers, after adding variables until every score falls inside the band"
+      ],
+      "correct": [
+        0
+      ],
+      "misconceptions": [
+        "",
+        "Trims to the band but keeps the original estimand, so the report claims more than the data support",
+        "Sees overlap as a problem of the trained only, ignoring the 9,300 untrained seekers with no trained counterparts",
+        "Thinks a richer propensity model fixes overlap, when more predictors push scores further towards 0 and 1"
+      ],
+      "explanation": "Outside the band: 9,300 + 200 + 20 + 480 = 10,000 seekers, which is 10,000 / 40,000 = 25% of the intake. These seekers have almost no counterparts in the other group, so any effect for them comes from the model's extrapolation. Inside the band: 40,000 - 10,000 = 30,000 seekers. Their estimate rests on observed counterparts, but trimming changes the population, so the report must say whom it covers.",
+      "lo": [
+        "LO2"
+      ],
+      "day": "day2",
+      "session": 1,
+      "slide": "who-lacks-overlap",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-match-21",
+      "type": "single",
+      "prompt": "After matching on the logit propensity score with a caliper of 0.2 standard deviations, the analyst checks balance.\nMonths unemployed, trained: mean 16.4; standard deviation (SD) 7.8.\nMonths unemployed, matched controls: mean 15.2; SD 8.2.\nPrior wage in SAR thousand, trained: mean 3.10; SD 2.40.\nPrior wage in SAR thousand, matched controls: mean 3.22; SD 2.60.\nWith a limit of 0.1 for the standardised mean difference, what is the right reading?",
+      "options": [
+        "Both are balanced, with standardised differences of about 0.02 each, under the limit of 0.1",
+        "Only months unemployed is unbalanced, with a standardised difference of 0.15 against 0.05 for wage",
+        "Both are unbalanced, since the gaps of 1.2 months and 0.12 thousand riyals exceed 0.1",
+        "Both are balanced, since every pair lies within the caliper of 0.2 standard deviations"
+      ],
+      "correct": [
+        1
+      ],
+      "misconceptions": [
+        "Divides the difference in means by the pooled variance instead of the pooled standard deviation",
+        "",
+        "Applies the 0.1 limit to raw differences in each covariate's own units",
+        "Confuses a caliper on the propensity score with balance on each covariate"
+      ],
+      "explanation": "The standardised mean difference (SMD) = difference in means / pooled standard deviation. Months: pooled standard deviation = √((7.8² + 8.2²) / 2) = √((60.84 + 67.24) / 2) = √64.04 ≈ 8.0; SMD = (16.4 - 15.2) / 8.0 = 0.15, above 0.1. Wage: pooled standard deviation = √((2.40² + 2.60²) / 2) = √((5.76 + 6.76) / 2) = √6.26 ≈ 2.50; SMD = (3.10 - 3.22) / 2.50 ≈ -0.05, within 0.1. A caliper on the score does not guarantee balance on each covariate.",
+      "lo": [
+        "LO2"
+      ],
+      "day": "day2",
+      "session": 2,
+      "slide": "balance-table",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-weight-21",
+      "type": "single",
+      "prompt": "In one region, the Fund's analyst weights 100 trained seekers by inverse probability weights. Of these, 96 have a weight of 1.25 each. The other 4 have propensity scores of 0.02, so each has a weight of 50. The analyst computes Kish's effective sample size for the trained group. What is it, and what does it mean?",
+      "options": [
+        "About 10, so the 4 seekers with weights of 50 carry most of the weighted mean",
+        "About 96, since the 4 seekers with extreme weights are set aside and add nothing",
+        "Exactly 100, since every trained seeker in the region adds one record to the mean",
+        "About 320, since the weights make the trained group stand for 320 seekers of the region"
+      ],
+      "correct": [
+        0
+      ],
+      "misconceptions": [
+        "",
+        "Thinks extreme weights are dropped automatically, when in fact they dominate the weighted mean",
+        "Counts records and ignores how uneven weights reduce the information they carry",
+        "Reads the sum of the weights, the population represented, as the effective sample size"
+      ],
+      "explanation": "Kish's effective sample size is (sum of weights)² / sum of squared weights. Sum = 96 × 1.25 + 4 × 50 = 120 + 200 = 320. Sum of squares = 96 × 1.5625 + 4 × 2,500 = 150 + 10,000 = 10,150. Effective size = 320² / 10,150 = 102,400 / 10,150 ≈ 10.1. The 4 heavy seekers hold 200 of the 320 total weight, so they carry most of the estimate.",
+      "lo": [
+        "LO2"
+      ],
+      "day": "day2",
+      "session": 3,
+      "slide": "weights-explode",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-aipw-21",
+      "type": "single",
+      "prompt": "For one trained seeker, the outcome model predicts employment chances of 0.62 if trained and 0.47 if untrained. The propensity score is 0.25, and the seeker found a job. What is this seeker's term in augmented inverse probability weighting?",
+      "options": [
+        "0.15, the predicted difference alone, since the seeker's own outcome adds nothing to the term",
+        "0.66, the predicted difference plus the residual divided by one minus the propensity score",
+        "1.67, the predicted difference plus the residual divided by the propensity score",
+        "4.15, the predicted difference plus the observed outcome divided by the propensity score"
+      ],
+      "correct": [
+        2
+      ],
+      "misconceptions": [
+        "Uses the outcome model alone and drops the weighted residual that corrects it",
+        "Divides a trained seeker's residual by the untrained weight, one minus the score",
+        "",
+        "Weights the observed outcome instead of the residual, as plain inverse probability weighting would"
+      ],
+      "explanation": "For a trained seeker the term is: predicted chance if trained - predicted chance if untrained + (outcome - predicted chance if trained) / score. Predicted difference: 0.62 - 0.47 = 0.15. Residual: 1 - 0.62 = 0.38. Weighted residual: 0.38 / 0.25 = 1.52. Term: 0.15 + 1.52 = 1.67. The augmented inverse probability weighting (AIPW) estimate is the mean of these terms over all seekers.",
+      "lo": [
+        "LO2"
+      ],
+      "day": "day2",
+      "session": 4,
+      "slide": "aipw-formula",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-did-21",
+      "type": "single",
+      "prompt": "Region A and Region B started a hiring grant in 2022, and three other regions never had it. The analyst prints mean placement rates.\nRegion A and Region B, 2019 to 2021: 28.6%.\nRegion A and Region B, 2022 to 2025: 36.1%.\nNever-treated regions, 2019 to 2021: 31.2%.\nNever-treated regions, 2022 to 2025: 34.9%.\nAssuming parallel trends, what is the difference-in-differences estimate of the grant's effect?",
+      "options": [
+        "-1.4 points, the 1.2-point gap after the start minus the 2.6-point gap before it",
+        "1.2 points, the gap between the grant regions and the others after the start",
+        "3.8 points, the change in the grant regions minus the change in the never-treated regions",
+        "7.5 points, the rise in placement in Region A and Region B after the start"
+      ],
+      "correct": [
+        2
+      ],
+      "misconceptions": [
+        "Gets the sign of the earlier gap wrong: the grant regions were 2.6 points behind, not ahead",
+        "Compares levels after the start and ignores the gap that existed before",
+        "",
+        "Uses a before-and-after change in the grant regions and ignores the rise in all regions"
+      ],
+      "explanation": "Change in the grant regions: 36.1 - 28.6 = 7.5 points. Change in the never-treated regions: 34.9 - 31.2 = 3.7 points. Estimate: 7.5 - 3.7 = 3.8 points. The same follows from the gaps: -2.6 before and +1.2 after, so 1.2 - (-2.6) = 3.8. Under parallel trends, the 3.7-point rise is what the grant regions would have had without the grant.",
+      "lo": [
+        "LO3"
+      ],
+      "day": "day3",
+      "session": 1,
+      "slide": "compare-changes",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-did-22",
+      "type": "single",
+      "prompt": "A placement bonus started in 2022 in four regions. The analyst prints the yearly placement gap, bonus regions minus never-treated regions.\nGap in 2019: 2.4 points;\nGap in 2020: 1.8 points;\nGap in 2021: 1.2 points;\nGap in 2022: 1.6 points;\nGap in 2023: 2.0 points;\nGap in 2024: 2.4 points.\nA simple difference-in-differences, mean gap after minus mean gap before, gives 0.2 points. Which conclusion is best supported?",
+      "options": [
+        "Parallel trends holds, since all gaps before 2022 lie between 1.2 and 2.4 points, so 0.2 stands",
+        "The bonus had no effect, since the mean gaps before and after the start are close",
+        "The bonus raised placement by 2.4 points, the gap in 2024, since earlier years are not comparable",
+        "Parallel trends fails, since the gap fell 0.6 points a year before 2022, so 0.2 is not credible"
+      ],
+      "correct": [
+        3
+      ],
+      "misconceptions": [
+        "Judges parallel trends by the size of the gaps, not by whether the gap changes over time",
+        "Trusts the simple estimate without checking the years before the start",
+        "Compares levels in one year after the start and ignores the gap that existed before",
+        ""
+      ],
+      "explanation": "Before 2022 the gap fell from 2.4 to 1.8 to 1.2, which is -0.6 points a year, so parallel trends fails before the start. The simple estimate is (1.6 + 2.0 + 2.4) / 3 - (2.4 + 1.8 + 1.2) / 3 = 2.0 - 1.8 = 0.2. Had the fall continued, the gaps would have been 0.6, 0.0 and -0.6 in 2022, 2023 and 2024. So 0.2 may understate any effect, but a trend-adjusted number rests on its own assumption. The report must state the failed check.",
+      "lo": [
+        "LO3"
+      ],
+      "day": "day3",
+      "session": 1,
+      "slide": "pre-trends-first",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-event-21",
+      "type": "single",
+      "prompt": "A wage subsidy reached one cohort of regions in 2025, after an announcement in 2024. Its gap to the never-treated regions fell 1.4 points from 2023 to 2024, a lead of -1.4. Its earlier leads are within 0.2 of zero. With 2024 as the base year, the 2025 effect is 3.9 points. If the analyst allows one year of anticipation, what is the 2025 effect?",
+      "options": [
+        "1.4 points, the size of the 2024 dip, read as the effect of the announced subsidy",
+        "2.5 points, the 2025 effect measured against 2023, the year before the dip",
+        "3.9 points, since the earlier leads are close to zero and so the base needs no change",
+        "5.3 points, the 2025 effect plus the 1.4-point size of the dip in 2024"
+      ],
+      "correct": [
+        1
+      ],
+      "misconceptions": [
+        "Reads the anticipation dip as the subsidy's effect",
+        "",
+        "Ignores anticipation because the other leads are flat, so the distorted base year stays",
+        "Adds the dip instead of removing it, which doubles the distortion of the base year"
+      ],
+      "explanation": "Against 2024, the 2025 effect is the change in the gap from 2024 to 2025: 3.9 points. But the 2024 gap was pushed down by 1.4 points while employers waited for the subsidy. Allowing one year of anticipation moves the base to 2023. The change in the gap from 2023 to 2025 is -1.4 + 3.9 = 2.5 points.",
+      "lo": [
+        "LO3"
+      ],
+      "day": "day3",
+      "session": 2,
+      "slide": "anticipation",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-stagger-21",
+      "type": "single",
+      "prompt": "The director of programme evaluation must report a hiring grant's effect to the ministry. Five regions adopted the grant in 2021, four in 2023, and four never did. The effect grows by about 1 point each year after adoption. The data governance officer allows only region-by-year aggregates. The analyst's two-way fixed effects (TWFE) regression gives 1.7 points. A group-time estimator with only never-treated regions as controls gives 2.9 points, with a 95% interval of 2.1 to 3.7. For the 2023 cohort alone, the comparison with the 2021 cohort gives 0.4 points. The comparison with the never-treated regions gives 2.6 points. What should the analyst recommend for the report?",
+      "options": [
+        "Report 0.4 points, since regions that also adopted the grant are the fairest controls",
+        "Report 1.7 points, since TWFE uses every region and year and has the smallest error",
+        "Report 2.3 points, the average of the two estimators, since each one carries its own bias",
+        "Report 2.9 points, since TWFE also compares late adopters with early adopters whose effect keeps growing"
+      ],
+      "correct": [
+        3
+      ],
+      "misconceptions": [
+        "Uses already-treated regions as controls, though their own growing effect is then subtracted",
+        "Prefers the estimate with more comparisons and a smaller error, though part of it is a forbidden comparison",
+        "Averages a biased and an unbiased estimator instead of choosing by their assumptions",
+        ""
+      ],
+      "explanation": "With an effect that grows, TWFE uses earlier adopters as controls for later ones. The 2023 cohort shows the cost: 2.6 points against never-treated regions but 0.4 against the 2021 cohort. The difference, 2.6 - 0.4 = 2.2 points, is roughly the growth of the 2021 cohort's own effect over the years compared, at about 1 point a year. The group-time estimator avoids these comparisons, so 2.9 points (2.1 to 3.7) is the number to report, with parallel trends stated as its assumption.",
+      "lo": [
+        "LO3"
+      ],
+      "day": "day3",
+      "session": 3,
+      "slide": "twfe-vs-staggered",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-synth-21",
+      "type": "single",
+      "prompt": "An apprenticeship started in Region A only. The analyst builds its synthetic control from 15 donor regions and runs an in-space placebo for each donor. Region A's post-to-pre error ratio is 6.2. One donor, Region K, has a ratio of 7.9. Every other donor has a ratio below 4.2. What is the placebo p-value, and what can the report claim?",
+      "options": [
+        "0.0625, or 1 in 16, so the effect is significant at the 10% level",
+        "0.125, or 2 in 16, so the effect is not significant at the 10% level",
+        "0.133, or 2 in 15, so the effect is not significant at the 10% level",
+        "6.2, Region A's own ratio, read as the apprenticeship's effect on employment in points"
+      ],
+      "correct": [
+        1
+      ],
+      "misconceptions": [
+        "Assumes the treated region ranks first and ignores the donor with a larger ratio",
+        "",
+        "Leaves the treated region out of the count of regions in the placebo distribution",
+        "Reads the error ratio, a fit statistic, as the size of the effect"
+      ],
+      "explanation": "The placebo distribution has 16 regions: Region A and its 15 donors. Region A's ratio of 6.2 is second, after Region K's 7.9. The rank p-value is rank / number of regions = 2 / 16 = 0.125. That is above 0.10, so the placebos do not support calling the effect significant at the 10% level. The ratio compares fit after and before the start; it is not the effect in points.",
+      "lo": [
+        "LO4"
+      ],
+      "day": "day3",
+      "session": 4,
+      "slide": "placebos",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-rd-21",
+      "type": "single",
+      "prompt": "A small-business office offers an advisory package to firms scoring 70 or more on readiness. Some firms above 70 refuse, and a few below 70 get it anyway. Just below 70, 12% of firms take the package; just above, 47% do. Monthly revenue jumps by 1,400 SAR at the line. What is the fuzzy estimate of the package's effect for firms whose take-up followed the offer?",
+      "options": [
+        "490 SAR a month, the revenue jump multiplied by the jump in take-up",
+        "1,400 SAR a month, the revenue jump at the line, which is the offer's effect",
+        "About 2,980 SAR a month, the revenue jump divided by the take-up above the line",
+        "4,000 SAR a month, the revenue jump divided by the jump in take-up"
+      ],
+      "correct": [
+        3
+      ],
+      "misconceptions": [
+        "Multiplies by the jump in take-up instead of dividing by it",
+        "Reports the sharp effect of the offer as the effect of taking the package",
+        "Divides by the take-up above the line and ignores the 12% who took the package below it",
+        ""
+      ],
+      "explanation": "The fuzzy estimate is the jump in the outcome divided by the jump in treatment at the line. Jump in take-up: 47% - 12% = 35 points, or 0.35. Fuzzy effect: 1,400 / 0.35 = 4,000 SAR a month. It applies to firms near 70 whose take-up followed the offer (compliers). The 1,400 SAR is the sharp effect of the offer itself.",
+      "lo": [
+        "LO4"
+      ],
+      "day": "day4",
+      "session": 1,
+      "slide": "sharp-and-fuzzy",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-rd-22",
+      "type": "single",
+      "prompt": "The Fund's analyst estimates the effect of the training offer at the need-score line of 60. At the chosen bandwidth of 9 points, with 14,200 seekers, the sharp estimate is 4.9 points. Its 95% interval is 1.1 to 8.7. At half that bandwidth it is 5.1 points, with an interval of -0.3 to 10.5. Seekers who score near 50 have been unemployed 5 months less, on average, than seekers near 60. The programme director plans to lower the line to 50 next year, and the budget is fixed this month. The director asks how many extra jobs the offer will create among the 6,000 newly eligible seekers. Which reply is best supported?",
+      "options": [
+        "About 147 extra jobs, halving the 4.9-point effect because seekers near 50 are less in need",
+        "About 294 extra jobs, applying the 4.9-point effect at the line to all 6,000 newly eligible seekers",
+        "About 306 extra jobs, applying the 5.1-point effect, since the narrower window compares the most similar seekers",
+        "No figure from this design alone, since it estimates the effect only for seekers with scores near 60"
+      ],
+      "correct": [
+        3
+      ],
+      "misconceptions": [
+        "Adjusts the local effect by a guessed factor and presents it as the design's forecast",
+        "Reads the effect at the line as the effect for seekers far from it",
+        "Picks the narrower window for its similarity and still extrapolates away from the line",
+        ""
+      ],
+      "explanation": "A discontinuity compares seekers just either side of 60. So 4.9 points (1.1 to 8.7) is the effect of the offer for seekers near 60, and the half bandwidth (5.1) shows it is stable. Seekers near 50 differ, with 5 months less unemployment, so their effect may differ. Applying 4.9 points to 6,000 seekers gives 6,000 × 0.049 ≈ 294 jobs, which assumes an effect the design did not estimate. The reply should give the local result and say that a forecast for scores 50 to 59 needs another source or a stated assumption.",
+      "lo": [
+        "LO4"
+      ],
+      "day": "day4",
+      "session": 1,
+      "slide": "whom-rd-speaks-for",
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-rdcheck-21",
+      "type": "single",
+      "prompt": "A utilities office gives a bill-relief credit to households with an affordability score of 70 or more. Field officers set the score on a home visit. The analyst counts households per half point.\nScore 69.0 to 69.5: 410 households;\nScore 69.5 to 70.0: 240 households;\nScore 70.0 to 70.5: 590 households;\nScore 70.5 to 71.0: 420 households;\nShare with past arrears: 38% just below 70; 49% just above.\nWhich conclusion about the design is best supported?",
+      "options": [
+        "The design holds, since counts away from the line stay near 410 to 420 per half point",
+        "About 170 households seem moved across the line, so the jump mixes the credit with sorting",
+        "The design holds, since the two half points at the line hold 830, as many as their neighbours",
+        "About 170 extra households sit above the line, so a wider bandwidth will dilute them enough"
+      ],
+      "correct": [
+        1
+      ],
+      "misconceptions": [
+        "Looks at counts away from the line and misses the dip and the pile-up next to it",
+        "",
+        "Reads matching totals as proof of no sorting, when moving households across the line keeps the total the same",
+        "Thinks a wider bandwidth fixes sorting, when the sorted households stay in every window around the line"
+      ],
+      "explanation": "Below the line the count drops from 410 to 240, so about 410 - 240 = 170 households are missing. Above it the count is 590 against 420 next door, so about 590 - 420 = 170 are extra. The two half points at the line hold 240 + 590 = 830, the same as 410 + 420 = 830 next to them: households were moved, not added. Past arrears jump by 49% - 38% = 11 points, which confirms the two sides differ. The jump in the outcome mixes the credit with sorting; report the failed check and try a donut estimate.",
+      "lo": [
+        "LO4"
+      ],
+      "day": "day4",
+      "session": 2,
+      "slide": "bunching",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-sens-21",
+      "type": "single",
+      "prompt": "An earlier analyst ran a regression on 20,000 seekers. It found that a coaching call raised employment within 6 months by 7.4 points. Education was not in the file. The education records sit with another agency, and no data-sharing agreement under the Personal Data Protection Law exists yet. The robustness value is 4.0%. The strongest measured covariate, prior wage, has a partial R-squared of 1.5% with employment and 2.0% with the coaching call. The director of programme evaluation must decide whether to extend the calls to all regions. The director asks whether a missing confounder such as education could erase the result. What should the sensitivity paragraph say?",
+      "options": [
+        "A confounder as strong as prior wage could not erase it; one three times as strong on both could",
+        "A confounder as strong as prior wage could erase it, since 1.5% and 2.0% add up to nearly 4.0%",
+        "No hidden confounder could erase it, since the robustness value of 4.0% exceeds both benchmark values",
+        "Hidden bias is 4.0% of the estimate, so the corrected effect is about 7.1 points instead of 7.4"
+      ],
+      "correct": [
+        0
+      ],
+      "misconceptions": [
+        "",
+        "Adds the two partial R-squared values, though each must reach the robustness value on its own",
+        "Treats a benchmark below the robustness value as proof that no hidden confounder can matter",
+        "Reads the robustness value as the size of the bias instead of the strength a confounder needs"
+      ],
+      "explanation": "The robustness value of 4.0% means a confounder must explain at least 4.0% of the remaining variation in both the call and employment to bring the estimate to zero. Prior wage explains 1.5% and 2.0%, both below 4.0%, so a confounder as strong as prior wage could not erase it. Three times as strong gives 3 × 1.5 = 4.5% and 3 × 2.0 = 6.0%, both above 4.0%, so it could. Whether education is that strong is then argued from what is known about it.",
+      "lo": [
+        "LO6"
+      ],
+      "day": "day4",
+      "session": 3,
+      "slide": "robustness-value",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-design-21",
+      "type": "single",
+      "prompt": "A social benefits office started a childcare fee waiver in March 2025 in all 15 regions at once. It covers households with a hardship score of 40 or more. The director of programme evaluation asks whether the waiver raised parents' employment within 6 months. The data inventory has open regional monthly employment totals for 2021 to 2026. It also has person-level hardship scores and employment. These may be used only inside the office's in-Kingdom secure research environment. Their use follows an agreement that meets the Personal Data Protection Law. About 11,400 households score between 35 and 45. Which design should the memo choose?",
+      "options": [
+        "Regression discontinuity at a score of 40, run on person-level records inside the secure research environment",
+        "A before-and-after comparison of regional employment totals around March 2025 across all 15 regions",
+        "Synthetic control for one region, with the other 14 regions serving as its pool of donors",
+        "Propensity-score matching of households with and without the waiver, using the open regional totals"
+      ],
+      "correct": [
+        0
+      ],
+      "misconceptions": [
+        "",
+        "Uses a before-and-after change with no comparison group, so any change over time is credited to the waiver",
+        "Builds a synthetic control from donors that all received the waiver at the same time",
+        "Matches without person-level data, and a fixed score rule leaves no overlap to match on anyway"
+      ],
+      "explanation": "The waiver was assigned by a score and a line, so a regression discontinuity at 40 fits. The 11,400 households near the line give it data, and the secure environment meets the data rules. All 15 regions started at once, so no untreated region exists for difference-in-differences or synthetic control. A before-and-after comparison cannot separate the waiver from other changes over time. Matching needs person-level covariates and overlap; with a strict rule at 40, every household above the line has the waiver.",
+      "lo": [
+        "LO5"
+      ],
+      "day": "day4",
+      "session": 4,
+      "slide": "design-menu",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-design-22",
+      "type": "multi",
+      "prompt": "A transport authority gave job seekers in three regions a fare discount from September 2025. The memo uses difference-in-differences against nine other regions, so its key assumption is parallel trends.\nMain estimate: 2.6 points; standard error 0.4.\nPlacebo start in September 2024, months before the real start only: -0.1 points; standard error 0.2.\nEmployed commuters in the same regions, who cannot get the discount: 0.1 points; standard error 0.2.\nRegression R-squared: 0.92.\nWhich TWO results support the key assumption? (Choose TWO.)",
+      "options": [
+        "The R-squared of 0.92, which shows that the regression fits the regional placement data well",
+        "The placebo start in September 2024, which finds -0.1 points using months before the real start",
+        "The employed commuters, who cannot get the discount and show 0.1 points at the real start",
+        "The main estimate of 2.6 points, which is 6.5 standard errors from zero and so clearly significant"
+      ],
+      "correct": [
+        1,
+        2
+      ],
+      "misconceptions": [
+        "Takes a good model fit as evidence for an assumption about the path without the discount",
+        "",
+        "",
+        "Takes statistical significance as evidence that the design's assumption holds"
+      ],
+      "explanation": "Parallel trends says the regions would have moved alike without the discount. A false start date before the real one should find nothing, and it does: -0.1 points (standard error 0.2). A group in the same regions that cannot get the discount should show no change at the real start, and it does: 0.1 points (standard error 0.2), so no regional shock came with the start. The R-squared measures fit, and 2.6 / 0.4 = 6.5 standard errors measures precision; neither tests the assumption.",
+      "lo": [
+        "LO5"
+      ],
+      "day": "day4",
+      "session": 4,
+      "slide": "falsification",
+      "level": "analyze",
       "pool": "practice",
       "weight": 1,
       "timer": 90
