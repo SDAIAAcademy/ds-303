@@ -37,9 +37,10 @@
     <ul class="bullets small">
       <li>The first adopters placed more already before 2021</li>
       <li>Both groups rose after 2020: the national recovery</li>
-      <li>The difference of the changes is the estimate: 4.21 points</li>
+      <li>The difference of the changes is the estimate: 4.21 percentage points</li>
     </ul>
   </div>
+  <div class="callout note mt"><b>In plain words.</b> Subtract each group's before from its after, then subtract the two changes. Fixed gaps and shared shocks cancel.</div>
   <aside class="notes"><p>Group means from Lab 3.1's solution run over the years shown. Walk the table: the level difference before (0.9) is removed by differencing; the common rise (4.4 points) is removed by the control group. What is left is the effect, if the two groups would otherwise have risen alike.</p></aside>
 </section>
 
@@ -60,6 +61,7 @@
   <pre class="code" data-file="Lab 3.1"><code class="language-python">fit = smf.ols("placement_rate ~ treated:post + C(region) + C(year)", d) \
          .fit(cov_type="cluster", cov_kwds={"groups": d["region"]})
 fit.params["treated:post"]   # 4.21, clustered standard error 0.12</code></pre>
+  <p class="small mt">This is a two-way fixed-effects regression: one term per region, one per year. The term treated:post is 1 for a first adopter from 2021 on.</p>
   <div class="callout warn mt"><b>What goes wrong.</b> Five regions are five clusters. The usual clustered standard error is unreliable with so few; report it with that caveat, or use a wild cluster bootstrap or randomisation inference.</div>
   <aside class="notes"><p>Clustering by region is required because the years of one region share shocks. With five clusters the formula understates uncertainty. The capstone rubric's "estimation and diagnostics" looks for this sentence.</p></aside>
 </section>
@@ -126,6 +128,7 @@ fit.params["treated:post"]   # 4.21, clustered standard error 0.12</code></pre>
     <tr class="hl"><td>2024</td><td class="num">0.06</td><td class="num">0.45</td><td class="num">0.04</td><td class="num">-1.76</td><td class="num">2.84</td><td class="num">4.58</td></tr>
   </table>
   <p class="small mt">Before adoption each cell compares a year with the one before it (a lead); after, with the year before adoption. Callaway and Sant'Anna (2021) build their estimator from these cells.</p>
+  <p class="small">A cohort is the regions that adopted in the same year. A cell after adoption is a lag.</p>
   <aside class="notes"><p>From Lab 3.2. The course's U.att_gt is a minimal version without covariates; did for R is the full package. Point at the highlighted row before the next slide.</p></aside>
 </section>
 
@@ -136,6 +139,7 @@ fit.params["treated:post"]   # 4.21, clustered standard error 0.12</code></pre>
     <img src="../assets/event_study.png" width="900" alt="Event-study estimates with 95% intervals by years since adoption: leads from minus 5 to minus 2 near zero, minus 1 at minus 0.54 with an interval below zero, then effects rising from 1.9 in the adoption year to 6.8 five years later, close to the true values marked with crosses.">
     <figcaption>Group-time effects averaged by event time, intervals from resampling regions; crosses mark the truth.</figcaption>
   </figure>
+  <p class="small">Event time counts years from adoption: 0 is the adoption year, -1 the year before.</p>
   <aside class="notes"><p>Leads -5 to -2 are within about 0.35 of zero. Lead -1 is -0.54 with an interval of -1.08 to -0.20, and it comes from one cohort. The lags trace the growing effect and sit near the truth.</p></aside>
 </section>
 
@@ -156,6 +160,7 @@ fit.params["treated:post"]   # 4.21, clustered standard error 0.12</code></pre>
       <tr><td>Truth</td><td class="num">3.45</td></tr>
     </table>
   </div>
+  <div class="callout note mt"><b>In plain words.</b> Anticipation means people react to an expected policy before it starts.</div>
   <aside class="notes"><p>This is a planted problem with a true story behind it: an announcement changes behaviour before the policy starts. The data show it; the reason comes from someone who knows the programme. Ask the room what else could produce a dip the year before (a region chosen because it was struggling).</p></aside>
 </section>
 
@@ -178,6 +183,7 @@ fit.params["treated:post"]   # 4.21, clustered standard error 0.12</code></pre>
     <li>With effects that grow, the leads can look non-zero, or flat, for the wrong reason</li>
     <li>Build the event study from group-time effects (as in the lab) or an interacted regression (Sun and Abraham 2021)</li>
   </ul>
+  <div class="callout note mt"><b>Term.</b> Staggered adoption: regions start the treatment in different years, here from 2021 to 2024.</div>
   <aside class="notes"><p>Source: Sun and Abraham (2021), Journal of Econometrics, in the course sources. Do not derive it; the point is which tool to reach for.</p></aside>
 </section>
 
@@ -229,6 +235,7 @@ fit.params["treated:post"]   # 4.21, clustered standard error 0.12</code></pre>
     <div class="stat"><div class="big">3.45</div><div class="lbl">truth</div></div>
   </div>
   <p class="small mt">Group-time interval from resampling regions: 2.57 to 3.59. Not-yet-treated comparison (stretch): 3.23.</p>
+  <p class="small">Not-yet-treated regions adopt later and serve as controls only before their own start. The group-time interval contains the truth.</p>
   <aside class="notes"><p>Both numbers are LO3's evidence ("two-way fixed-effects and staggered estimates with an explanation of the gap"). The fixed-effects standard error was 0.38 with 13 clusters; it looks precise and is centred on the wrong value.</p></aside>
 </section>
 
@@ -242,6 +249,7 @@ fit.params["treated:post"]   # 4.21, clustered standard error 0.12</code></pre>
     <tr><td>Truth for the 2023 cohort</td><td class="num">3.08</td></tr>
   </table>
   <p class="small mt">Over the years compared, the 2021 cohort's own effect kept growing by about a point a year. As a control, that growth is subtracted from the 2023 cohort.</p>
+  <div class="callout note mt"><b>Term.</b> A forbidden comparison uses an already-treated region as the control. The estimators on the next slide avoid it.</div>
   <aside class="notes"><p>Two-way fixed effects averages every two-by-two comparison in the panel, including these (Goodman-Bacon 2021; de Chaisemartin and D'Haultfœuille 2020). With an effect that is the same every year these comparisons are harmless; with a growing one they pull the estimate down, and can flip its sign.</p></aside>
 </section>
 
@@ -297,6 +305,7 @@ fit.params["treated:post"]   # 4.21, clustered standard error 0.12</code></pre>
     <div class="arrow frag" data-frag="c">→</div><div class="step c-purple frag" data-frag="c"><b>3 · Gap</b>Ghadir minus its synthetic after 2023</div>
     <div class="arrow frag" data-frag="d">→</div><div class="step c-coral frag" data-frag="d"><b>4 · Placebos</b>the same for every donor</div>
   </div>
+  <p class="small mt">The donor pool is the untreated regions the mix may use. It must exclude regions with a similar programme or a shock of their own.</p>
   <div class="callout tip mt frag" data-frag="d"><b>Takeaway.</b> No extrapolation: the synthetic region is inside the range of real ones (Abadie, Diamond and Hainmueller 2010).</div>
   <aside class="notes"><p>Press once per step. The donor pool must exclude regions with a similar programme or a shock of their own after 2023; here none had the apprenticeship, and the wage subsidy targets a different population (long-term unemployed, not new graduates).</p></aside>
 </section>
@@ -308,6 +317,7 @@ fit.params["treated:post"]   # 4.21, clustered standard error 0.12</code></pre>
     <img src="../assets/synthetic_ghadir.png" width="1200" alt="Left: Ghadir's graduate employment and its synthetic control overlap closely until 2023 and then separate, while the plain average of the donors runs about 3 points lower throughout the pre-period. Right: the gap is near zero before 2023 and rises to about 3 points within four quarters.">
     <figcaption>Weights: Rawdah 0.29, Batin 0.26, Zahr 0.19, Ufuq 0.10, others below 0.08. Mean gap after 2023: 2.89 points.</figcaption>
   </figure>
+  <p class="small">Pre-period fit is how closely the synthetic tracks the real region before 2023. A close fit makes the later gap believable.</p>
   <aside class="notes"><p>Pre-period RMSPE 0.26 points. The weights differ from the generator's true mix (Sahm, Batin, Jurf): several mixes track the same past. Do not read weights as a finding about which regions are alike.</p></aside>
 </section>
 
@@ -322,6 +332,7 @@ fit.params["treated:post"]   # 4.21, clustered standard error 0.12</code></pre>
     <div class="row"><span>Zahr (lowest)</span><div class="bar c-navy" style="--w:6%"></div><span class="val">0.73</span></div>
   </div>
   <p class="small mt">Rank 1 of 13: p = 1/13 = 0.077, the smallest this design can give.</p>
+  <div class="callout note mt"><b>In plain words.</b> A placebo pretends a donor region got the programme and runs the same method on it. The ratio divides the misfit after 2023 by the misfit before.</div>
   <aside class="notes"><p>The ratio divides the post-period misfit by the pre-period one, so a region that was hard to fit does not look like an effect. With 13 regions the test cannot reach 5%: that is a property of the design, and the report says so.</p></aside>
 </section>
 
