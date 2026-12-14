@@ -9,7 +9,7 @@ source: "https://sdaiaacademy.github.io/ds-303/index.html"
 
 # Causal Inference from Observational Data
 
-الاستدلال السببي من البيانات الرصدية
+الاستنتاج السببي من البيانات الرصدية
 
 Data Science Track · 4 teaching days + capstone day · 26 hours · Level 300
 
@@ -229,4 +229,4 @@ An observational analysis of a supplied question or public dataset, in a public 
 
 SDAIA Academy · Data Science Track · Causal Inference from Observational Data
 
-Course version 2027.1.0 · engine 1.0.2 · built 2026-12-14 · commit cf3fce9
+Course version 2027.1.0 · engine 1.0.2 · built 2026-12-14 · commit 912ca47
