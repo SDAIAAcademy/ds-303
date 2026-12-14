@@ -7,7 +7,7 @@
   "lang": "en",
   "title": {
     "en": "Causal Inference from Observational Data",
-    "ar": "الاستدلال السببي من البيانات الرصدية"
+    "ar": "الاستنتاج السببي من البيانات الرصدية"
   },
   "tagline": "Turn a programme question into an estimand, decide from a causal graph what to adjust for, and estimate effects where no experiment was run, each with its diagnostic, a sensitivity analysis and the assumptions stated",
   "description": "Participants answer causal questions where no experiment was run. For the Rimal Employment Fund, a fictional agency whose wage subsidy reached regions in different years, they write each question as an estimand, draw a causal graph to decide what to adjust for, and estimate effects with matching and weighting, staggered difference-in-differences, synthetic control and regression discontinuity. The synthetic data carry known true effects, and each analysis ends with a sensitivity analysis and a plain list of assumptions.",

@@ -1,7 +1,7 @@
 <!-- academy:title -->
 # Causal Inference from Observational Data
 
-الاستدلال السببي من البيانات الرصدية
+الاستنتاج السببي من البيانات الرصدية
 
 Data Science Track · SDAIA Academy · DS-303 · Level 300
 
