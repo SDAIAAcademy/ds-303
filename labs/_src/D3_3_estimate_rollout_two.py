@@ -69,13 +69,16 @@ print(f"two-way fixed effects: {b_twfe:.2f} points (clustered standard error {se
 # ## 2 · The staggered estimator (6')
 #
 # Group-time effects against the never-treated regions, with one year of anticipation, averaged over every cohort's years after adoption (weighted by cohort size), and by cohort.
+#
+# The interval resamples whole regions **within each adoption cohort**. A plain draw of 13 regions from 13 leaves out all three never-treated regions about once in 30 draws (10/13 to the power 13), and then the estimator has no control at all. Drawing within cohorts keeps two, three, three, two and three regions in every sample, as the design had. The price: a bootstrap within groups of two or three regions understates the spread, so read the interval as too narrow.
 
 # %%
 gt = U.att_gt(pan, control="never", anticipation=1)
 cs = U.aggregate(gt)
 by_c = U.aggregate(gt, "cohort")
-lo, hi = U.bootstrap(lambda d: U.aggregate(U.att_gt(d, control="never", anticipation=1)), pan, cluster="region", reps=U.pick(200, 40))
-print(f"staggered estimator: {cs:.2f} points (95% interval from resampling regions {lo:.2f} to {hi:.2f})")
+lo, hi = U.bootstrap(lambda d: U.aggregate(U.att_gt(d, control="never", anticipation=1)), pan,
+                     cluster="region", strata="adopt_year", reps=U.pick(200, 40))
+print(f"staggered estimator: {cs:.2f} points (95% interval from resampling regions within cohorts {lo:.2f} to {hi:.2f})")
 print(by_c.round(2).to_string())
 
 # %% [markdown]
@@ -165,9 +168,9 @@ except NotImplementedError:
 # 1. Would two-way fixed effects be fine if the effect were the same size every year and in every cohort?
 #    <details><summary>Answer</summary>Yes: then the already-treated controls are on a flat path after adoption and the forbidden comparisons are unbiased. The trouble comes from effects that change over time or differ by cohort.</details>
 # 2. Which regions does the staggered estimator never use as controls?
-#    <details><summary>Answer</summary>Regions already treated. With the never-treated option, only Ghadir, Batin and Zahr serve as controls.</details>
-# 3. The interval of the staggered estimator comes from resampling 13 regions. What should a report say about it?
-#    <details><summary>Answer</summary>That it rests on 13 regions and three never-treated ones, so it is approximate; a design with few clusters needs methods made for them, and a plain statement of the limit.</details>
+#    <details><summary>Answer</summary>Regions already treated. With the never-treated option, only R11, R12 and R13 serve as controls.</details>
+# 3. The interval of the staggered estimator comes from resampling regions within cohorts. Why within cohorts, and what should a report say about it?
+#    <details><summary>Answer</summary>A plain resample can draw no never-treated region, and then there is no control; within cohorts every draw keeps the design. The interval still rests on 13 regions and three never-treated ones, and with two or three regions per cohort it is too narrow: a design with few clusters needs methods made for them, and a plain statement of the limit.</details>
 #
 # ## Carry forward
 #

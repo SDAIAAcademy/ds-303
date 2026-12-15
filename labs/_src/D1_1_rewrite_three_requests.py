@@ -109,7 +109,7 @@ def estimand_r1():
 
 def estimand_r2():
     # BEGIN SOLUTION
-    return {"population": "the three regions without the subsidy: Ghadir, Batin and Zahr",
+    return {"population": "the three regions without the subsidy: regions R11, R12 and R13",
             "treatment": "the wage subsidy from next year",
             "comparison": "the same regions without it",
             "outcome": "placement rate of registered job seekers, in %",

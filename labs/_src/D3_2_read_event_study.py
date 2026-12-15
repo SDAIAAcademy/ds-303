@@ -74,19 +74,15 @@ print(gt.pivot(index="cohort", columns="year", values="att").round(2).to_string(
 # %% [markdown]
 # ## 2 · The event-study plot (6')
 #
-# Average the group-time effects by event time `e = t - g` (weighted by cohort size), with a 95% interval from resampling whole regions.
+# Average the group-time effects by event time `e = t - g` (weighted by cohort size), with a 95% interval from resampling whole regions within each adoption cohort (`U.cluster_draw`), so every draw keeps three never-treated regions and every cohort.
 
 # %%
 ev = U.aggregate(gt, "event")
 reps = U.pick(200, 40)
 g_ = U.rng(32)
-regions = pan["region"].unique()
 draws = []
 for _ in range(reps):
-    pick = g_.choice(regions, size=len(regions), replace=True)
-    boot = pd.concat([pan[pan.region == r].assign(region=f"{r}#{i}") for i, r in enumerate(pick)])
-    if (boot.groupby("region")["adopt_year"].first() == 0).sum() == 0:
-        continue
+    boot = U.cluster_draw(pan, "region", g_, strata="adopt_year")   # regions drawn within cohorts
     draws.append(U.aggregate(U.att_gt(boot, control="never"), "event"))
 band = pd.concat(draws, axis=1).quantile([0.025, 0.975], axis=1).T.reindex(ev.index)
 fig, ax = plt.subplots()
@@ -165,12 +161,12 @@ print(text)
 # %% [markdown]
 # ## ✱ Stretch · Leave one never-treated region out
 #
-# Re-estimate the event study three times, each time without one of Ghadir, Batin and Zahr. Does any one region drive the leads?
+# Re-estimate the event study three times, each time without one of R11, R12 and R13, the never-treated regions. Does any one region drive the leads?
 
 # %%
 def stretch():
     # BEGIN SOLUTION
-    for r in ["Ghadir", "Batin", "Zahr"]:
+    for r in ["R11", "R12", "R13"]:
         e = U.aggregate(U.att_gt(pan[pan.region != r], control="never"), "event")
         print(f"without {r}: leads {e[e.index < 0].round(2).to_dict()}")
     # END SOLUTION

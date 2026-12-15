@@ -10,11 +10,11 @@
   }
  },
  "fake": [
-  -0.02135185185184868,
-  0.11930881346889789
+  -0.02135185185184657,
+  0.11930881346889834
  ],
  "memo": {
-  "question": "Did the remote-work stipend raise women's employment in Sidr, Thamad and Batin?",
+  "question": "Did the remote-work stipend raise women's employment in regions R02, R06 and R12?",
   "estimand": "Average effect on the treated: the monthly employment rate of registered women in the three regions from July 2025 to June 2026, against the same women without the stipend, in points.",
   "strategy": "Difference-in-differences: women in the three stipend regions against women in the ten others, monthly, before and after July 2025, errors clustered by region.",
   "alternatives": "matching or weighting on individuals: rejected: needs person-level records, which the access limits refuse; and take-up is not the question.; regression discontinuity: rejected: eligibility has no score or cut-off.; synthetic control for each region: kept as a check: three treated regions and ten donors with 30 months before.; triple difference with men: kept as a check: men in the same regions absorb regional shocks, if the stipend did not affect them.",

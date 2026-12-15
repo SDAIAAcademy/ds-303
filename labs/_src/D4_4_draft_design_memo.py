@@ -3,7 +3,7 @@
 #
 # Day 4 · Session 4 (Choosing a design) · 25 min.
 #
-# The director's new question: from July 2025 the case organisation, a public employment agency, paid a remote-work stipend to women job seekers in three regions, Sidr, Thamad and Batin. Did it raise women's employment there? You get a data inventory and the access limits the data governance officer has set. You choose a strategy against at least two alternatives, run one falsification test on the data you are allowed, and write the design memo: estimand, strategy, key assumption, falsification tests and the data rules. Then you choose your capstone brief. The memo is the evidence of course outcome LO5.
+# The director's new question: from July 2025 the case organisation, a public employment agency, paid a remote-work stipend to women job seekers in three regions, R02, R06 and R12. Did it raise women's employment there? You get a data inventory and the access limits the data governance officer has set. You choose a strategy against at least two alternatives, run one falsification test on the data you are allowed, and write the design memo: estimand, strategy, key assumption, falsification tests and the data rules. Then you choose your capstone brief. The memo is the evidence of course outcome LO5.
 #
 # **AI policy.** AI-off for the choice of design and the memo; AI-tutor for the code of the falsification test.
 #
@@ -42,7 +42,7 @@ print("mode:", U.MODE)
 
 st = U.stipend()
 st["date"] = pd.PeriodIndex(st["month"], freq="M")
-REACHED = ["Sidr", "Thamad", "Batin"]
+REACHED = ["R02", "R06", "R12"]
 
 # %% [markdown]
 # ## 1 · Question, inventory, limits (4')
@@ -128,7 +128,7 @@ FIELDS = ["question", "estimand", "strategy", "alternatives", "key_assumption", 
 def memo():
     # BEGIN SOLUTION
     return {
-        "question": "Did the remote-work stipend raise women's employment in Sidr, Thamad and Batin?",
+        "question": "Did the remote-work stipend raise women's employment in regions R02, R06 and R12?",
         "estimand": "Average effect on the treated: the monthly employment rate of registered women in the three regions from July 2025 to June 2026, against the same women without the stipend, in points.",
         "strategy": ch["chosen"],
         "alternatives": "; ".join(f"{k}: {v}" for k, v in ch["alternatives"].items()),

@@ -12,7 +12,7 @@ Files
     data/panel.csv              13 regions x 9 years (2018 to 2026): wage subsidy adoption year,
                                 placement rate overall and by sex, job seekers
     data/graduates_q.csv        13 regions x 36 quarters: graduate employment rate; one region
-                                (Ghadir) alone started the graduate apprenticeship in 2023 Q1
+                                (R11) alone started the graduate apprenticeship in 2023 Q1
     data/analyst_2025.csv       the 2025 records as an earlier analyst had them (no education column)
     data/analyst_2025_pairs.csv that analyst's 1:1 matched pairs and their outcomes
     data/stipend_panel.csv      the remote-work stipend question of Lab 4.4: monthly, women and men, 13 regions
@@ -37,16 +37,16 @@ LABS = Path(__file__).resolve().parent
 DATA = LABS / "data"
 CAP = LABS / "capstone" / "data"
 
-REGIONS = ["Hadba", "Sidr", "Nafal", "Ghurab", "Jurf", "Thamad", "Rawdah",
-           "Khabt", "Sahm", "Ufuq", "Ghadir", "Batin", "Zahr"]
-ADOPT = {"Hadba": 2021, "Sidr": 2021,
-         "Nafal": 2022, "Ghurab": 2022, "Jurf": 2022,
-         "Thamad": 2023, "Rawdah": 2023, "Khabt": 2023,
-         "Sahm": 2024, "Ufuq": 2024,
-         "Ghadir": 0, "Batin": 0, "Zahr": 0}          # 0: never adopted by 2026
+REGIONS = ["R01", "R02", "R03", "R04", "R05", "R06", "R07",
+           "R08", "R09", "R10", "R11", "R12", "R13"]
+ADOPT = {"R01": 2021, "R02": 2021,
+         "R03": 2022, "R04": 2022, "R05": 2022,
+         "R06": 2023, "R07": 2023, "R08": 2023,
+         "R09": 2024, "R10": 2024,
+         "R11": 0, "R12": 0, "R13": 0}          # 0: never adopted by 2026
 YEARS = list(range(2018, 2027))
 ANTICIPATION = {2024: -1.2}                          # employers waited for the announced subsidy in 2023
-APPRENTICE_REGION = "Ghadir"
+APPRENTICE_REGION = "R11"
 CUTOFF = 60.0
 OFFER = 3.4                                          # the offer raises the log odds of training by this much
 EDU = ["secondary", "diploma", "bachelor", "postgraduate"]
@@ -207,7 +207,7 @@ def graduates(rng):
     mu = dict(zip(donors, rng.normal(42, 5, len(donors))))
     l1 = dict(zip(donors, rng.uniform(0.3, 1.8, len(donors))))
     l2 = dict(zip(donors, rng.uniform(-1.0, 1.5, len(donors))))
-    mix = {"Sahm": 0.45, "Batin": 0.35, "Jurf": 0.20}
+    mix = {"R09": 0.45, "R12": 0.35, "R05": 0.20}
     mu[APPRENTICE_REGION] = sum(w * mu[d] for d, w in mix.items()) + 0.2
     l1[APPRENTICE_REGION] = sum(w * l1[d] for d, w in mix.items())
     l2[APPRENTICE_REGION] = sum(w * l2[d] for d, w in mix.items())
@@ -255,9 +255,9 @@ def analyst(df, rng):
 
 def stipend(rng):
     """Monthly women's and men's employment of registered seekers, 13 regions, 2023-01 to 2026-06.
-    The stipend reached women in Sidr, Thamad and Batin from 2025-07."""
+    The stipend reached women in R02, R06 and R12 from 2025-07."""
     months = pd.period_range("2023-01", "2026-06", freq="M")
-    reached = {"Sidr", "Thamad", "Batin"}
+    reached = {"R02", "R06", "R12"}
     rows = []
     for r in REGIONS:
         a = rng.normal(0, 3)
@@ -301,7 +301,7 @@ REQUESTS = [
     {"id": "R1", "from": "Director of programme evaluation",
      "text": "The minister's office asks whether our training track worked. Did it raise employment for the job seekers who took it, in the 2024 and 2025 intakes?"},
     {"id": "R2", "from": "Director of programme evaluation",
-     "text": "Ghadir, Batin and Zahr still have no wage subsidy. If we extend it to them next year, how much would placement rise there?"},
+     "text": "Regions R11, R12 and R13 still have no wage subsidy. If we extend it to them next year, how much would placement rise there?"},
     {"id": "R3", "from": "Director of programme evaluation",
      "text": "Caseworkers say the need score line of 60 is too strict. Does offering the training help the job seekers who sit right at the line?"},
 ]
@@ -343,7 +343,7 @@ DAGS = {
                        "subsidised_hires", "media_coverage", "region_budget"],
     },
     "apprenticeship": {
-        "question": "Did the graduate apprenticeship raise graduate employment in Ghadir?",
+        "question": "Did the graduate apprenticeship raise graduate employment in region R11?",
         "treatment": "apprenticeship", "outcome": "grad_employment",
         "edges": [
             ["university_places", "apprenticeship"], ["university_places", "grad_employment"],

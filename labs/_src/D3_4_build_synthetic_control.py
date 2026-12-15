@@ -1,9 +1,9 @@
 # %% [markdown]
-# # Lab 3.4 · Synthetic Ghadir and placebos
+# # Lab 3.4 · A synthetic region R11 and placebos
 #
 # Day 3 · Session 4 (Synthetic control) · 25 min.
 #
-# In the first quarter of 2023 Ghadir alone started the graduate apprenticeship. No other region did, so there is no group to compare with, only twelve single regions. You build a synthetic Ghadir: a weighted mix of the other regions that tracks Ghadir's graduate employment over the 20 quarters before 2023. The gap after 2023 is the estimate. Then you run the same method on every other region, where nothing happened, to see whether Ghadir's gap stands out.
+# In the first quarter of 2023 region R11 alone started the graduate apprenticeship. No other region did, so there is no group to compare with, only twelve single regions. You build a synthetic R11: a weighted mix of the other regions that tracks R11's graduate employment over the 20 quarters before 2023. The gap after 2023 is the estimate. Then you run the same method on every other region, where nothing happened, to see whether R11's gap stands out.
 #
 # **AI policy.** AI-tutor: an assistant may explain a function or an error; it does not write the analysis.
 #
@@ -47,16 +47,16 @@ W = grad.pivot(index="t", columns="region", values="grad_employment")
 periods = grad.drop_duplicates("t").set_index("t")["period"]
 START = int(grad.loc[grad.period == "2023Q1", "t"].iloc[0])
 PRE = W.index < START
-TREATED = "Ghadir"
+TREATED = "R11"
 DONORS = [c for c in W.columns if c != TREATED]
 print(f"{len(W)} quarters, {PRE.sum()} before 2023; {len(DONORS)} donor regions")
 
 # %% [markdown]
 # ## 1 · Donor weights (6')
 #
-# Find weights `w`, one per donor, each between 0 and 1 and adding up to 1, that minimise the squared gap between Ghadir and the weighted donors over the pre-period quarters. Weights that cannot be negative and add up to 1 keep the synthetic region inside the range of real ones: no extrapolation.
+# Find weights `w`, one per donor, each between 0 and 1 and adding up to 1, that minimise the squared gap between R11 and the weighted donors over the pre-period quarters. Weights that cannot be negative and add up to 1 keep the synthetic region inside the range of real ones: no extrapolation.
 #
-# ✏️ **Exercise** · Write `weights(X, y)` with `scipy.optimize.minimize` (method `"SLSQP"`): `X` is pre-period quarters by donors, `y` Ghadir's pre-period series.
+# ✏️ **Exercise** · Write `weights(X, y)` with `scipy.optimize.minimize` (method `"SLSQP"`): `X` is pre-period quarters by donors, `y` R11's pre-period series.
 
 # %%
 def weights(X, y):
@@ -89,29 +89,29 @@ gap = W[TREATED].to_numpy() - synth
 pre_rmspe, post_rmspe = U.rmspe(gap[PRE]), U.rmspe(gap[~PRE])
 print(f"pre-period RMSPE {pre_rmspe:.2f} points; mean gap after 2023 {gap[~PRE].mean():.2f} points")
 fig, axes = plt.subplots(1, 2, figsize=(12, 4))
-axes[0].plot(W.index, W[TREATED], color="#1aa39a", label="Ghadir")
-axes[0].plot(W.index, synth, color="#5b6b7f", linestyle="--", label="synthetic Ghadir")
+axes[0].plot(W.index, W[TREATED], color="#1aa39a", label="R11")
+axes[0].plot(W.index, synth, color="#5b6b7f", linestyle="--", label="synthetic R11")
 axes[0].plot(W.index, W[DONORS].mean(axis=1), color="#e8a33d", linestyle=":", label="average of donors")
 axes[1].plot(W.index, gap, color="#1aa39a")
 for ax in axes:
     ax.axvline(START - 0.5, color="#e8684a", linestyle="--")
     ax.set_xticks(range(0, len(W), 8), periods.iloc[::8])
 axes[0].set(title="Graduate employment, %")
-axes[1].set(title="Gap: Ghadir minus synthetic, points")
+axes[1].set(title="Gap: region R11 minus its synthetic, points")
 axes[1].axhline(0, color="#5b6b7f")
 axes[0].legend()
-U.show(fig, "d3_4", "synthetic_ghadir")
-U.check(pre_rmspe < 0.5, "the synthetic region tracks Ghadir within half a point before 2023")
+U.show(fig, "d3_4", "synthetic_control")
+U.check(pre_rmspe < 0.5, "the synthetic region tracks R11 within half a point before 2023")
 
 # %% [markdown]
-# **Look at** the dotted line: the plain average of the donors sits about 3 points below Ghadir before 2023. Comparing levels after 2023 would count those 3 points as effect. Here the average happens to run nearly parallel, so a difference-in-differences against it would land close too; synthetic control earns its place when no simple average runs parallel, and its placebos give the inference.
+# **Look at** the dotted line: the plain average of the donors sits about 3 points below R11 before 2023. Comparing levels after 2023 would count those 3 points as effect. Here the average happens to run nearly parallel, so a difference-in-differences against it would land close too; synthetic control earns its place when no simple average runs parallel, and its placebos give the inference.
 
 # %% [markdown]
 # ## 3 · Placebos in space (7')
 #
-# Pretend each donor region started the apprenticeship in 2023: build its synthetic control from the other eleven donors (Ghadir left out), and compute its post-to-pre RMSPE ratio. A large ratio means a gap after 2023 much larger than the misfit before.
+# Pretend each donor region started the apprenticeship in 2023: build its synthetic control from the other eleven donors (R11 left out), and compute its post-to-pre RMSPE ratio. A large ratio means a gap after 2023 much larger than the misfit before.
 #
-# ✏️ **Exercise** · Return a Series: the RMSPE ratio of every region, Ghadir included.
+# ✏️ **Exercise** · Return a Series: the RMSPE ratio of every region, R11 included.
 
 # %%
 def placebo_ratios():
@@ -136,13 +136,13 @@ print(ratios.round(2).to_string())
 # %% [markdown]
 # ## 4 · The rank (4')
 #
-# If the apprenticeship did nothing, Ghadir's ratio is one draw among 13, and its rank is uniform. The p-value is its rank divided by 13.
+# If the apprenticeship did nothing, R11's ratio is one draw among 13, and its rank is uniform. The p-value is its rank divided by 13.
 
 # %%
 rank = int((ratios >= ratios[TREATED]).sum())
 p = rank / len(ratios)
-print(f"Ghadir ranks {rank} of {len(ratios)}: p = {p:.3f}")
-U.check(rank == 1, "Ghadir has the largest ratio of all 13 regions")
+print(f"Region R11 ranks {rank} of {len(ratios)}: p = {p:.3f}")
+U.check(rank == 1, "region R11 has the largest ratio of all 13 regions")
 
 # %% [markdown]
 # ## 5 · Against the truth (3')
@@ -154,7 +154,7 @@ print("true donor mix (unknown in real data):", truth["true_donor_mix"])
 U.check(abs(gap[~PRE].mean() - truth["mean_post_effect"]) < 0.5, "within half a point of the true effect")
 
 # %% [markdown]
-# **Look at** the weights against the true mix. Different weights can track the same past equally well; the estimate can still be close. Weights are not a finding about which regions resemble Ghadir.
+# **Look at** the weights against the true mix. Different weights can track the same past equally well; the estimate can still be close. Weights are not a finding about which regions resemble R11.
 
 # %% [markdown]
 # ## ✱ Stretch · A false start in 2021
@@ -181,12 +181,12 @@ except NotImplementedError:
 # %% [markdown]
 # ## Checkpoint
 #
-# 1. Why not compare Ghadir's graduate employment after 2023 with the average of the other twelve regions?
-#    <details><summary>Answer</summary>Their average was about 3 points lower already before 2023, so the gap after 2023 would mix the effect with that old difference. The weights pick a mix that matches Ghadir's past.</details>
+# 1. Why not compare region R11's graduate employment after 2023 with the average of the other twelve regions?
+#    <details><summary>Answer</summary>Their average was about 3 points lower already before 2023, so the gap after 2023 would mix the effect with that old difference. The weights pick a mix that matches R11's past.</details>
 # 2. With 13 regions, what is the smallest p-value the placebo test can give?
 #    <details><summary>Answer</summary>1 / 13, about 0.077. A one-region design can never be "significant at 5%" this way; the report says so.</details>
 # 3. What would a poor pre-period fit mean for the estimate?
-#    <details><summary>Answer</summary>That no mix of donors resembles Ghadir, so the gap after 2023 cannot be told apart from the misfit. Do not report it as an effect.</details>
+#    <details><summary>Answer</summary>That no mix of donors resembles R11, so the gap after 2023 cannot be told apart from the misfit. Do not report it as an effect.</details>
 #
 # ## Carry forward
 #

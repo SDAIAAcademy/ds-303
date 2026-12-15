@@ -205,7 +205,7 @@ except NotImplementedError:
 # 2. Is AIPW safe when both models are wrong?
 #    <details><summary>Answer</summary>No. Double robustness needs one of the two right. And no model fixes a confounder that is not in the data.</details>
 # 3. AIPW and the outcome model are close here. Why bother with AIPW?
-#    <details><summary>Answer</summary>Because you never know which model is right. AIPW also gives a simple standard error and is the starting point of the double machine learning methods of DS-402.</details>
+#    <details><summary>Answer</summary>Because you never know which model is right. AIPW also gives a simple standard error and is the starting point of double machine learning, which fits both models with flexible learners on separate folds (cross-fitting).</details>
 #
 # ## Carry forward
 #

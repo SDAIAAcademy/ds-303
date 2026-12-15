@@ -42,7 +42,7 @@
   }
  },
  "apprenticeship": {
-  "region": "Ghadir",
+  "region": "R11",
   "start": "2023Q1",
   "effect_by_quarter": [
    0.75,
@@ -64,16 +64,16 @@
   ],
   "mean_post_effect": 2.7188,
   "true_donor_mix": {
-   "Sahm": 0.45,
-   "Batin": 0.35,
-   "Jurf": 0.2
+   "R09": 0.45,
+   "R12": 0.35,
+   "R05": 0.2
   }
  },
  "stipend": {
   "regions": [
-   "Batin",
-   "Sidr",
-   "Thamad"
+   "R02",
+   "R06",
+   "R12"
   ],
   "start": "2025-07",
   "effect_women_points": 2.0

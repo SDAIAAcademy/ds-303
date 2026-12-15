@@ -129,12 +129,14 @@ def kind(path):
 
 # %%
 # Check, with a safety net
+names = [U.arrows(g, p) for p in P]
 try:
     kinds = [kind(p) for p in P]
 except NotImplementedError:
-    kinds = U.reference("d1_2", "kinds")
-U.keep("d1_2", "kinds", kinds)
-table = pd.DataFrame({"path": [U.arrows(g, p) for p in P], "kind": kinds, "length": [len(p) - 1 for p in P]})
+    ref = U.reference("d1_2", "kinds")           # stored by path, so the order of P does not matter
+    kinds = [ref[n] for n in names]
+U.keep("d1_2", "kinds", dict(zip(names, kinds)))
+table = pd.DataFrame({"path": names, "kind": kinds, "length": [len(p) - 1 for p in P]})
 print(table["kind"].value_counts().to_string())
 U.check(sorted(table.loc[table.kind == "causal", "path"]) ==
         ["trained -> employed_12m", "trained -> interviews_6m -> employed_12m"], "two causal paths: direct and through interviews")
@@ -160,8 +162,9 @@ def is_open(path):
 try:
     table["open"] = [is_open(p) for p in P]
 except NotImplementedError:
-    table["open"] = U.reference("d1_2", "open")
-U.keep("d1_2", "open", table["open"].tolist())
+    ref = U.reference("d1_2", "open")
+    table["open"] = [ref[n] for n in names]
+U.keep("d1_2", "open", dict(zip(names, table["open"].tolist())))
 print(pd.crosstab(table["kind"], table["open"]).to_string())
 blocked = table[~table["open"]]
 blockers = pd.Series([c for p in P for c in U.colliders_on(g, p)]).value_counts()
