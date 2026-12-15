@@ -7,14 +7,14 @@
 #
 # **AI policy.** Work without an assistant: the entry quiz asks the same things.
 #
-# **Reference state.** Nothing but this notebook and `rimal.py`; the last part reads `data/records.csv` and `data/truth.json`.
+# **Reference state.** Nothing but this notebook and `employment.py`; the last part reads `data/records.csv` and `data/truth.json`.
 #
 # **Tasks**
 # - [ ] 1 · Two outcomes per seeker, one observed
 # - [ ] 2 · Three averages of the effect: ATE, ATT, ATU
 # - [ ] 3 · The naive difference = the effect + selection bias
 # - [ ] 4 · A coin flip removes the selection bias
-# - [ ] 5 · The same gap in the Fund's records
+# - [ ] 5 · The same gap in the agency's records
 # - [ ] 6 · The entry quiz
 # - [ ] ✱ Stretch · How large must a sample be to see the effect?
 
@@ -30,19 +30,19 @@ if IN_COLAB:
     os.chdir("/content/ds-303/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("rimal.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("employment.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
-import rimal as U
+import employment as U
 print("mode:", U.MODE)
 
 # %% [markdown]
 # ## 1 · Two outcomes per seeker, one observed
 #
-# Ten seekers of the Rimal Employment Fund. `y0` is 1 if the seeker would find work within 12 months **without** the training, `y1` if they would **with** it. No real data set has both columns: this one is made up so you can see them. `trained` is what each seeker chose.
+# Ten seekers of a public employment agency (the case organisation). `y0` is 1 if the seeker would find work within 12 months **without** the training, `y1` if they would **with** it. No real data set has both columns: this one is made up so you can see them. `trained` is what each seeker chose.
 
 # %%
 toy = pd.DataFrame({
@@ -173,12 +173,12 @@ print(f"true average effect {U.pp(pop_att_true)}; naive with choice {U.pp(ch)}; 
 U.check(ch < 0 < coin and abs(coin - pop_att_true) < 0.02, "the coin recovers the effect; choice hides it")
 
 # %% [markdown]
-# **Read it.** A coin makes the trained and the untrained alike in `y0` on average, so the selection bias is zero. The Fund cannot flip coins after the fact; the course is about designs that come close with data that already exist.
+# **Read it.** A coin makes the trained and the untrained alike in `y0` on average, so the selection bias is zero. The agency cannot flip coins after the fact; the course is about designs that come close with data that already exist.
 
 # %% [markdown]
-# ## 5 · The same gap in the Fund's records
+# ## 5 · The same gap in the agency's records
 #
-# The Fund's records of 60,000 seekers are synthetic, and the generator stored the true effects. Compare the naive difference with them.
+# The agency's records of 60,000 seekers are synthetic, and the generator stored the true effects. Compare the naive difference with them.
 
 # %%
 r = U.records()
@@ -188,7 +188,7 @@ print(f"naive {U.pp(naive_real)} · true ATT {U.pp(t['att'])} · true ATE {U.pp(
 U.check(naive_real < 0 < t["att"], "the naive difference has the wrong sign")
 
 # %% [markdown]
-# **Look at.** The training raises the chance of work by about 11 points for those who took it, yet the trained look worse. Day 1 Session 4 shows why with the Fund's own variables, and Day 2 recovers the effect.
+# **Look at.** The training raises the chance of work by about 11 points for those who took it, yet the trained look worse. Day 1 Session 4 shows why with the agency's own variables, and Day 2 recovers the effect.
 
 # %% [markdown]
 # ## 6 · The entry quiz

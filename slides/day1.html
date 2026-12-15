@@ -10,13 +10,13 @@
 
 <section class="slide" id="no-experiment-was-run" data-lo="LO5">
   <div class="kicker">The case</div>
-  <h2>The Fund ran three programmes and randomised none of them</h2>
+  <h2>A public employment agency ran three programmes and randomised none of them</h2>
   <div class="cols cols-3">
     <div class="card c-teal"><h4>Training track</h4><p class="small mb0">Offered to job seekers with a need score of 60 or more; 7,567 of 60,000 seekers in the 2024 and 2025 intakes took it.</p></div>
     <div class="card c-coral"><h4>Wage subsidy</h4><p class="small mb0">Reached ten of 13 regions in four different years, 2021 to 2024. Three regions still have none.</p></div>
     <div class="card c-purple"><h4>Graduate apprenticeship</h4><p class="small mb0">Started in one region, Ghadir, in the first quarter of 2023. No other region has it.</p></div>
   </div>
-  <p class="small mt">Rimal Employment Fund is fictional; all data are synthetic with known true effects, so every estimate this week can be set against the truth.</p>
+  <p class="small mt">The agency is the case organisation of the course and is fictional; all data are synthetic with known true effects, so every estimate this week can be set against the truth.</p>
   <aside class="notes"><p>Introduce the people, by role: the director of programme evaluation asks the questions; participants work as an evaluation analyst; the data governance officer says what the data rules allow. Each programme gets its own design this week: selection on observables (Day 2), panels (Day 3), the cut-off (Day 4).</p><p>Stress that real evaluations never have a truth column. Here it is a teaching device: it shows when a method that looks reasonable misses.</p></aside>
 </section>
 
@@ -52,7 +52,7 @@
     <div class="stat"><div class="big">0.00</div><div class="lbl">naive difference the data show</div></div>
   </div>
   <div class="callout warn mt"><b>What goes wrong.</b> The naive comparison of trained and untrained seekers says the training did nothing, while it helped two of the three who took it.</div>
-  <aside class="notes"><p>In the full toy table, A and B would not have found work without training; C, D and E would have done the same either way. The seekers who chose training were the ones it helped. That is why ATT and ATU differ, and why the naive difference answers neither.</p><p>On the Fund's real (synthetic) data the generator's truths are ATE 10.2 points, ATT 11.0 and ATU 10.1: close here, but not by necessity.</p></aside>
+  <aside class="notes"><p>In the full toy table, A and B would not have found work without training; C, D and E would have done the same either way. The seekers who chose training were the ones it helped. That is why ATT and ATU differ, and why the naive difference answers neither.</p><p>On the agency's real (synthetic) data the generator's truths are ATE 10.2 points, ATT 11.0 and ATU 10.1: close here, but not by necessity.</p></aside>
 </section>
 
 <section class="slide" id="five-parts" data-lo="LO5">
@@ -79,7 +79,7 @@
     <tr><td>R3 · Does offering training help seekers right at the line of 60?</td><td>seekers at a score of 60</td><td>ITT at the cut-off</td></tr>
   </table>
   <p class="small mt">Each answer also needs an assumption: no file shows a trained seeker untrained, a subsidy in a region that never had one, or the effect at 55.</p>
-  <aside class="notes"><p>Do not give the table away before the lab if the room is quick: show it after Lab 1.1 as the key. R2 is the one people get wrong: it asks about regions that never had the subsidy, so it borrows the effect from regions that did and assumes it travels.</p><p>R3 is about the offer, not the training itself, because the Fund controls the offer. Day 4 estimates both.</p></aside>
+  <aside class="notes"><p>Do not give the table away before the lab if the room is quick: show it after Lab 1.1 as the key. R2 is the one people get wrong: it asks about regions that never had the subsidy, so it borrows the effect from regions that did and assumes it travels.</p><p>R3 is about the offer, not the training itself, because the agency controls the offer. Day 4 estimates both.</p></aside>
 </section>
 
 <section class="slide" id="estimand-before-estimator" data-lo="LO5">
@@ -133,7 +133,7 @@
       <li>A missing arrow says "no effect at all", which is the strongest claim on the page</li>
       <li>The graph comes from knowledge of the programme, not from the data</li>
     </ul>
-    <div class="card c-teal"><h4>At the Fund</h4><p class="small mb0">The evaluation unit drew the training graph from the eligibility rules, caseworker practice and the labour market: 14 variables, 28 arrows (data/dags.json).</p></div>
+    <div class="card c-teal"><h4>At the agency</h4><p class="small mb0">The evaluation unit drew the training graph from the eligibility rules, caseworker practice and the labour market: 14 variables, 28 arrows (data/dags.json).</p></div>
   </div>
   <aside class="notes"><p>Ask the room for one arrow they would argue about. A common one: does distance to a centre affect employment other than through training? The graph says no. If it does, distance becomes a confounder.</p><p>Drawing tools: DAGitty in the browser; DoWhy and networkx in Python. The lab uses networkx so the tests are code.</p></aside>
 </section>
@@ -226,7 +226,7 @@ def kind(path):
       <li>All three give the same sets for the same graph</li>
     </ul>
   </div>
-  <aside class="notes"><p>Tools are examples. The course uses networkx (d-separation is built in) plus small helpers in rimal.py, so participants see every step. Show DAGitty in the browser for one minute if the room has not seen it.</p></aside>
+  <aside class="notes"><p>Tools are examples. The course uses networkx (d-separation is built in) plus small helpers in employment.py, so participants see every step. Show DAGitty in the browser for one minute if the room has not seen it.</p></aside>
 </section>
 
 <section class="slide" id="check-collider" data-lo="LO1">
@@ -242,7 +242,7 @@ def kind(path):
     </div>
     <div class="callout tip why"><b>Why.</b> Both arrows point into the survey response, so it is a collider. Selecting on it conditions on it, which opens the path.</div>
   </div>
-  <aside class="notes"><p>Answer: C. The point of option D: restricting the sample is a form of conditioning. Lab 1.4 measures the damage on the Fund's records: about 6 points.</p></aside>
+  <aside class="notes"><p>Answer: C. The point of option D: restricting the sample is a form of conditioning. Lab 1.4 measures the damage on the agency's records: about 6 points.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-1-2" data-auto="lab" data-lab="1.2">
@@ -332,7 +332,7 @@ def kind(path):
     </ul>
     <div class="card c-teal"><h4>A working rule</h4><p class="small mb0">Adjust for the causes of treatment or outcome measured before treatment, leave out pure instruments, and never adjust for anything the treatment can change.</p></div>
   </div>
-  <aside class="notes"><p>The working rule is a fallback when the graph is uncertain, not a replacement for drawing it. Ask the room which of the Fund's columns are measured after training: interviews, the survey, the outcome itself.</p></aside>
+  <aside class="notes"><p>The working rule is a fallback when the graph is uncertain, not a replacement for drawing it. Ask the room which of the agency's columns are measured after training: interviews, the survey, the outcome itself.</p></aside>
 </section>
 
 <section class="slide" id="check-adjustment" data-lo="LO1">
@@ -368,7 +368,7 @@ def kind(path):
       <li>No arrow into treatment means no backdoor path</li>
       <li>The naive difference then estimates the average effect</li>
     </ul>
-    <div class="card c-navy flat"><h4>This course</h4><p class="small mb0">No coin was tossed at the Fund. Every method this week replaces the coin with an assumption you must state and test.</p></div>
+    <div class="card c-navy flat"><h4>This course</h4><p class="small mb0">No coin was tossed at the agency. Every method this week replaces the coin with an assumption you must state and test.</p></div>
   </div>
   <aside class="notes"><p>This is a prerequisite of the course (DS-205 Designing and Reading Experiments). One slide only: if the room hesitates, ask someone to explain it in their own words before moving on.</p></aside>
 </section>
@@ -398,8 +398,8 @@ c = t + y + g.normal(size=n)                       # a collider</code></pre>
 </section>
 
 <section class="slide" id="records-four-estimates" data-lo="LO1">
-  <div class="kicker">Lab 1.4, the Fund's 60,000 records, true ATE 10.2 points</div>
-  <h2>On the Fund's records the naive comparison says training hurt</h2>
+  <div class="kicker">Lab 1.4, the agency's 60,000 records, true ATE 10.2 points</div>
+  <h2>On the agency's records the naive comparison says training hurt</h2>
   <table class="t">
     <tr><th>Estimate (linear probability model)</th><th class="num">Effect</th><th class="num">Bias</th></tr>
     <tr><td>Naive difference</td><td class="num">-4.2 points</td><td class="num">-14.4</td></tr>
@@ -420,7 +420,7 @@ c = t + y + g.normal(size=n)                       # a collider</code></pre>
     <div class="row"><span>Prior wage, untrained (SAR thousand)</span><div class="bar c-teal" style="--w:59%"></div><span class="val">5.9</span></div>
   </div>
   <p class="small mt">Both traits lower the chance of a job with or without training, so the untrained are a flattering comparison.</p>
-  <aside class="notes"><p>Means from data/records.csv. This is good programme design (the Fund targets need) and bad news for a naive evaluation. It is also why overlap matters on Day 2: seekers with high prior wages almost never take the training.</p></aside>
+  <aside class="notes"><p>Means from data/records.csv. This is good programme design (the agency targets need) and bad news for a naive evaluation. It is also why overlap matters on Day 2: seekers with high prior wages almost never take the training.</p></aside>
 </section>
 
 <section class="slide" id="what-adjustment-cannot" data-lo="LO1">

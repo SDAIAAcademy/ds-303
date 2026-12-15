@@ -3,7 +3,7 @@
 #
 # Day 1 · Session 4 (Why naive comparisons fail) · 25 min.
 #
-# You first build a tiny world where you know the effect because you wrote it: a confounder drives both who joins a programme and how they do. You compare the naive estimate, the adjusted one and one that adjusts for a collider with the truth. Then you make the same three comparisons on the Fund's 60,000 job seekers, whose true effect the generator also knows.
+# You first build a tiny world where you know the effect because you wrote it: a confounder drives both who joins a programme and how they do. You compare the naive estimate, the adjusted one and one that adjusts for a collider with the truth. Then you make the same three comparisons on the 60,000 job seekers of the case organisation, a public employment agency, whose true effect the generator also knows.
 #
 # **AI policy.** AI-tutor: an assistant may explain an error message or a function; it does not write the simulation.
 #
@@ -13,7 +13,7 @@
 # - [ ] 1 · Simulate a confounded programme with a known effect (6')
 # - [ ] 2 · Naive and adjusted estimates against the truth (5')
 # - [ ] 3 · Add a collider and adjust for it (5')
-# - [ ] 4 · The same comparisons on the Rimal records (6')
+# - [ ] 4 · The same comparisons on the agency's records (6')
 # - [ ] 5 · One table of biases (3')
 # - [ ] ✱ Stretch · Repeat the simulation 200 times and plot the spread of each estimate
 
@@ -29,7 +29,7 @@ if IN_COLAB:
     os.chdir("/content/ds-303/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("rimal.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("employment.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
@@ -37,7 +37,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import statsmodels.formula.api as smf
-import rimal as U
+import employment as U
 U.style()
 print("mode:", U.MODE)
 
@@ -113,7 +113,7 @@ print(f"truth {EFFECT:.2f} · adjusted for x and the collider {with_c:.2f}")
 U.check(with_c < EFFECT - 0.5, "adjusting for the collider biases the estimate, though x is adjusted too")
 
 # %% [markdown]
-# ## 4 · The same comparisons on the Fund's records (6')
+# ## 4 · The same comparisons on the agency's records (6')
 #
 # The truth here is the average effect of training on the chance of employment within 12 months. A linear probability model with the six covariates of Lab 1.3's set B is a rough adjusted estimate; Day 2 does better.
 #

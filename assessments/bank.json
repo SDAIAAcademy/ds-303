@@ -160,7 +160,7 @@
     {
       "id": "q-naive-01",
       "type": "single",
-      "prompt": "On the Fund's records, four estimates of the training effect are: naive -4.2, adjusted for six covariates 11.7, adjusted plus interviews 6.4, responders only 4.5 points. The truth is 10.2. Which reading is right?",
+      "prompt": "On the agency's records, four estimates of the training effect are: naive -4.2, adjusted for six covariates 11.7, adjusted plus interviews 6.4, responders only 4.5 points. The truth is 10.2. Which reading is right?",
       "options": [
         "The naive estimate is closest to the truth because it makes no assumptions",
         "Responders give the best estimate because their data are complete",
@@ -195,7 +195,7 @@
       "options": [
         "Model B, because it predicts training better",
         "Model A, because the need score adds no bias reduction and sharpens scores towards 0 and 1",
-        "Model B, because the need score is the Fund's own targeting rule",
+        "Model B, because the need score is the agency's own targeting rule",
         "Either, because the effect estimate does not depend on the propensity model"
       ],
       "correct": [
@@ -842,7 +842,7 @@
     {
       "id": "q-estimand-21",
       "type": "single",
-      "prompt": "In a simulated intake with known true effects, 9,000 of 36,000 job seekers took the Fund's training track. Training raised employment within 12 months by 14 points for those who took it. It would have raised employment by 6 points for those who did not. The director asks how much employment would change if every seeker were trained, against no one trained. What is the best estimate?",
+      "prompt": "In a simulated intake with known true effects, 9,000 of 36,000 job seekers took the agency's training track. Training raised employment within 12 months by 14 points for those who took it. It would have raised employment by 6 points for those who did not. The director asks how much employment would change if every seeker were trained, against no one trained. What is the best estimate?",
       "options": [
         "6 points, the effect training would have had on the seekers who did not take it",
         "8 points, the two group effects weighted by each group's share of the intake",
@@ -935,7 +935,7 @@
     {
       "id": "q-adjust-22",
       "type": "multi",
-      "prompt": "The Fund's note lists these arrows for a job-search workshop and employment within 6 months.\nRegion unemployment rate: points to the workshop and to employment;\nCaseworker workload: points to the workshop and to vacancies sent;\nVacancies sent before the workshop: points to employment;\nDistance to the centre: points to the workshop only;\nInterviews after the workshop: caused by the workshop, points to employment.\nWhich TWO sets are valid adjustment sets for the workshop's total effect on employment? (Choose TWO.)",
+      "prompt": "The agency's note lists these arrows for a job-search workshop and employment within 6 months.\nRegion unemployment rate: points to the workshop and to employment;\nCaseworker workload: points to the workshop and to vacancies sent;\nVacancies sent before the workshop: points to employment;\nDistance to the centre: points to the workshop only;\nInterviews after the workshop: caused by the workshop, points to employment.\nWhich TWO sets are valid adjustment sets for the workshop's total effect on employment? (Choose TWO.)",
       "options": [
         "Region unemployment rate and caseworker workload, with no other variable added",
         "Region unemployment rate and distance to the centre, with no other variable added",
@@ -967,7 +967,7 @@
     {
       "id": "q-naive-21",
       "type": "single",
-      "prompt": "The Fund's mentoring scheme was not randomised. The analyst tabulates employment within 12 months.\nUnder 12 months unemployed, mentored: 200 seekers; 60% employed.\nUnder 12 months unemployed, not mentored: 1,800 seekers; 52% employed.\n12 months or more unemployed, mentored: 1,800 seekers; 30% employed.\n12 months or more unemployed, not mentored: 200 seekers; 22% employed.\nWhich conclusion about the effect of mentoring is best supported?",
+      "prompt": "The agency's mentoring scheme was not randomised. The analyst tabulates employment within 12 months.\nUnder 12 months unemployed, mentored: 200 seekers; 60% employed.\nUnder 12 months unemployed, not mentored: 1,800 seekers; 52% employed.\n12 months or more unemployed, mentored: 1,800 seekers; 30% employed.\n12 months or more unemployed, not mentored: 200 seekers; 22% employed.\nWhich conclusion about the effect of mentoring is best supported?",
       "options": [
         "Mentoring lowered employment by 16 points, as the overall rates of the two groups show",
         "Mentoring helped short-unemployed seekers but harmed long-unemployed ones, whose employment rate is only 30%",
@@ -998,7 +998,7 @@
     {
       "id": "q-propensity-21",
       "type": "single",
-      "prompt": "The Fund's analyst fits a propensity model for a job-readiness course on 40,000 seekers, of whom 6,180 took the course. Scores below 0.05 cover 9,300 untrained and 200 trained seekers. Scores above 0.95 cover 20 untrained and 480 trained seekers. Every other seeker falls inside the 0.05 to 0.95 band. The director asked for the average effect over the whole intake. What should the analyst report?",
+      "prompt": "The agency's analyst fits a propensity model for a job-readiness course on 40,000 seekers, of whom 6,180 took the course. Scores below 0.05 cover 9,300 untrained and 200 trained seekers. Scores above 0.95 cover 20 untrained and 480 trained seekers. Every other seeker falls inside the 0.05 to 0.95 band. The director asked for the average effect over the whole intake. What should the analyst report?",
       "options": [
         "The estimate for the 30,000 inside the band, stated as the effect for that group only",
         "The estimate for the 30,000 inside the band, stated as the effect for the whole intake",
@@ -1060,7 +1060,7 @@
     {
       "id": "q-weight-21",
       "type": "single",
-      "prompt": "In one region, the Fund's analyst weights 100 trained seekers by inverse probability weights. Of these, 96 have a weight of 1.25 each. The other 4 have propensity scores of 0.02, so each has a weight of 50. The analyst computes Kish's effective sample size for the trained group. What is it, and what does it mean?",
+      "prompt": "In one region, the agency's analyst weights 100 trained seekers by inverse probability weights. Of these, 96 have a weight of 1.25 each. The other 4 have propensity scores of 0.02, so each has a weight of 50. The analyst computes Kish's effective sample size for the trained group. What is it, and what does it mean?",
       "options": [
         "About 10, so the 4 seekers with weights of 50 carry most of the weighted mean",
         "About 96, since the 4 seekers with extreme weights are set aside and add nothing",
@@ -1308,7 +1308,7 @@
     {
       "id": "q-rd-22",
       "type": "single",
-      "prompt": "The Fund's analyst estimates the effect of the training offer at the need-score line of 60. At the chosen bandwidth of 9 points, with 14,200 seekers, the sharp estimate is 4.9 points. Its 95% interval is 1.1 to 8.7. At half that bandwidth it is 5.1 points, with an interval of -0.3 to 10.5. Seekers who score near 50 have been unemployed 5 months less, on average, than seekers near 60. The programme director plans to lower the line to 50 next year, and the budget is fixed this month. The director asks how many extra jobs the offer will create among the 6,000 newly eligible seekers. Which reply is best supported?",
+      "prompt": "The agency's analyst estimates the effect of the training offer at the need-score line of 60. At the chosen bandwidth of 9 points, with 14,200 seekers, the sharp estimate is 4.9 points. Its 95% interval is 1.1 to 8.7. At half that bandwidth it is 5.1 points, with an interval of -0.3 to 10.5. Seekers who score near 50 have been unemployed 5 months less, on average, than seekers near 60. The programme director plans to lower the line to 50 next year, and the budget is fixed this month. The director asks how many extra jobs the offer will create among the 6,000 newly eligible seekers. Which reply is best supported?",
       "options": [
         "About 147 extra jobs, halving the 4.9-point effect because seekers near 50 are less in need",
         "About 294 extra jobs, applying the 4.9-point effect at the line to all 6,000 newly eligible seekers",

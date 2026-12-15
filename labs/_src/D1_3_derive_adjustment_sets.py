@@ -29,14 +29,14 @@ if IN_COLAB:
     os.chdir("/content/ds-303/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("rimal.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("employment.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import itertools
 import networkx as nx
 import pandas as pd
-import rimal as U
+import employment as U
 print("mode:", U.MODE)
 
 graphs = {name: U.dag(name) for name in ["training", "subsidy", "apprenticeship"]}
@@ -211,4 +211,4 @@ except NotImplementedError:
 #
 # ## Carry forward
 #
-# Day 2 adjusts for set B: `U.COVARIATES` in `rimal.py` holds the same six variables, with `prior_wage_k` as the column name.
+# Day 2 adjusts for set B: `U.COVARIATES` in `employment.py` holds the same six variables, with `prior_wage_k` as the column name.

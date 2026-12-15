@@ -8,7 +8,7 @@ Effects on employment are in percentage points of the probability of employment 
 
 | Notebook | What a correct run shows |
 |---|---|
-| P0 Potential outcomes | Ten seekers: ATE 0.4, ATT 0.6, ATU 0.2; naive −0.2 = ATT 0.6 + selection bias −0.8. Population of 20,000: true effect 9.0 points, naive with choice −14.6, with a coin 8.3. Fund records: naive −4.2 against a true ATT of 11.0 |
+| P0 Potential outcomes | Ten seekers: ATE 0.4, ATT 0.6, ATU 0.2; naive −0.2 = ATT 0.6 + selection bias −0.8. Population of 20,000: true effect 9.0 points, naive with choice −14.6, with a coin 8.3. Agency records: naive −4.2 against a true ATT of 11.0 |
 
 ## Day 1 · Questions, graphs and what to adjust for
 
@@ -17,7 +17,7 @@ Effects on employment are in percentage points of the probability of employment 
 | 1.1 Three requests | Three requests (`data/requests.json`) | R1 is an ATT, R2 an ATU (the three regions never subsidised), R3 an ITT at the cut-off. A table of six seekers: ATE 0.33, ATT 0.67, ATU 0.00, naive 0.00 |
 | 1.2 The training graph | 14 variables, 28 arrows (`data/dags.json`), described in words in the lab's task 1 | The participant's draft matches the 28 arrows (easy to miss: `prior_wage → interviews_6m`). 70 paths: 2 causal (direct, and through `interviews_6m`), 58 backdoor (19 open), 10 other (blocked at `interviews_6m` or `survey_responded`). Collider `need_score` blocks 46 paths |
 | 1.3 Adjustment sets | Three graphs; in each a mediator and a collider | Sets B (six covariates) and E (region swapped for regional unemployment) valid; nothing, B + interviews and B + survey invalid. Minimal sets: subsidy {employer_base, unemployment_before}; apprenticeship {industry_mix, university_places} |
-| 1.4 Simulated confounding | x confounds t and y; a collider | Simulation: truth 1.00, naive −1.08, adjusted 1.04, with the collider 0.00. Fund: naive −4.2, set B 11.7, + interviews 6.4, responders only 4.5; true ATE 10.2 |
+| 1.4 Simulated confounding | x confounds t and y; a collider | Simulation: truth 1.00, naive −1.08, adjusted 1.04, with the collider 0.00. Agency: naive −4.2, set B 11.7, + interviews 6.4, responders only 4.5; true ATE 10.2 |
 
 ## Day 2 · Selection on observables
 

@@ -3,7 +3,7 @@
 #
 # Day 4 · Session 4 (Choosing a design) · 25 min.
 #
-# The director's new question: from July 2025 the Fund paid a remote-work stipend to women job seekers in three regions, Sidr, Thamad and Batin. Did it raise women's employment there? You get a data inventory and the access limits the data governance officer has set. You choose a strategy against at least two alternatives, run one falsification test on the data you are allowed, and write the design memo: estimand, strategy, key assumption, falsification tests and the data rules. Then you choose your capstone brief. The memo is the evidence of course outcome LO5.
+# The director's new question: from July 2025 the case organisation, a public employment agency, paid a remote-work stipend to women job seekers in three regions, Sidr, Thamad and Batin. Did it raise women's employment there? You get a data inventory and the access limits the data governance officer has set. You choose a strategy against at least two alternatives, run one falsification test on the data you are allowed, and write the design memo: estimand, strategy, key assumption, falsification tests and the data rules. Then you choose your capstone brief. The memo is the evidence of course outcome LO5.
 #
 # **AI policy.** AI-off for the choice of design and the memo; AI-tutor for the code of the falsification test.
 #
@@ -29,7 +29,7 @@ if IN_COLAB:
     os.chdir("/content/ds-303/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("rimal.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("employment.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
@@ -37,7 +37,7 @@ import json
 import numpy as np
 import pandas as pd
 import statsmodels.formula.api as smf
-import rimal as U
+import employment as U
 print("mode:", U.MODE)
 
 st = U.stipend()
@@ -134,7 +134,7 @@ def memo():
         "alternatives": "; ".join(f"{k}: {v}" for k, v in ch["alternatives"].items()),
         "key_assumption": "Without the stipend, women's employment in the three regions would have moved in parallel with women's employment in the other ten regions.",
         "falsification_tests": f"A placebo start in July 2024 on pre-stipend months gives {fb:+.2f} points (SE {fse:.2f}); event-study leads by month; men in the same regions as a placebo group.",
-        "data_rules": "Aggregates by region, month and sex only, under the Fund's purpose for the stipend data; any person-level linking needs a data-sharing agreement and must meet the Personal Data Protection Law and the General Rules for Secondary Use of Data before it is used.",
+        "data_rules": "Aggregates by region, month and sex only, under the agency's purpose for the stipend data; any person-level linking needs a data-sharing agreement and must meet the Personal Data Protection Law and the General Rules for Secondary Use of Data before it is used.",
         "who_it_speaks_for": "Registered women job seekers in three regions; not women outside the register, and not other regions without an assumption that the effect travels.",
     }
     # END SOLUTION
@@ -153,7 +153,7 @@ print(md)
 # %% [markdown]
 # ## 5 · Your capstone brief (3')
 #
-# Read `capstone/README.md`: three briefs on the Fund's data, or a public dataset of your own choice cleared with the trainer. Pick one now; the memo you write for it is the first section of your capstone README.
+# Read `capstone/README.md`: three briefs on the agency's data, or a public dataset of your own choice cleared with the trainer. Pick one now; the memo you write for it is the first section of your capstone README.
 
 # %%
 BRIEFS = {"C1": "The wage subsidy and women's placement, by region (panel.csv)",

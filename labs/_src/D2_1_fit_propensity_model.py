@@ -29,7 +29,7 @@ if IN_COLAB:
     os.chdir("/content/ds-303/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("rimal.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("employment.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
@@ -37,7 +37,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import statsmodels.formula.api as smf
-import rimal as U
+import employment as U
 U.style()
 print("mode:", U.MODE)
 
@@ -172,7 +172,7 @@ print((100 * shares).round(1).astype(str).add(" %").to_string())
 U.check(shares.loc["sex"].loc["M"] > shares.loc["sex"].loc["F"], "men are left out more often than women")
 
 # %% [markdown]
-# **Look at** the regions. A region with high prior wages loses more seekers. An estimate that trims them describes the Fund's typical trainee, not its whole intake.
+# **Look at** the regions. A region with high prior wages loses more seekers. An estimate that trims them describes the typical trainee of the case organisation, a public employment agency, not its whole intake.
 
 # %% [markdown]
 # ## ✱ Stretch · Add distance to a centre

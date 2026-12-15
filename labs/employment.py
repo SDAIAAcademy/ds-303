@@ -1,7 +1,7 @@
-"""Helpers for the DS-303 labs: the data of the Rimal Employment Fund, graph tools, estimators the
+"""Helpers for the DS-303 labs: the data of a public employment agency (the case organisation), graph tools, estimators the
 course provides, checks and safety nets.
 
-    import rimal as U
+    import employment as U
 
 NumPy, pandas, SciPy, statsmodels and networkx. Nothing calls or downloads a model.
 

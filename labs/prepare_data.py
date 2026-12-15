@@ -1,8 +1,8 @@
-"""Write the synthetic data of the Rimal Employment Fund into labs/data/ (fixed seed, same files on every run).
+"""Write the synthetic data of the case organisation, a public employment agency, into labs/data/ (fixed seed, same files on every run).
 
     uv run python prepare_data.py
 
-Rimal Employment Fund is fictional, and so are its 13 regions and every job seeker. Nothing here is
+The agency is fictional, and so are its 13 regions and every job seeker. Nothing here is
 real data. The generator knows every true effect, because it wrote them, and stores them in
 data/truth.json so that each lab can set its estimate against the truth.
 
@@ -78,7 +78,7 @@ def records(rng):
     region_u = np.array([0.15, 0.10, -0.05, 0.00, 0.05, -0.20, 0.10, -0.10, 0.20, -0.15, 0.00, -0.25, 0.05])
     region_unemp = np.round(8.0 - 6.0 * region_u, 1)[reg]   # regional unemployment rate, %
 
-    # need score: a formula of the Fund plus caseworker judgement (pure noise for the outcome)
+    # need score: a formula of the agency plus caseworker judgement (pure noise for the outcome)
     score_true = np.clip(35 + 0.9 * months - 1.5 * wage + 6 * (edu_i == 0) + 4 * female
                          + 0.2 * (age - 30) + rng.normal(0, 9, n), 0, 100)
     score_true = np.round(score_true, 1)

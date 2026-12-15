@@ -3,7 +3,7 @@
 #
 # Day 1 · Session 2 (Causal graphs) · 25 min.
 #
-# The Fund's evaluation unit described the training track in a short note and drew its causal graph in `data/dags.json`. You draft the graph yourself from the note, compare your draft with the unit's, then list every path between `trained` and `employed_12m`, label each path causal or backdoor, and mark which ones carry association when nothing is adjusted. Lab 1.3 uses the same graph to choose what to adjust for.
+# The evaluation unit of the case organisation, a public employment agency, described the training track in a short note and drew its causal graph in `data/dags.json`. You draft the graph yourself from the note, compare your draft with the unit's, then list every path between `trained` and `employed_12m`, label each path causal or backdoor, and mark which ones carry association when nothing is adjusted. Lab 1.3 uses the same graph to choose what to adjust for.
 #
 # **AI policy.** AI-off: graphs and paths are done without an assistant.
 #
@@ -29,13 +29,13 @@ if IN_COLAB:
     os.chdir("/content/ds-303/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("rimal.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("employment.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import matplotlib.pyplot as plt
 import pandas as pd
-import rimal as U
+import employment as U
 U.style()
 print("mode:", U.MODE)
 
@@ -46,7 +46,7 @@ print("mode:", U.MODE)
 #
 # The evaluation unit's note on the training track:
 #
-# - Age, sex, education, months unemployed and prior wage each affect whether a seeker trains, whether they find work within 12 months, and the need score the Fund computes from them.
+# - Age, sex, education, months unemployed and prior wage each affect whether a seeker trains, whether they find work within 12 months, and the need score the agency computes from them.
 # - Education also affects prior wage.
 # - The region affects whether a seeker trains; it affects employment only through the regional unemployment rate.
 # - Distance to a training centre affects only whether a seeker trains.

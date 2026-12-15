@@ -3,7 +3,7 @@
 #
 # Day 1 · Session 1 (From a question to an estimand) · 25 min.
 #
-# You are an evaluation analyst at the Rimal Employment Fund. The director of programme evaluation has sent three requests. Before anyone opens a model you write each one as an estimand: who, which contrast, which outcome, by when, summarised how, and which kind of effect that makes it. Then you check the kind against the key and write down what the Fund's data cannot show without an assumption.
+# You are an evaluation analyst at a public employment agency (the case organisation). The director of programme evaluation has sent three requests. Before anyone opens a model you write each one as an estimand: who, which contrast, which outcome, by when, summarised how, and which kind of effect that makes it. Then you check the kind against the key and write down what the agency's data cannot show without an assumption.
 #
 # **AI policy.** AI-tutor: an assistant may explain a term; it does not write your estimands.
 #
@@ -29,18 +29,18 @@ if IN_COLAB:
     os.chdir("/content/ds-303/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("rimal.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("employment.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import pandas as pd
-import rimal as U
+import employment as U
 print("mode:", U.MODE)
 
 # %% [markdown]
 # ## 1 · The requests and the data inventory (4')
 #
-# Read the three requests. Then read what the Fund holds: an estimand may ask for something no file contains, and that is worth knowing now.
+# Read the three requests. Then read what the agency holds: an estimand may ask for something no file contains, and that is worth knowing now.
 
 # %%
 for r in U.requests():

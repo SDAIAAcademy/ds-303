@@ -29,14 +29,14 @@ if IN_COLAB:
     os.chdir("/content/ds-303/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("rimal.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("employment.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import rimal as U
+import employment as U
 U.style()
 print("mode:", U.MODE)
 
@@ -175,7 +175,7 @@ except NotImplementedError:
 #
 # 1. Why did the effective sample size of the trained fall so far below their count?
 #    <details><summary>Answer</summary>A few trained seekers with very low scores (high prior wages) carry huge weights, up to about 2,000; the estimate leans on them, balance fails and the estimate misses by about 5 points.</details>
-# 2. After trimming, can you still report the result as "the effect for the Fund's intake"?
+# 2. After trimming, can you still report the result as "the effect for the public employment agency's intake"?
 #    <details><summary>Answer</summary>No. It is the effect for the seekers inside the band, who are poorer and longer unemployed than the intake, and more often women.</details>
 # 3. What does trimming buy you in exchange?
 #    <details><summary>Answer</summary>Smaller weights and a more stable estimate, for a population the data actually cover.</details>

@@ -3,7 +3,7 @@
 #
 # Day 4 · Session 3 (Sensitivity to hidden confounding) · 25 min.
 #
-# Last year an analyst at the Fund matched trained and untrained seekers of the 2025 intake and reported the training effect. The analyst had no education column: education records sit with another agency, and no data-sharing agreement was in place. Education raises both training and employment, so it is a confounder the estimate could not adjust for. You do not re-estimate; you ask how strong a confounder like that would have to be to erase the estimate, in two ways, and you say it in words a director can use.
+# Last year an analyst at the case organisation, a public employment agency, matched trained and untrained seekers of the 2025 intake and reported the training effect. The analyst had no education column: education records sit with another agency, and no data-sharing agreement was in place. Education raises both training and employment, so it is a confounder the estimate could not adjust for. You do not re-estimate; you ask how strong a confounder like that would have to be to erase the estimate, in two ways, and you say it in words a director can use.
 #
 # **AI policy.** AI-tutor: an assistant may explain a function or an error; it does not write the analysis.
 #
@@ -29,14 +29,14 @@ if IN_COLAB:
     os.chdir("/content/ds-303/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("rimal.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("employment.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
 import statsmodels.formula.api as smf
-import rimal as U
+import employment as U
 print("mode:", U.MODE)
 
 pairs = U.analyst_pairs()
