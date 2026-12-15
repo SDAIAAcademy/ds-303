@@ -1,7 +1,7 @@
 ---
 course: "Causal Inference from Observational Data"
 code: "DS-303"
-version: "2027.2.1"
+version: "2027.3.1"
 deck: "day2"
 day: 2
 language: "en"
@@ -114,6 +114,22 @@ Figure: From the solution run of Lab 2.1 on the 60,000 seekers.
 
 > **What goes wrong.** An average effect "for the intake" quietly extrapolates to recently employed, better-paid men the training almost never reached.
 
+#### [day2#score-tails-worked] Count the counterparts in each tail before you choose the estimand
+
+*Lab 2.1, worked*
+
+| Score band | Seekers | Trained | Untrained |
+| --- | --- | --- | --- |
+| Below 0.05 | 23,727 | 614 | 23,113 |
+| Above 0.95 | 23 | 20 | 3 |
+
+1. Half the trained score above 0.25; half the untrained below 0.06.
+2. Below 0.05, each trained seeker has about 38 untrained like them: 23,113 / 614.
+3. For the average effect, those 614 stand for all 23,727, each with a weight above 1 / 0.05 = 20.
+4. Above 0.95, 20 trained seekers share 3 controls, so matching must reuse them.
+
+> **The estimand decides which tail hurts.** The effect on the trained needs controls only where the trained are.
+
 #### [day2#ps-model-choices] A propensity model is chosen for balance, not for accuracy
 
 *What goes into the model*
@@ -140,7 +156,7 @@ Lab 2.1 · 25 min
 
 Fit a logistic propensity model for the training track on the Day 1 adjustment set, plot overlap and count by sex and region the job seekers for whom no comparison exists.
 
-[D2_1_fit_propensity_model.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D2_1_fit_propensity_model.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D2_1_fit_propensity_model.ipynb)
 
 - [ ] Choose the covariates from the Day 1 graph (3 min)
 - [ ] Fit the logistic propensity model (6 min)
@@ -206,10 +222,28 @@ Standardised mean difference: difference in means over the pooled standard devia
 *Lab 2.2, tasks 3 and 4*
 
 - **11.7** matched ATT, points
-- **10.4 to 12.9** bootstrap 95% interval
+- **10.1 to 13.4** bootstrap 95% interval
 - **11.0** true ATT
 
 The bootstrap held the propensity model fixed, so the interval is a little too narrow. Matching without replacement (stretch): 6,285 pairs, 11.1 points.
+
+#### [day2#reused-controls-worked] Five controls carry 88 pairs, so a few seekers weigh heavily
+
+*Lab 2.2, worked*
+
+| Control | Months unemployed | Score | Pairs |
+| --- | --- | --- | --- |
+| Woman, R09 | 38 | 0.90 | 22 |
+| Man, R07 | 48 | 0.93 | 21 |
+| Man, R11 | 32 | 0.76 | 16 |
+| Woman, R09 | 45 | 0.77 | 15 |
+| Man, R08 | 48 | 0.84 | 14 |
+
+1. 7,567 pairs use 5,338 controls; 4,165 controls serve one pair each.
+2. So 3,402 pairs share 1,173 controls, about 3 each.
+3. The five above serve 22 + 21 + 16 + 15 + 14 = 88 pairs.
+4. If one of them is unusual, 22 pairs move together. The bootstrap, 10.1 to 13.4, carries that risk.
+5. Without reuse: 6,285 pairs and 11.1 points, but 1,282 trained seekers lose their match.
 
 #### [day2#balance-is-not-proof] Balance on measured covariates says nothing about unmeasured ones
 
@@ -238,7 +272,7 @@ Lab 2.2 · 25 min
 
 Match trained to untrained job seekers on the logit propensity score with a caliper, report a balance table before and after, and set the matched effect on the trained against the truth.
 
-[D2_2_match_participants_non.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D2_2_match_participants_non.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D2_2_match_participants_non.ipynb)
 
 - [ ] Nearest-neighbour matching with a caliper (8 min)
 - [ ] Balance table before and after (6 min)
@@ -283,6 +317,24 @@ Match trained to untrained job seekers on the logit propensity score with a cali
 - **15.1** weighted ATE, points (truth 10.2)
 
 > **What goes wrong.** Poor overlap turns into a handful of enormous weights; balance fails and the estimate follows a few seekers.
+
+#### [day2#weight-spread-worked] Half the trained weigh 4 or less, and a few weigh hundreds
+
+*Lab 2.3, worked*
+
+| Weights of the 7,567 trained | Value |
+| --- | --- |
+| A quarter below | 2.1 |
+| Median | 4.0 |
+| A quarter above | 8.2 |
+| Mean | 9.4 |
+| Largest | 1,993 |
+
+1. A trained seeker's weight is 1 / score: the median, 4.0, means a score of 0.25.
+2. The largest, 1,993, means a score of about 0.0005.
+3. The mean is over twice the median: the tail pulls it up.
+4. Each group's weights should add up to about the intake, 60,000. The untrained reach 60,025; the trained 71,472, 19% too many.
+5. After trimming: largest weight 20, Kish's size 4,189 instead of 370.
 
 #### [day2#trimming] Trimming to 0.05 to 0.95 restores balance and changes the question
 
@@ -338,7 +390,7 @@ Lab 2.3 · 25 min
 
 Estimate the average effect of training with inverse probability weights, check weighted balance and effective sample size, then trim extreme scores and report whom trimming drops by sex and region.
 
-[D2_3_estimate_effect_inverse.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D2_3_estimate_effect_inverse.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D2_3_estimate_effect_inverse.ipynb)
 
 - [ ] Inverse probability weights for the average effect (6 min)
 - [ ] Weighted balance and effective sample size (5 min)
@@ -381,6 +433,19 @@ se = psi.std(ddof=1) / np.sqrt(len(psi))   # 95% interval 6.3 to 12.5
 
 - Outcome model right: the residuals average to zero, whatever the weights
 - Propensity model right: the weighted residuals repair the outcome model's bias
+
+#### [day2#aipw-worked] The correction moves the estimate by half a point; the weights widen the interval
+
+*Lab 2.4, worked*
+
+1. The outcome model alone gives 9.9 points.
+2. AIPW adds the weighted mean of that model's errors: 9.4 - 9.9, about -0.5 points.
+3. The spread of the per-seeker values psi gives the standard error: 1.6 points.
+4. The interval is 9.4 ± 1.96 × 1.6 = 9.4 ± 3.1, so 6.3 to 12.5.
+5. A bootstrap that refits both models gives 6.1 to 11.9, about as wide.
+6. Why so wide: the seeker with a weight of 1,993 brings 1,993 times its error into psi.
+
+> **Before you report AIPW,** look at overlap again: extreme weights sit in its correction.
 
 #### [day2#ranking] Five estimates, each set against the truth of its own estimand
 
@@ -431,7 +496,7 @@ Lab 2.4 · 25 min
 
 Estimate the training effect with augmented inverse probability weighting, break one of its two models on purpose, and rank the naive, regression, matching, weighting and augmented estimates against the truth.
 
-[D2_4_estimate_augmented_weighting.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D2_4_estimate_augmented_weighting.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D2_4_estimate_augmented_weighting.ipynb)
 
 - [ ] Outcome models for each arm (6 min)
 - [ ] The augmented estimate with its standard error (7 min)

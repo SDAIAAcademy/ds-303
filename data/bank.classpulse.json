@@ -63,8 +63,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336059000,
-      "updatedAt": 1797336059000,
+      "createdAt": 1797343810000,
+      "updatedAt": 1797343810000,
       "slide": 10
     },
     {
@@ -99,9 +99,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336059000,
-      "updatedAt": 1797336059000,
-      "slide": 19
+      "createdAt": 1797343810000,
+      "updatedAt": 1797343810000,
+      "slide": 20
     },
     {
       "id": "check-adjustment-q1",
@@ -135,9 +135,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336059000,
-      "updatedAt": 1797336059000,
-      "slide": 28
+      "createdAt": 1797343810000,
+      "updatedAt": 1797343810000,
+      "slide": 29
     },
     {
       "id": "check-naive-q1",
@@ -171,9 +171,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336059000,
-      "updatedAt": 1797336059000,
-      "slide": 37
+      "createdAt": 1797343810000,
+      "updatedAt": 1797343810000,
+      "slide": 38
     },
     {
       "id": "review-day1-q1",
@@ -207,8 +207,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336059000,
-      "updatedAt": 1797336059000,
+      "createdAt": 1797343810000,
+      "updatedAt": 1797343810000,
       "slide": 3
     },
     {
@@ -243,9 +243,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336059000,
-      "updatedAt": 1797336059000,
-      "slide": 11
+      "createdAt": 1797343810000,
+      "updatedAt": 1797343810000,
+      "slide": 12
     },
     {
       "id": "check-matching-q1",
@@ -279,9 +279,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336059000,
-      "updatedAt": 1797336059000,
-      "slide": 19
+      "createdAt": 1797343810000,
+      "updatedAt": 1797343810000,
+      "slide": 21
     },
     {
       "id": "check-weights-q1",
@@ -315,9 +315,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336059000,
-      "updatedAt": 1797336059000,
-      "slide": 27
+      "createdAt": 1797343810000,
+      "updatedAt": 1797343810000,
+      "slide": 30
     },
     {
       "id": "check-aipw-q1",
@@ -351,9 +351,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336059000,
-      "updatedAt": 1797336059000,
-      "slide": 35
+      "createdAt": 1797343810000,
+      "updatedAt": 1797343810000,
+      "slide": 39
     },
     {
       "id": "review-day2-q1",
@@ -387,8 +387,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336059000,
-      "updatedAt": 1797336059000,
+      "createdAt": 1797343810000,
+      "updatedAt": 1797343810000,
       "slide": 3
     },
     {
@@ -423,9 +423,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336059000,
-      "updatedAt": 1797336059000,
-      "slide": 10
+      "createdAt": 1797343810000,
+      "updatedAt": 1797343810000,
+      "slide": 11
     },
     {
       "id": "check-leads-q1",
@@ -459,9 +459,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336059000,
-      "updatedAt": 1797336059000,
-      "slide": 18
+      "createdAt": 1797343810000,
+      "updatedAt": 1797343810000,
+      "slide": 20
     },
     {
       "id": "check-staggered-q1",
@@ -495,9 +495,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336059000,
-      "updatedAt": 1797336059000,
-      "slide": 26
+      "createdAt": 1797343810000,
+      "updatedAt": 1797343810000,
+      "slide": 29
     },
     {
       "id": "check-scm-q1",
@@ -531,9 +531,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336059000,
-      "updatedAt": 1797336059000,
-      "slide": 34
+      "createdAt": 1797343810000,
+      "updatedAt": 1797343810000,
+      "slide": 38
     },
     {
       "id": "review-day3-q1",
@@ -567,8 +567,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336059000,
-      "updatedAt": 1797336059000,
+      "createdAt": 1797343810000,
+      "updatedAt": 1797343810000,
       "slide": 3
     },
     {
@@ -603,8 +603,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336059000,
-      "updatedAt": 1797336059000,
+      "createdAt": 1797343810000,
+      "updatedAt": 1797343810000,
       "slide": 11
     },
     {
@@ -639,9 +639,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336059000,
-      "updatedAt": 1797336059000,
-      "slide": 19
+      "createdAt": 1797343810000,
+      "updatedAt": 1797343810000,
+      "slide": 20
     },
     {
       "id": "check-sensitivity-q1",
@@ -675,9 +675,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336059000,
-      "updatedAt": 1797336059000,
-      "slide": 28
+      "createdAt": 1797343810000,
+      "updatedAt": 1797343810000,
+      "slide": 30
     },
     {
       "id": "check-design-q1",
@@ -711,9 +711,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336059000,
-      "updatedAt": 1797336059000,
-      "slide": 37
+      "createdAt": 1797343810000,
+      "updatedAt": 1797343810000,
+      "slide": 40
     },
     {
       "id": "q-estimand-01",
@@ -747,8 +747,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336059000,
-      "updatedAt": 1797336059000,
+      "createdAt": 1797343810000,
+      "updatedAt": 1797343810000,
       "slide": 8
     },
     {
@@ -783,8 +783,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336059000,
-      "updatedAt": 1797336059000,
+      "createdAt": 1797343810000,
+      "updatedAt": 1797343810000,
       "slide": 14
     },
     {
@@ -819,9 +819,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336059000,
-      "updatedAt": 1797336059000,
-      "slide": 34
+      "createdAt": 1797343810000,
+      "updatedAt": 1797343810000,
+      "slide": 35
     },
     {
       "id": "q-propensity-01",
@@ -855,9 +855,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336059000,
-      "updatedAt": 1797336059000,
-      "slide": 10
+      "createdAt": 1797343810000,
+      "updatedAt": 1797343810000,
+      "slide": 11
     },
     {
       "id": "q-matching-01",
@@ -891,9 +891,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336059000,
-      "updatedAt": 1797336059000,
-      "slide": 16
+      "createdAt": 1797343810000,
+      "updatedAt": 1797343810000,
+      "slide": 17
     },
     {
       "id": "q-weighting-01",
@@ -927,9 +927,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336059000,
-      "updatedAt": 1797336059000,
-      "slide": 23
+      "createdAt": 1797343810000,
+      "updatedAt": 1797343810000,
+      "slide": 25
     },
     {
       "id": "q-aipw-01",
@@ -963,9 +963,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336059000,
-      "updatedAt": 1797336059000,
-      "slide": 33
+      "createdAt": 1797343810000,
+      "updatedAt": 1797343810000,
+      "slide": 37
     },
     {
       "id": "q-did-02",
@@ -999,8 +999,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336059000,
-      "updatedAt": 1797336059000,
+      "createdAt": 1797343810000,
+      "updatedAt": 1797343810000,
       "slide": 7
     },
     {
@@ -1035,9 +1035,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336059000,
-      "updatedAt": 1797336059000,
-      "slide": 30
+      "createdAt": 1797343810000,
+      "updatedAt": 1797343810000,
+      "slide": 33
     },
     {
       "id": "q-scm-02",
@@ -1071,9 +1071,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336059000,
-      "updatedAt": 1797336059000,
-      "slide": 31
+      "createdAt": 1797343810000,
+      "updatedAt": 1797343810000,
+      "slide": 34
     },
     {
       "id": "q-sens-01",
@@ -1107,9 +1107,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336059000,
-      "updatedAt": 1797336059000,
-      "slide": 23
+      "createdAt": 1797343810000,
+      "updatedAt": 1797343810000,
+      "slide": 24
     },
     {
       "id": "q-sens-04",
@@ -1143,9 +1143,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336059000,
-      "updatedAt": 1797336059000,
-      "slide": 26
+      "createdAt": 1797343810000,
+      "updatedAt": 1797343810000,
+      "slide": 28
     },
     {
       "id": "q-design-01",
@@ -1179,9 +1179,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336059000,
-      "updatedAt": 1797336059000,
-      "slide": 34
+      "createdAt": 1797343810000,
+      "updatedAt": 1797343810000,
+      "slide": 36
     },
     {
       "id": "q-design-02",
@@ -1215,9 +1215,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336059000,
-      "updatedAt": 1797336059000,
-      "slide": 33
+      "createdAt": 1797343810000,
+      "updatedAt": 1797343810000,
+      "slide": 35
     },
     {
       "id": "q-estimand-21",
@@ -1251,8 +1251,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336059000,
-      "updatedAt": 1797336059000,
+      "createdAt": 1797343810000,
+      "updatedAt": 1797343810000,
       "slide": 6
     },
     {
@@ -1287,8 +1287,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336059000,
-      "updatedAt": 1797336059000,
+      "createdAt": 1797343810000,
+      "updatedAt": 1797343810000,
       "slide": 14
     },
     {
@@ -1323,9 +1323,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336059000,
-      "updatedAt": 1797336059000,
-      "slide": 25
+      "createdAt": 1797343810000,
+      "updatedAt": 1797343810000,
+      "slide": 26
     },
     {
       "id": "q-adjust-22",
@@ -1360,9 +1360,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336059000,
-      "updatedAt": 1797336059000,
-      "slide": 24
+      "createdAt": 1797343810000,
+      "updatedAt": 1797343810000,
+      "slide": 25
     },
     {
       "id": "q-naive-21",
@@ -1396,9 +1396,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336059000,
-      "updatedAt": 1797336059000,
-      "slide": 35
+      "createdAt": 1797343810000,
+      "updatedAt": 1797343810000,
+      "slide": 36
     },
     {
       "id": "q-propensity-21",
@@ -1432,8 +1432,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336059000,
-      "updatedAt": 1797336059000,
+      "createdAt": 1797343810000,
+      "updatedAt": 1797343810000,
       "slide": 9
     },
     {
@@ -1468,9 +1468,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336059000,
-      "updatedAt": 1797336059000,
-      "slide": 16
+      "createdAt": 1797343810000,
+      "updatedAt": 1797343810000,
+      "slide": 17
     },
     {
       "id": "q-weight-21",
@@ -1504,9 +1504,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336059000,
-      "updatedAt": 1797336059000,
-      "slide": 23
+      "createdAt": 1797343810000,
+      "updatedAt": 1797343810000,
+      "slide": 25
     },
     {
       "id": "q-aipw-21",
@@ -1540,9 +1540,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336059000,
-      "updatedAt": 1797336059000,
-      "slide": 31
+      "createdAt": 1797343810000,
+      "updatedAt": 1797343810000,
+      "slide": 34
     },
     {
       "id": "q-did-21",
@@ -1576,8 +1576,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336059000,
-      "updatedAt": 1797336059000,
+      "createdAt": 1797343810000,
+      "updatedAt": 1797343810000,
       "slide": 5
     },
     {
@@ -1612,8 +1612,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336059000,
-      "updatedAt": 1797336059000,
+      "createdAt": 1797343810000,
+      "updatedAt": 1797343810000,
       "slide": 8
     },
     {
@@ -1648,9 +1648,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336059000,
-      "updatedAt": 1797336059000,
-      "slide": 15
+      "createdAt": 1797343810000,
+      "updatedAt": 1797343810000,
+      "slide": 17
     },
     {
       "id": "q-stagger-21",
@@ -1684,9 +1684,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336059000,
-      "updatedAt": 1797336059000,
-      "slide": 22
+      "createdAt": 1797343810000,
+      "updatedAt": 1797343810000,
+      "slide": 24
     },
     {
       "id": "q-synth-21",
@@ -1720,9 +1720,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336059000,
-      "updatedAt": 1797336059000,
-      "slide": 31
+      "createdAt": 1797343810000,
+      "updatedAt": 1797343810000,
+      "slide": 34
     },
     {
       "id": "q-rd-21",
@@ -1756,8 +1756,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336059000,
-      "updatedAt": 1797336059000,
+      "createdAt": 1797343810000,
+      "updatedAt": 1797343810000,
       "slide": 7
     },
     {
@@ -1792,8 +1792,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336059000,
-      "updatedAt": 1797336059000,
+      "createdAt": 1797343810000,
+      "updatedAt": 1797343810000,
       "slide": 9
     },
     {
@@ -1828,8 +1828,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336059000,
-      "updatedAt": 1797336059000,
+      "createdAt": 1797343810000,
+      "updatedAt": 1797343810000,
       "slide": 15
     },
     {
@@ -1864,9 +1864,81 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336059000,
-      "updatedAt": 1797336059000,
-      "slide": 24
+      "createdAt": 1797343810000,
+      "updatedAt": 1797343810000,
+      "slide": 26
+    },
+    {
+      "id": "q-sens-22",
+      "type": "single",
+      "prompt": "An analyst matched 2,000 pairs of seekers to study a coaching call. In 420 pairs only the coached seeker found work within 6 months; in 330 pairs only the control did. In the other pairs both or neither found work. The director asks whether the finding stays significant at the 5% level if a hidden trait gives one seeker of a pair up to 1.2 times the other's odds of being coached. Which answer is right?",
+      "options": [
+        "Yes: the coached seeker won 56% of the 750 pairs, which is above the 54.5% that bias could explain",
+        "No: bias could give the coached seeker about 409 of 750; 420 is within one standard deviation",
+        "Yes: with no hidden bias the p-value is about 0.0006, which is far below the 5% level reports use",
+        "No: a gamma of 1.2 means hidden bias explains 20% of the 420 wins, so only about 336 wins are real"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO6"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 90,
+      "displayMode": "full",
+      "explanation": "Only the 750 discordant pairs count. With a gamma of 1.2, hidden bias can tilt each of them towards the coached seeker with a probability of at most 1.2 / 2.2 = 0.545. The coached seeker could then be expected to win up to 750 × 0.545 = 409 pairs, with a standard deviation of about 13.6. The observed 420 is less than one standard deviation above that, so the bound on the p-value is about 0.22 and the finding does not survive. Comparing 56% with 54.5% ignores the noise. The p-value without hidden bias answers a different question. Gamma is a limit on the odds of treatment within a pair, not a share of the wins.",
+      "misconceptions": [
+        "Compares the share won with the bound and ignores the noise around it",
+        "",
+        "Answers with the p-value under no hidden bias, which is not the question asked",
+        "Reads gamma as the share of the outcome that is bias"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797343810000,
+      "updatedAt": 1797343810000,
+      "slide": 25
+    },
+    {
+      "id": "q-sens-23",
+      "type": "single",
+      "prompt": "A regression on 20,000 job seekers estimates that a job-fair invitation raised employment within 6 months by 5.0 percentage points (standard error 0.9). The data has no measure of each seeker's own job-search effort. The robustness value for bringing the estimate to zero is 3.9%. A hidden confounder as strong as prior wage, the strongest measured covariate, would lower the estimate by at most 1.2 points. Which sentence belongs in the sensitivity paragraph?",
+      "options": [
+        "If job-search effort is as strong as prior wage, the estimate stays at or above 3.8 points",
+        "Hidden bias could shift the estimate by 3.9% of its 5.0 points, so it stays between 4.8 and 5.2",
+        "Job-search effort is missing, so the report should not state an estimate until effort is measured",
+        "Prior wage is the strongest covariate, so job-search effort lowers the estimate by at most 1.2 points"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO6"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 90,
+      "displayMode": "full",
+      "explanation": "The benchmark says what a hidden confounder as strong as prior wage would do: lower the estimate by at most 1.2 points, so the estimate would stay at or above 5.0 - 1.2 = 3.8 points. The robustness value adds how strong a confounder must be to erase the effect: it must explain 3.9% of the remaining variation in both the invitation and employment. It is not a share of the estimate, so 4.8 to 5.2 is not a bound. A missing variable is the reason to write the sensitivity paragraph, not to leave the estimate out. The 1.2-point bound holds only for confounders up to prior wage's strength; nothing in the data says job-search effort is that weak, and a stronger confounder could move the estimate further.",
+      "misconceptions": [
+        "",
+        "Reads the robustness value as a share of the estimate instead of the strength a confounder needs",
+        "Leaves the estimate out instead of stating how strong a confounder would have to be to change it",
+        "Assumes the missing confounder is no stronger than the strongest measured one, so treats the benchmark as its bound"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797343810000,
+      "updatedAt": 1797343810000,
+      "slide": 26
     },
     {
       "id": "q-design-21",
@@ -1900,9 +1972,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336059000,
-      "updatedAt": 1797336059000,
-      "slide": 31
+      "createdAt": 1797343810000,
+      "updatedAt": 1797343810000,
+      "slide": 33
     },
     {
       "id": "q-design-22",
@@ -1937,9 +2009,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797336059000,
-      "updatedAt": 1797336059000,
-      "slide": 35
+      "createdAt": 1797343810000,
+      "updatedAt": 1797343810000,
+      "slide": 38
     }
   ]
 }

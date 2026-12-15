@@ -1,7 +1,7 @@
 ---
 course: "Causal Inference from Observational Data"
 code: "DS-303"
-version: "2027.2.1"
+version: "2027.3.1"
 deck: "day4"
 day: 4
 language: "en"
@@ -134,7 +134,7 @@ Lab 4.1 · 25 min
 
 Plot employment and training against the need score, estimate the sharp effect of the offer and the fuzzy effect of training at the cut-off of 60 with two bandwidths, and set both against the truth.
 
-[D4_1_estimate_sharp_fuzzy.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D4_1_estimate_sharp_fuzzy.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D4_1_estimate_sharp_fuzzy.ipynb)
 
 - [ ] Plot employment and training against the score (5 min)
 - [ ] The sharp estimate at the cut-off (5 min)
@@ -169,6 +169,24 @@ Figure: Seekers per half point of the score.
 
 - **276 → 448** seekers in the half point below 60, and the one above
 - **p = 2 × 10⁻⁹** density test: the density jumps at 60
+
+#### [day4#density-worked] The density test puts a number on the step in the histogram
+
+*Lab 4.2, worked*
+
+| Half points from | Seekers |
+| --- | --- |
+| 58.5, 59.0, 59.5 | 299, 298, 276 |
+| 60.0, 60.5, 61.0 | 448, 460, 434 |
+| 61.5, 62.0, 62.5 | 316, 292, 276 |
+
+1. rddensity estimates the density at 60 from each side: 0.0098 below, 0.0172 above.
+2. As counts: 0.0098 × 60,000 = 588 a score point, about 294 a half point, like the bins below.
+3. Above, it is 0.0172 / 0.0098 = 1.76 times as high.
+4. If nobody sorted, the two would meet; the test gives p = 2 × 10⁻⁹.
+5. The stretch counts about 532 extra seekers just above 60.
+
+> **What the test cannot say:** why the scores moved.
 
 #### [day4#covariate-jumps] Seekers just above the line have been unemployed two months longer
 
@@ -221,7 +239,7 @@ Lab 4.2 · 25 min
 
 Run the density test and covariate balance tests at the cut-off, try placebo cut-offs, find the planted bunching above 60 and re-estimate without the seekers closest to the line.
 
-[D4_2_run_density_covariate.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D4_2_run_density_covariate.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D4_2_run_density_covariate.ipynb)
 
 - [ ] Histogram of the score around 60 (4 min)
 - [ ] The density test (5 min)
@@ -264,6 +282,17 @@ Run the density test and covariate balance tests at the cut-off, try placebo cut
 - Estimate: 8.3 points from 3,315 pairs
 - 916 discordant pairs favour the trained seeker, 641 the control
 - Gamma: how many times one seeker of a pair may have the other's odds of training
+
+#### [day4#rosenbaum-worked] At a gamma of 1.32, hidden bias could give the trained 886 of 1,557 wins
+
+*Lab 4.3, worked*
+
+1. Only discordant pairs count: 916 where only the trained seeker found work, 641 where only the control did.
+2. With no hidden bias, each is a coin toss: expect 1,557 × 0.5 = 778.5, give or take 19.7.
+3. 916 is 7 standard deviations above that: p is below 0.0001.
+4. A gamma of 1.32 may tilt each toss to 1.32 / 2.32 = 0.569 for the trained.
+5. Then expect up to 1,557 × 0.569 = 886, give or take 19.5.
+6. 916 is only 1.5 standard deviations above, and the bound on p is 0.065.
 
 #### [day4#robustness-value] A confounder must explain 6.2% of both training and employment to erase the effect
 
@@ -328,7 +357,7 @@ Lab 4.3 · 25 min
 
 Take an earlier analyst's matched estimate made without education, find the confounder strength that erases it with Rosenbaum bounds and with a robustness value, and benchmark it against months unemployed.
 
-[D4_3_find_confounder_strength.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D4_3_find_confounder_strength.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D4_3_find_confounder_strength.ipynb)
 
 - [ ] Re-read the analyst's estimate from the pairs (4 min)
 - [ ] Rosenbaum bounds and the gamma that erases significance (7 min)
@@ -397,6 +426,17 @@ Take an earlier analyst's matched estimate made without education, find the conf
 | Synthetic control per region | kept as a check |
 | Triple difference with men | kept as a check |
 
+#### [day4#alternatives-worked] Test every alternative against the inventory with the same three questions
+
+*Lab 4.4, worked*
+
+1. Ask: what does it need, what is granted, and what would change the verdict?
+2. Matching needs person-level records, refused until an agreement is signed. Even then, take-up is not the question: every registered woman was eligible.
+3. Regression discontinuity needs a score and a line; the eligibility rule has neither.
+4. Synthetic control needs a long past and clean donors: 30 months, ten regions. Kept as a check.
+5. Triple difference: men in the same regions, if the stipend missed them. Kept as a check.
+6. The 2024 household survey ends before the stipend: it cannot measure the outcome.
+
 #### [day4#falsification] A false start finds nothing, which is what a credible design must do
 
 *Lab 4.4, task 3*
@@ -432,7 +472,7 @@ Lab 4.4 · 25 min
 
 Draft a design memo for the remote-work stipend question with estimand, strategy, key assumption, falsification tests and data rules, run one falsification test on the supplied data and choose the capstone brief.
 
-[D4_4_draft_design_memo.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D4_4_draft_design_memo.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D4_4_draft_design_memo.ipynb)
 
 - [ ] Read the question, the data inventory and the access limits (4 min)
 - [ ] Choose a strategy against two alternatives (6 min)

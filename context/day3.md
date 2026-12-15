@@ -1,7 +1,7 @@
 ---
 course: "Causal Inference from Observational Data"
 code: "DS-303"
-version: "2027.2.1"
+version: "2027.3.1"
 deck: "day3"
 day: 3
 language: "en"
@@ -108,6 +108,27 @@ This is a two-way fixed-effects regression: one term per region, one per year. T
 
 Gap in placement, first adopters minus never treated, points. Slope before adoption: -0.14 a year. The estimate (4.21) against the truth for these regions (4.10).
 
+#### [day3#did-by-year-worked] The 4.21 averages six yearly gaps, each above the gap before 2021
+
+*Lab 3.1, worked*
+
+| Year | Gap | Gap minus 0.90 |
+| --- | --- | --- |
+| 2018 to 2020, mean | 0.90 |  |
+| 2021 | 2.57 | 1.67 |
+| 2022 | 3.64 | 2.74 |
+| 2023 | 4.68 | 3.78 |
+| 2024 | 5.89 | 4.99 |
+| 2025 | 6.52 | 5.62 |
+| 2026 | 7.38 | 6.48 |
+
+1. Before 2021 the gap was 0.83, 1.32 and 0.55: a mean of 2.70 / 3 = 0.90.
+2. Subtract 0.90 from each later gap: that removes the fixed difference between the groups.
+3. The six results run from 1.67 in 2021 to 6.48 in 2026.
+4. Their mean is 25.28 / 6 = 4.21, the estimate of the last two slides.
+
+> **In plain words.** One estimate hides an effect that grew almost fourfold; a director needs the path too.
+
 #### [day3#did-by-sex] Report the effect for women and men, not only the total
 
 *Responsible use*
@@ -135,7 +156,7 @@ Lab 3.1 · 25 min
 
 Estimate the wage subsidy's effect for the two regions that adopted first against the never-treated regions, by hand and by regression with clustered errors, and plot the years before adoption.
 
-[D3_1_estimate_effect_first.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D3_1_estimate_effect_first.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D3_1_estimate_effect_first.ipynb)
 
 - [ ] Pick the first adopters and the never-treated regions (4 min)
 - [ ] Plot both groups' placement by year (5 min)
@@ -176,6 +197,23 @@ A cohort is the regions that adopted in the same year. A cell after adoption is 
 Figure: Group-time effects averaged by event time, intervals from resampling regions within cohorts; crosses mark the truth.
 
 Event time counts years from adoption: 0 is the adoption year, -1 the year before.
+
+#### [day3#event-time-by-cohort] Each point of the event study averages the cohorts, weighted by their regions
+
+*Lab 3.2, worked*
+
+| Cohort | Regions | Year before adoption | Adoption year |
+| --- | --- | --- | --- |
+| 2021 | 2 | -0.78 | 2.02 |
+| 2022 | 3 | -0.04 | 1.71 |
+| 2023 | 3 | -0.07 | 1.48 |
+| 2024 | 2 | -1.76 | 2.84 |
+| Event study | 10 | -0.54 | 1.93 |
+
+1. Event time -1: (2 × -0.78 + 3 × -0.04 + 3 × -0.07 + 2 × -1.76) / 10 = -0.54.
+2. Without the 2024 cohort: -1.89 / 8 = -0.24. Two regions make most of the dip.
+3. Event time 0: 19.29 / 10 = 1.93; the 2024 cell starts from its dip year.
+4. Event time 5 is the 2021 cohort alone: two regions.
 
 #### [day3#anticipation] Employers waited for the announced subsidy: the 2024 cohort dipped in 2023
 
@@ -230,7 +268,7 @@ Lab 3.2 · 25 min
 
 Estimate group-time effects before and after adoption, draw the event-study plot, read the leads cohort by cohort to find the planted anticipation, and re-estimate allowing for it.
 
-[D3_2_read_event_study.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D3_2_read_event_study.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D3_2_read_event_study.ipynb)
 
 - [ ] Group-time effects before and after adoption (6 min)
 - [ ] The event-study plot by event time (6 min)
@@ -274,6 +312,22 @@ The effect grows by about one point a year after adoption. That growth is what m
 Interval: resample regions within each adoption cohort, so every draw keeps all three never-treated regions: 3.07 to 3.41. Not-yet-treated comparison (stretch): 3.23.
 
 With two or three regions per cohort, that interval is too narrow: the truth sits just outside it.
+
+#### [day3#overall-from-cohorts] The overall 3.26 weights each cohort by its regions and its years since adoption
+
+*Lab 3.3, worked*
+
+| Cohort | Regions | Years | Cells | Effect |
+| --- | --- | --- | --- | --- |
+| 2021 | 2 | 6 | 12 | 3.79 |
+| 2022 | 3 | 5 | 15 | 3.57 |
+| 2023 | 3 | 4 | 12 | 2.98 |
+| 2024 | 2 | 3 | 6 | 1.97 |
+
+1. Each region-year after adoption is one cell: 12 + 15 + 12 + 6 = 45.
+2. Overall: (12 × 3.79 + 15 × 3.57 + 12 × 2.98 + 6 × 1.97) / 45 = 3.26.
+3. The 2021 cohort's six years, with their larger late effects, fill 12 cells; the 2024 cohort fills 6.
+4. So a new region's first year brings about 1.9 points (Lab 3.2), not 3.26.
 
 #### [day3#forbidden-comparisons] Using early adopters as controls erases the late adopters' effect
 
@@ -322,7 +376,7 @@ Lab 3.3 · 25 min
 
 Estimate the wage subsidy rollout with two-way fixed effects and with a group-time estimator, set both against the truth and explain the gap by the already-treated comparisons.
 
-[D3_3_estimate_rollout_two.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D3_3_estimate_rollout_two.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D3_3_estimate_rollout_two.ipynb)
 
 - [ ] Two-way fixed effects with clustered errors (5 min)
 - [ ] The staggered estimator, overall and by cohort (6 min)
@@ -378,6 +432,19 @@ Rank 1 of 13: p = 1/13 = 0.077, the smallest this design can give.
 
 > **In plain words.** A placebo pretends a donor region got the programme and runs the same method on it. The ratio divides the misfit after 2023 by the misfit before.
 
+#### [day3#rank-test-worked] The placebo p-value is a count of regions, so the design sets its floor
+
+*Lab 3.4, worked*
+
+1. Before 2023, synthetic R11 misses the real region by 0.26 points.
+2. After 2023 the ratio is 11.65, so the misfit is about 11.65 × 0.26 = 3.0 points.
+3. The 12 donors get the same test; their ratios run from 0.73 to 2.58.
+4. With no effect, R11's ratio is one draw among 13: any rank is equally likely.
+5. p = 1 / 13 = 0.077. Had R11 ranked third, p = 3 / 13 = 0.23.
+6. Reaching 0.05 needs rank 1 among at least 20 regions.
+
+> **With 13 regions, 0.077 is the strongest result the design allows.**
+
 #### [day3#scm-truth] The gap is 2.89 points; the truth is 2.72, and a false start shows nothing
 
 *Lab 3.4, task 5 and stretch*
@@ -415,7 +482,7 @@ Lab 3.4 · 25 min
 
 Build a synthetic control for region R11, the only region with the graduate apprenticeship, read the gap after 2023, and run a placebo for every donor region.
 
-[D3_4_build_synthetic_control.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D3_4_build_synthetic_control.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D3_4_build_synthetic_control.ipynb)
 
 - [ ] Donor weights from the pre-period (6 min)
 - [ ] Pre-period fit and the gap after 2023 (5 min)

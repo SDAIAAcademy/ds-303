@@ -1,7 +1,7 @@
 ---
 course: "Causal Inference from Observational Data"
 code: "DS-303"
-version: "2027.2.1"
+version: "2027.3.1"
 deck: "day1"
 day: 1
 language: "en"
@@ -135,7 +135,7 @@ Lab 1.1 · 25 min
 
 Rewrite three requests from the agency's director as estimands with population, contrast, outcome, time and summary measure, then check the kind of effect each asks for against the key.
 
-[D1_1_rewrite_three_requests.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D1_1_rewrite_three_requests.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D1_1_rewrite_three_requests.ipynb)
 
 - [ ] Read the three requests and the data inventory (4 min)
 - [ ] Write request R1 as an estimand (6 min)
@@ -204,6 +204,15 @@ A **backdoor path** starts with an arrow into the treatment. It carries associat
 
 The need score blocks 46 paths by itself, as a collider of the covariates that make it up. Adjusting for it alone would open them.
 
+#### [day1#paths-by-hand] Two questions sort any path: where does the first arrow point, and do arrowheads meet?
+
+*Lab 1.2, worked*
+
+1. `trained ← months_unemployed → employed_12m`: the first arrow points into training, so it is a backdoor path. Nothing meets, so it is open. Adjust for months unemployed to block it.
+2. `trained → interviews_6m → employed_12m`: every arrow points forward, so it is causal. Leave it open.
+3. `trained → survey_responded ← employed_12m`: two arrowheads meet at the reply, a collider, so it is blocked. Adjusting for the reply opens it.
+4. `trained ← age → need_score ← education → employed_12m`: a backdoor path, blocked at the need score. The need score is a collider on 46 paths.
+
 #### [day1#graphs-in-code] A graph in code can be tested, not only drawn
 
 *Tools*
@@ -244,7 +253,7 @@ Lab 1.2 · 25 min
 
 Draw the graph for the training track from the evaluation unit's note and compare it with the unit's, list every path between training and employment, label each one causal or backdoor and mark which are open when nothing is adjusted.
 
-[D1_2_draw_graph_training.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D1_2_draw_graph_training.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D1_2_draw_graph_training.ipynb)
 
 - [ ] Draft the training graph from the unit's note and compare it with the unit's (8 min)
 - [ ] List every path between training and employment (3 min)
@@ -352,7 +361,7 @@ Lab 1.3 · 25 min
 
 Write the backdoor test, derive the minimal adjustment sets for three programme questions, and find the seeded collider and bad control with a reason for each exclusion.
 
-[D1_3_derive_adjustment_sets.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D1_3_derive_adjustment_sets.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D1_3_derive_adjustment_sets.ipynb)
 
 - [ ] Write the backdoor test (7 min)
 - [ ] Test five candidate sets for the training question (5 min)
@@ -457,7 +466,7 @@ Lab 1.4 · 25 min
 
 Simulate a confounded programme with a known effect, set naive, adjusted and collider-adjusted estimates against the truth, then make the same three comparisons on the agency's records.
 
-[D1_4_simulate_confounded_data.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D1_4_simulate_confounded_data.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D1_4_simulate_confounded_data.ipynb)
 
 - [ ] Simulate a confounded programme with a known effect (6 min)
 - [ ] Naive and adjusted estimates against the truth (5 min)

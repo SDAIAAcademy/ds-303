@@ -1,7 +1,7 @@
 ---
 course: "Causal Inference from Observational Data"
 code: "DS-303"
-version: "2027.2.1"
+version: "2027.3.1"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ds-303/index.html"
@@ -35,22 +35,22 @@ Slides: https://sdaiaacademy.github.io/ds-303/slides/day1.md
   - Write a causal question as potential outcomes
   - Distinguish the average effect, the effect on the treated and the effect on the untreated
   - Name the five parts of an estimand for a programme request
-  - [Lab 1.1: Three requests as estimands (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D1_1_rewrite_three_requests.ipynb)
+  - [Lab 1.1: Three requests as estimands](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D1_1_rewrite_three_requests.ipynb)
 - **Session 2: Causal graphs**
   - Draw a causal graph from a description of a programme
   - Classify chains, forks and colliders on a path
   - List every path between a treatment and an outcome and say which are open
-  - [Lab 1.2: Every path from training to employment (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D1_2_draw_graph_training.ipynb)
+  - [Lab 1.2: Every path from training to employment](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D1_2_draw_graph_training.ipynb)
 - **Session 3: What to adjust for**
   - Apply the backdoor criterion to a candidate adjustment set
   - Derive the minimal adjustment sets of a graph
   - Justify excluding a collider, a mediator and an instrument
-  - [Lab 1.3: Adjustment sets and two traps (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D1_3_derive_adjustment_sets.ipynb)
+  - [Lab 1.3: Adjustment sets and two traps](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D1_3_derive_adjustment_sets.ipynb)
 - **Session 4: Why naive comparisons fail**
   - Simulate data with a confounder and a known effect
   - Compare naive, adjusted and collider-adjusted estimates with the truth
   - Explain why the naive training comparison has the wrong sign
-  - [Lab 1.4: Naive, adjusted and the truth (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D1_4_simulate_confounded_data.ipynb)
+  - [Lab 1.4: Naive, adjusted and the truth](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D1_4_simulate_confounded_data.ipynb)
 
 ### Day 2: Selection on observables
 
@@ -60,22 +60,22 @@ Slides: https://sdaiaacademy.github.io/ds-303/slides/day2.md
   - Fit a propensity model on the covariates of an adjustment set
   - Read an overlap plot and name the region without overlap
   - Report who lacks overlap by sex and region
-  - [Lab 2.1: Propensity and overlap (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D2_1_fit_propensity_model.ipynb)
+  - [Lab 2.1: Propensity and overlap](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D2_1_fit_propensity_model.ipynb)
 - **Session 2: Matching**
   - Match treated to control units on the logit of the propensity score with a caliper
   - Report balance with standardised mean differences before and after
   - Estimate the effect on the treated and say who went unmatched
-  - [Lab 2.2: A matched estimate and its balance (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D2_2_match_participants_non.ipynb)
+  - [Lab 2.2: A matched estimate and its balance](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D2_2_match_participants_non.ipynb)
 - **Session 3: Weighting**
   - Estimate an average effect with inverse probability weights
   - Check weighted balance and the effective sample size
   - Explain how trimming changes whom the estimate describes
-  - [Lab 2.3: Weights and trimming (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D2_3_estimate_effect_inverse.ipynb)
+  - [Lab 2.3: Weights and trimming](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D2_3_estimate_effect_inverse.ipynb)
 - **Session 4: Combining outcome and treatment models**
   - Fit an outcome model for each arm and predict both potential outcomes
   - Compute the augmented inverse probability weighted estimate and its standard error
   - Rank several estimates of one effect against the truth and explain the order
-  - [Lab 2.4: Augmented weighting and a ranking (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D2_4_estimate_augmented_weighting.ipynb)
+  - [Lab 2.4: Augmented weighting and a ranking](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D2_4_estimate_augmented_weighting.ipynb)
 
 ### Day 3: Panels and timing
 
@@ -85,22 +85,22 @@ Slides: https://sdaiaacademy.github.io/ds-303/slides/day3.md
   - Compute a two-by-two difference-in-differences by hand and by regression
   - State the parallel trends assumption for a regional programme
   - Read pre-period trends as evidence for or against it
-  - [Lab 3.1: First adopters, two by two (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D3_1_estimate_effect_first.ipynb)
+  - [Lab 3.1: First adopters, two by two](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D3_1_estimate_effect_first.ipynb)
 - **Session 2: Event studies**
   - Estimate effects by event time from group-time comparisons
   - Read leads as a check on parallel trends and on anticipation
   - Say what flat leads do and do not prove
-  - [Lab 3.2: Reading the leads (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D3_2_read_event_study.ipynb)
+  - [Lab 3.2: Reading the leads](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D3_2_read_event_study.ipynb)
 - **Session 3: Staggered adoption**
   - Estimate a staggered rollout with two-way fixed effects
   - Estimate it with a group-time estimator and aggregate by cohort and overall
   - Explain the gap between the two by the comparisons each makes
-  - [Lab 3.3: Two-way fixed effects against a staggered estimator (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D3_3_estimate_rollout_two.ipynb)
+  - [Lab 3.3: Two-way fixed effects against a staggered estimator](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D3_3_estimate_rollout_two.ipynb)
 - **Session 4: Synthetic control**
   - Build donor weights that reproduce the treated region before the change
   - Read the gap after the change against the pre-period fit
   - Run in-space placebos and compute a rank-based p-value
-  - [Lab 3.4: A synthetic region R11 and placebos (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D3_4_build_synthetic_control.ipynb)
+  - [Lab 3.4: A synthetic region R11 and placebos](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D3_4_build_synthetic_control.ipynb)
 
 ### Day 4: Thresholds and credibility
 
@@ -110,22 +110,22 @@ Slides: https://sdaiaacademy.github.io/ds-303/slides/day4.md
   - Estimate a sharp discontinuity with local linear regression
   - Estimate a fuzzy discontinuity as an instrument for take-up
   - Explain how the bandwidth changes the estimate and whom it describes
-  - [Lab 4.1: Sharp and fuzzy at 60 (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D4_1_estimate_sharp_fuzzy.ipynb)
+  - [Lab 4.1: Sharp and fuzzy at 60](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D4_1_estimate_sharp_fuzzy.ipynb)
 - **Session 2: Checking a discontinuity**
   - Run a density test for manipulation of the running variable
   - Test covariates and placebo cut-offs for jumps
   - Decide what a failed check means for the estimate
-  - [Lab 4.2: Density, covariates and a donut (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D4_2_run_density_covariate.ipynb)
+  - [Lab 4.2: Density, covariates and a donut](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D4_2_run_density_covariate.ipynb)
 - **Session 3: Sensitivity to hidden confounding**
   - Compute a Rosenbaum bound for a matched estimate
   - Compute a robustness value and bounds from partial R2 for a regression estimate
   - Benchmark a hypothetical confounder against a measured covariate in plain language
-  - [Lab 4.3: How strong a hidden confounder must be (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D4_3_find_confounder_strength.ipynb)
+  - [Lab 4.3: How strong a hidden confounder must be](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D4_3_find_confounder_strength.ipynb)
 - **Session 4: Choosing a design**
   - Choose an identification strategy for a new question against two alternatives
   - Specify a falsification test and run it
   - State the conditions the data rules set for using administrative data
-  - [Lab 4.4: A design memo and the capstone question (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D4_4_draft_design_memo.ipynb)
+  - [Lab 4.4: A design memo and the capstone question](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D4_4_draft_design_memo.ipynb)
 
 ### Capstone: Capstone project presentations
 
@@ -229,4 +229,4 @@ An observational analysis of a supplied question or public dataset, in a public 
 
 SDAIA Academy · Data Science Track · Causal Inference from Observational Data
 
-Course version 2027.2.1 · engine 1.0.4 · built 2026-12-15 · commit 630392d
+Course version 2027.3.1 · engine 1.0.5 · built 2026-12-15 · commit 7eebc0e

@@ -1,7 +1,7 @@
 ---
 course: "Causal Inference from Observational Data"
 code: "DS-303"
-version: "2027.2.1"
+version: "2027.3.1"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -151,7 +151,7 @@ Lab 1.1 · 25 min
 
 Rewrite three requests from the agency's director as estimands with population, contrast, outcome, time and summary measure, then check the kind of effect each asks for against the key.
 
-[D1_1_rewrite_three_requests.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D1_1_rewrite_three_requests.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D1_1_rewrite_three_requests.ipynb)
 
 - [ ] Read the three requests and the data inventory (4 min)
 - [ ] Write request R1 as an estimand (6 min)
@@ -220,6 +220,15 @@ A **backdoor path** starts with an arrow into the treatment. It carries associat
 
 The need score blocks 46 paths by itself, as a collider of the covariates that make it up. Adjusting for it alone would open them.
 
+#### [day1#paths-by-hand] Two questions sort any path: where does the first arrow point, and do arrowheads meet?
+
+*Lab 1.2, worked*
+
+1. `trained ← months_unemployed → employed_12m`: the first arrow points into training, so it is a backdoor path. Nothing meets, so it is open. Adjust for months unemployed to block it.
+2. `trained → interviews_6m → employed_12m`: every arrow points forward, so it is causal. Leave it open.
+3. `trained → survey_responded ← employed_12m`: two arrowheads meet at the reply, a collider, so it is blocked. Adjusting for the reply opens it.
+4. `trained ← age → need_score ← education → employed_12m`: a backdoor path, blocked at the need score. The need score is a collider on 46 paths.
+
 #### [day1#graphs-in-code] A graph in code can be tested, not only drawn
 
 *Tools*
@@ -260,7 +269,7 @@ Lab 1.2 · 25 min
 
 Draw the graph for the training track from the evaluation unit's note and compare it with the unit's, list every path between training and employment, label each one causal or backdoor and mark which are open when nothing is adjusted.
 
-[D1_2_draw_graph_training.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D1_2_draw_graph_training.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D1_2_draw_graph_training.ipynb)
 
 - [ ] Draft the training graph from the unit's note and compare it with the unit's (8 min)
 - [ ] List every path between training and employment (3 min)
@@ -368,7 +377,7 @@ Lab 1.3 · 25 min
 
 Write the backdoor test, derive the minimal adjustment sets for three programme questions, and find the seeded collider and bad control with a reason for each exclusion.
 
-[D1_3_derive_adjustment_sets.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D1_3_derive_adjustment_sets.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D1_3_derive_adjustment_sets.ipynb)
 
 - [ ] Write the backdoor test (7 min)
 - [ ] Test five candidate sets for the training question (5 min)
@@ -473,7 +482,7 @@ Lab 1.4 · 25 min
 
 Simulate a confounded programme with a known effect, set naive, adjusted and collider-adjusted estimates against the truth, then make the same three comparisons on the agency's records.
 
-[D1_4_simulate_confounded_data.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D1_4_simulate_confounded_data.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D1_4_simulate_confounded_data.ipynb)
 
 - [ ] Simulate a confounded programme with a known effect (6 min)
 - [ ] Naive and adjusted estimates against the truth (5 min)
@@ -599,6 +608,22 @@ Figure: From the solution run of Lab 2.1 on the 60,000 seekers.
 
 > **What goes wrong.** An average effect "for the intake" quietly extrapolates to recently employed, better-paid men the training almost never reached.
 
+#### [day2#score-tails-worked] Count the counterparts in each tail before you choose the estimand
+
+*Lab 2.1, worked*
+
+| Score band | Seekers | Trained | Untrained |
+| --- | --- | --- | --- |
+| Below 0.05 | 23,727 | 614 | 23,113 |
+| Above 0.95 | 23 | 20 | 3 |
+
+1. Half the trained score above 0.25; half the untrained below 0.06.
+2. Below 0.05, each trained seeker has about 38 untrained like them: 23,113 / 614.
+3. For the average effect, those 614 stand for all 23,727, each with a weight above 1 / 0.05 = 20.
+4. Above 0.95, 20 trained seekers share 3 controls, so matching must reuse them.
+
+> **The estimand decides which tail hurts.** The effect on the trained needs controls only where the trained are.
+
 #### [day2#ps-model-choices] A propensity model is chosen for balance, not for accuracy
 
 *What goes into the model*
@@ -625,7 +650,7 @@ Lab 2.1 · 25 min
 
 Fit a logistic propensity model for the training track on the Day 1 adjustment set, plot overlap and count by sex and region the job seekers for whom no comparison exists.
 
-[D2_1_fit_propensity_model.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D2_1_fit_propensity_model.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D2_1_fit_propensity_model.ipynb)
 
 - [ ] Choose the covariates from the Day 1 graph (3 min)
 - [ ] Fit the logistic propensity model (6 min)
@@ -691,10 +716,28 @@ Standardised mean difference: difference in means over the pooled standard devia
 *Lab 2.2, tasks 3 and 4*
 
 - **11.7** matched ATT, points
-- **10.4 to 12.9** bootstrap 95% interval
+- **10.1 to 13.4** bootstrap 95% interval
 - **11.0** true ATT
 
 The bootstrap held the propensity model fixed, so the interval is a little too narrow. Matching without replacement (stretch): 6,285 pairs, 11.1 points.
+
+#### [day2#reused-controls-worked] Five controls carry 88 pairs, so a few seekers weigh heavily
+
+*Lab 2.2, worked*
+
+| Control | Months unemployed | Score | Pairs |
+| --- | --- | --- | --- |
+| Woman, R09 | 38 | 0.90 | 22 |
+| Man, R07 | 48 | 0.93 | 21 |
+| Man, R11 | 32 | 0.76 | 16 |
+| Woman, R09 | 45 | 0.77 | 15 |
+| Man, R08 | 48 | 0.84 | 14 |
+
+1. 7,567 pairs use 5,338 controls; 4,165 controls serve one pair each.
+2. So 3,402 pairs share 1,173 controls, about 3 each.
+3. The five above serve 22 + 21 + 16 + 15 + 14 = 88 pairs.
+4. If one of them is unusual, 22 pairs move together. The bootstrap, 10.1 to 13.4, carries that risk.
+5. Without reuse: 6,285 pairs and 11.1 points, but 1,282 trained seekers lose their match.
 
 #### [day2#balance-is-not-proof] Balance on measured covariates says nothing about unmeasured ones
 
@@ -723,7 +766,7 @@ Lab 2.2 · 25 min
 
 Match trained to untrained job seekers on the logit propensity score with a caliper, report a balance table before and after, and set the matched effect on the trained against the truth.
 
-[D2_2_match_participants_non.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D2_2_match_participants_non.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D2_2_match_participants_non.ipynb)
 
 - [ ] Nearest-neighbour matching with a caliper (8 min)
 - [ ] Balance table before and after (6 min)
@@ -768,6 +811,24 @@ Match trained to untrained job seekers on the logit propensity score with a cali
 - **15.1** weighted ATE, points (truth 10.2)
 
 > **What goes wrong.** Poor overlap turns into a handful of enormous weights; balance fails and the estimate follows a few seekers.
+
+#### [day2#weight-spread-worked] Half the trained weigh 4 or less, and a few weigh hundreds
+
+*Lab 2.3, worked*
+
+| Weights of the 7,567 trained | Value |
+| --- | --- |
+| A quarter below | 2.1 |
+| Median | 4.0 |
+| A quarter above | 8.2 |
+| Mean | 9.4 |
+| Largest | 1,993 |
+
+1. A trained seeker's weight is 1 / score: the median, 4.0, means a score of 0.25.
+2. The largest, 1,993, means a score of about 0.0005.
+3. The mean is over twice the median: the tail pulls it up.
+4. Each group's weights should add up to about the intake, 60,000. The untrained reach 60,025; the trained 71,472, 19% too many.
+5. After trimming: largest weight 20, Kish's size 4,189 instead of 370.
 
 #### [day2#trimming] Trimming to 0.05 to 0.95 restores balance and changes the question
 
@@ -823,7 +884,7 @@ Lab 2.3 · 25 min
 
 Estimate the average effect of training with inverse probability weights, check weighted balance and effective sample size, then trim extreme scores and report whom trimming drops by sex and region.
 
-[D2_3_estimate_effect_inverse.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D2_3_estimate_effect_inverse.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D2_3_estimate_effect_inverse.ipynb)
 
 - [ ] Inverse probability weights for the average effect (6 min)
 - [ ] Weighted balance and effective sample size (5 min)
@@ -866,6 +927,19 @@ se = psi.std(ddof=1) / np.sqrt(len(psi))   # 95% interval 6.3 to 12.5
 
 - Outcome model right: the residuals average to zero, whatever the weights
 - Propensity model right: the weighted residuals repair the outcome model's bias
+
+#### [day2#aipw-worked] The correction moves the estimate by half a point; the weights widen the interval
+
+*Lab 2.4, worked*
+
+1. The outcome model alone gives 9.9 points.
+2. AIPW adds the weighted mean of that model's errors: 9.4 - 9.9, about -0.5 points.
+3. The spread of the per-seeker values psi gives the standard error: 1.6 points.
+4. The interval is 9.4 ± 1.96 × 1.6 = 9.4 ± 3.1, so 6.3 to 12.5.
+5. A bootstrap that refits both models gives 6.1 to 11.9, about as wide.
+6. Why so wide: the seeker with a weight of 1,993 brings 1,993 times its error into psi.
+
+> **Before you report AIPW,** look at overlap again: extreme weights sit in its correction.
 
 #### [day2#ranking] Five estimates, each set against the truth of its own estimand
 
@@ -916,7 +990,7 @@ Lab 2.4 · 25 min
 
 Estimate the training effect with augmented inverse probability weighting, break one of its two models on purpose, and rank the naive, regression, matching, weighting and augmented estimates against the truth.
 
-[D2_4_estimate_augmented_weighting.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D2_4_estimate_augmented_weighting.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D2_4_estimate_augmented_weighting.ipynb)
 
 - [ ] Outcome models for each arm (6 min)
 - [ ] The augmented estimate with its standard error (7 min)
@@ -1036,6 +1110,27 @@ This is a two-way fixed-effects regression: one term per region, one per year. T
 
 Gap in placement, first adopters minus never treated, points. Slope before adoption: -0.14 a year. The estimate (4.21) against the truth for these regions (4.10).
 
+#### [day3#did-by-year-worked] The 4.21 averages six yearly gaps, each above the gap before 2021
+
+*Lab 3.1, worked*
+
+| Year | Gap | Gap minus 0.90 |
+| --- | --- | --- |
+| 2018 to 2020, mean | 0.90 |  |
+| 2021 | 2.57 | 1.67 |
+| 2022 | 3.64 | 2.74 |
+| 2023 | 4.68 | 3.78 |
+| 2024 | 5.89 | 4.99 |
+| 2025 | 6.52 | 5.62 |
+| 2026 | 7.38 | 6.48 |
+
+1. Before 2021 the gap was 0.83, 1.32 and 0.55: a mean of 2.70 / 3 = 0.90.
+2. Subtract 0.90 from each later gap: that removes the fixed difference between the groups.
+3. The six results run from 1.67 in 2021 to 6.48 in 2026.
+4. Their mean is 25.28 / 6 = 4.21, the estimate of the last two slides.
+
+> **In plain words.** One estimate hides an effect that grew almost fourfold; a director needs the path too.
+
 #### [day3#did-by-sex] Report the effect for women and men, not only the total
 
 *Responsible use*
@@ -1063,7 +1158,7 @@ Lab 3.1 · 25 min
 
 Estimate the wage subsidy's effect for the two regions that adopted first against the never-treated regions, by hand and by regression with clustered errors, and plot the years before adoption.
 
-[D3_1_estimate_effect_first.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D3_1_estimate_effect_first.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D3_1_estimate_effect_first.ipynb)
 
 - [ ] Pick the first adopters and the never-treated regions (4 min)
 - [ ] Plot both groups' placement by year (5 min)
@@ -1104,6 +1199,23 @@ A cohort is the regions that adopted in the same year. A cell after adoption is 
 Figure: Group-time effects averaged by event time, intervals from resampling regions within cohorts; crosses mark the truth.
 
 Event time counts years from adoption: 0 is the adoption year, -1 the year before.
+
+#### [day3#event-time-by-cohort] Each point of the event study averages the cohorts, weighted by their regions
+
+*Lab 3.2, worked*
+
+| Cohort | Regions | Year before adoption | Adoption year |
+| --- | --- | --- | --- |
+| 2021 | 2 | -0.78 | 2.02 |
+| 2022 | 3 | -0.04 | 1.71 |
+| 2023 | 3 | -0.07 | 1.48 |
+| 2024 | 2 | -1.76 | 2.84 |
+| Event study | 10 | -0.54 | 1.93 |
+
+1. Event time -1: (2 × -0.78 + 3 × -0.04 + 3 × -0.07 + 2 × -1.76) / 10 = -0.54.
+2. Without the 2024 cohort: -1.89 / 8 = -0.24. Two regions make most of the dip.
+3. Event time 0: 19.29 / 10 = 1.93; the 2024 cell starts from its dip year.
+4. Event time 5 is the 2021 cohort alone: two regions.
 
 #### [day3#anticipation] Employers waited for the announced subsidy: the 2024 cohort dipped in 2023
 
@@ -1158,7 +1270,7 @@ Lab 3.2 · 25 min
 
 Estimate group-time effects before and after adoption, draw the event-study plot, read the leads cohort by cohort to find the planted anticipation, and re-estimate allowing for it.
 
-[D3_2_read_event_study.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D3_2_read_event_study.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D3_2_read_event_study.ipynb)
 
 - [ ] Group-time effects before and after adoption (6 min)
 - [ ] The event-study plot by event time (6 min)
@@ -1202,6 +1314,22 @@ The effect grows by about one point a year after adoption. That growth is what m
 Interval: resample regions within each adoption cohort, so every draw keeps all three never-treated regions: 3.07 to 3.41. Not-yet-treated comparison (stretch): 3.23.
 
 With two or three regions per cohort, that interval is too narrow: the truth sits just outside it.
+
+#### [day3#overall-from-cohorts] The overall 3.26 weights each cohort by its regions and its years since adoption
+
+*Lab 3.3, worked*
+
+| Cohort | Regions | Years | Cells | Effect |
+| --- | --- | --- | --- | --- |
+| 2021 | 2 | 6 | 12 | 3.79 |
+| 2022 | 3 | 5 | 15 | 3.57 |
+| 2023 | 3 | 4 | 12 | 2.98 |
+| 2024 | 2 | 3 | 6 | 1.97 |
+
+1. Each region-year after adoption is one cell: 12 + 15 + 12 + 6 = 45.
+2. Overall: (12 × 3.79 + 15 × 3.57 + 12 × 2.98 + 6 × 1.97) / 45 = 3.26.
+3. The 2021 cohort's six years, with their larger late effects, fill 12 cells; the 2024 cohort fills 6.
+4. So a new region's first year brings about 1.9 points (Lab 3.2), not 3.26.
 
 #### [day3#forbidden-comparisons] Using early adopters as controls erases the late adopters' effect
 
@@ -1250,7 +1378,7 @@ Lab 3.3 · 25 min
 
 Estimate the wage subsidy rollout with two-way fixed effects and with a group-time estimator, set both against the truth and explain the gap by the already-treated comparisons.
 
-[D3_3_estimate_rollout_two.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D3_3_estimate_rollout_two.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D3_3_estimate_rollout_two.ipynb)
 
 - [ ] Two-way fixed effects with clustered errors (5 min)
 - [ ] The staggered estimator, overall and by cohort (6 min)
@@ -1306,6 +1434,19 @@ Rank 1 of 13: p = 1/13 = 0.077, the smallest this design can give.
 
 > **In plain words.** A placebo pretends a donor region got the programme and runs the same method on it. The ratio divides the misfit after 2023 by the misfit before.
 
+#### [day3#rank-test-worked] The placebo p-value is a count of regions, so the design sets its floor
+
+*Lab 3.4, worked*
+
+1. Before 2023, synthetic R11 misses the real region by 0.26 points.
+2. After 2023 the ratio is 11.65, so the misfit is about 11.65 × 0.26 = 3.0 points.
+3. The 12 donors get the same test; their ratios run from 0.73 to 2.58.
+4. With no effect, R11's ratio is one draw among 13: any rank is equally likely.
+5. p = 1 / 13 = 0.077. Had R11 ranked third, p = 3 / 13 = 0.23.
+6. Reaching 0.05 needs rank 1 among at least 20 regions.
+
+> **With 13 regions, 0.077 is the strongest result the design allows.**
+
 #### [day3#scm-truth] The gap is 2.89 points; the truth is 2.72, and a false start shows nothing
 
 *Lab 3.4, task 5 and stretch*
@@ -1343,7 +1484,7 @@ Lab 3.4 · 25 min
 
 Build a synthetic control for region R11, the only region with the graduate apprenticeship, read the gap after 2023, and run a placebo for every donor region.
 
-[D3_4_build_synthetic_control.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D3_4_build_synthetic_control.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D3_4_build_synthetic_control.ipynb)
 
 - [ ] Donor weights from the pre-period (6 min)
 - [ ] Pre-period fit and the gap after 2023 (5 min)
@@ -1489,7 +1630,7 @@ Lab 4.1 · 25 min
 
 Plot employment and training against the need score, estimate the sharp effect of the offer and the fuzzy effect of training at the cut-off of 60 with two bandwidths, and set both against the truth.
 
-[D4_1_estimate_sharp_fuzzy.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D4_1_estimate_sharp_fuzzy.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D4_1_estimate_sharp_fuzzy.ipynb)
 
 - [ ] Plot employment and training against the score (5 min)
 - [ ] The sharp estimate at the cut-off (5 min)
@@ -1524,6 +1665,24 @@ Figure: Seekers per half point of the score.
 
 - **276 → 448** seekers in the half point below 60, and the one above
 - **p = 2 × 10⁻⁹** density test: the density jumps at 60
+
+#### [day4#density-worked] The density test puts a number on the step in the histogram
+
+*Lab 4.2, worked*
+
+| Half points from | Seekers |
+| --- | --- |
+| 58.5, 59.0, 59.5 | 299, 298, 276 |
+| 60.0, 60.5, 61.0 | 448, 460, 434 |
+| 61.5, 62.0, 62.5 | 316, 292, 276 |
+
+1. rddensity estimates the density at 60 from each side: 0.0098 below, 0.0172 above.
+2. As counts: 0.0098 × 60,000 = 588 a score point, about 294 a half point, like the bins below.
+3. Above, it is 0.0172 / 0.0098 = 1.76 times as high.
+4. If nobody sorted, the two would meet; the test gives p = 2 × 10⁻⁹.
+5. The stretch counts about 532 extra seekers just above 60.
+
+> **What the test cannot say:** why the scores moved.
 
 #### [day4#covariate-jumps] Seekers just above the line have been unemployed two months longer
 
@@ -1576,7 +1735,7 @@ Lab 4.2 · 25 min
 
 Run the density test and covariate balance tests at the cut-off, try placebo cut-offs, find the planted bunching above 60 and re-estimate without the seekers closest to the line.
 
-[D4_2_run_density_covariate.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D4_2_run_density_covariate.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D4_2_run_density_covariate.ipynb)
 
 - [ ] Histogram of the score around 60 (4 min)
 - [ ] The density test (5 min)
@@ -1619,6 +1778,17 @@ Run the density test and covariate balance tests at the cut-off, try placebo cut
 - Estimate: 8.3 points from 3,315 pairs
 - 916 discordant pairs favour the trained seeker, 641 the control
 - Gamma: how many times one seeker of a pair may have the other's odds of training
+
+#### [day4#rosenbaum-worked] At a gamma of 1.32, hidden bias could give the trained 886 of 1,557 wins
+
+*Lab 4.3, worked*
+
+1. Only discordant pairs count: 916 where only the trained seeker found work, 641 where only the control did.
+2. With no hidden bias, each is a coin toss: expect 1,557 × 0.5 = 778.5, give or take 19.7.
+3. 916 is 7 standard deviations above that: p is below 0.0001.
+4. A gamma of 1.32 may tilt each toss to 1.32 / 2.32 = 0.569 for the trained.
+5. Then expect up to 1,557 × 0.569 = 886, give or take 19.5.
+6. 916 is only 1.5 standard deviations above, and the bound on p is 0.065.
 
 #### [day4#robustness-value] A confounder must explain 6.2% of both training and employment to erase the effect
 
@@ -1683,7 +1853,7 @@ Lab 4.3 · 25 min
 
 Take an earlier analyst's matched estimate made without education, find the confounder strength that erases it with Rosenbaum bounds and with a robustness value, and benchmark it against months unemployed.
 
-[D4_3_find_confounder_strength.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D4_3_find_confounder_strength.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D4_3_find_confounder_strength.ipynb)
 
 - [ ] Re-read the analyst's estimate from the pairs (4 min)
 - [ ] Rosenbaum bounds and the gamma that erases significance (7 min)
@@ -1752,6 +1922,17 @@ Take an earlier analyst's matched estimate made without education, find the conf
 | Synthetic control per region | kept as a check |
 | Triple difference with men | kept as a check |
 
+#### [day4#alternatives-worked] Test every alternative against the inventory with the same three questions
+
+*Lab 4.4, worked*
+
+1. Ask: what does it need, what is granted, and what would change the verdict?
+2. Matching needs person-level records, refused until an agreement is signed. Even then, take-up is not the question: every registered woman was eligible.
+3. Regression discontinuity needs a score and a line; the eligibility rule has neither.
+4. Synthetic control needs a long past and clean donors: 30 months, ten regions. Kept as a check.
+5. Triple difference: men in the same regions, if the stipend missed them. Kept as a check.
+6. The 2024 household survey ends before the stipend: it cannot measure the outcome.
+
 #### [day4#falsification] A false start finds nothing, which is what a credible design must do
 
 *Lab 4.4, task 3*
@@ -1787,7 +1968,7 @@ Lab 4.4 · 25 min
 
 Draft a design memo for the remote-work stipend question with estimand, strategy, key assumption, falsification tests and data rules, run one falsification test on the supplied data and choose the capstone brief.
 
-[D4_4_draft_design_memo.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D4_4_draft_design_memo.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D4_4_draft_design_memo.ipynb)
 
 - [ ] Read the question, the data inventory and the access limits (4 min)
 - [ ] Choose a strategy against two alternatives (6 min)
