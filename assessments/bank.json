@@ -1029,22 +1029,22 @@
     {
       "id": "q-sens-23",
       "type": "single",
-      "prompt": "A regression on 20,000 seekers estimates that a job-fair invitation raised employment within 6 months by 5.0 points (standard error 0.9). The file has no measure of each seeker's own job-search effort. The robustness value is 3.9%. A hidden confounder as strong as prior wage, the strongest measured covariate, could lower the estimate by at most 1.2 points. Which sentence belongs in the sensitivity paragraph?",
+      "prompt": "A regression on 20,000 job seekers estimates that a job-fair invitation raised employment within 6 months by 5.0 percentage points (standard error 0.9). The data has no measure of each seeker's own job-search effort. The robustness value for bringing the estimate to zero is 3.9%. A hidden confounder as strong as prior wage, the strongest measured covariate, would lower the estimate by at most 1.2 points. Which sentence belongs in the sensitivity paragraph?",
       "options": [
-        "A confounder as strong as prior wage would still leave at least 3.8 points of effect",
-        "Hidden bias is at most 3.9% of the 5.0 points, so the effect lies between 4.8 and 5.2",
-        "Job-search effort is missing, so the report can say nothing yet about the size of the effect",
-        "Prior wage is in the model, so no hidden confounder of any kind can lower it by more than 1.2"
+        "If job-search effort is as strong as prior wage, the estimate stays at or above 3.8 points",
+        "Hidden bias could shift the estimate by 3.9% of its 5.0 points, so it stays between 4.8 and 5.2",
+        "Job-search effort is missing, so the report should not state an estimate until effort is measured",
+        "Prior wage is the strongest covariate, so job-search effort lowers the estimate by at most 1.2 points"
       ],
       "correct": [
         0
       ],
-      "explanation": "The benchmark says what a hidden confounder as strong as prior wage would do: lower the estimate by at most 1.2 points, so 5.0 - 1.2 = 3.8 points or more would remain. The robustness value adds how strong a confounder must be to erase the effect: it must explain 3.9% of the remaining variation in both the invitation and employment. The robustness value is not a share of the estimate, so 4.8 to 5.2 is not a bound. A missing variable is the reason to write the paragraph, not to skip it. The 1.2-point bound holds only for confounders up to prior wage's strength; a stronger one could move the estimate further.",
+      "explanation": "The benchmark says what a hidden confounder as strong as prior wage would do: lower the estimate by at most 1.2 points, so the estimate would stay at or above 5.0 - 1.2 = 3.8 points. The robustness value adds how strong a confounder must be to erase the effect: it must explain 3.9% of the remaining variation in both the invitation and employment. It is not a share of the estimate, so 4.8 to 5.2 is not a bound. A missing variable is the reason to write the sensitivity paragraph, not to leave the estimate out. The 1.2-point bound holds only for confounders up to prior wage's strength; nothing in the data says job-search effort is that weak, and a stronger confounder could move the estimate further.",
       "misconceptions": [
         "",
         "Reads the robustness value as a share of the estimate instead of the strength a confounder needs",
-        "Gives up instead of stating how strong a confounder would have to be",
-        "Treats the benchmark as a bound on every possible confounder"
+        "Leaves the estimate out instead of stating how strong a confounder would have to be to change it",
+        "Assumes the missing confounder is no stronger than the strongest measured one, so treats the benchmark as its bound"
       ],
       "lo": [
         "LO6"

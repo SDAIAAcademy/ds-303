@@ -1,5 +1,11 @@
 # Changes
 
+## 2027.3.1 (2026-12-15)
+
+Source: a cold solve of the new sensitivity practice questions.
+
+- Questions: `q-sens-23` rewritten to the exam-style standard. The key says the estimate stays at or above 3.8 points if job-search effort is as strong as prior wage (it said a confounder would "leave at least 3.8 points of effect"). The two wrong options that gave themselves away with absolute words ("say nothing", "no hidden confounder of any kind") now state the real mistakes plainly: leaving the estimate out, and taking the strongest measured covariate as a bound on the missing one. The stem names the robustness value as the one for bringing the estimate to zero; four options of 90 to 101 characters, the key not the longest and still in position A. Two cold solvers chose the key.
+
 ## 2027.3.0 (2026-12-15)
 
 Source: the follow-up to the review of the Data Science experiments courses (pace and LO6 practice).
