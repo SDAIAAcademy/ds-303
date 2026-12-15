@@ -1,7 +1,7 @@
 ---
 course: "Causal Inference from Observational Data"
 code: "DS-303"
-version: "2027.1.0"
+version: "2027.2.1"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -12,11 +12,11 @@ source: "https://sdaiaacademy.github.io/ds-303/"
 
 Turn a programme question into an estimand, decide from a causal graph what to adjust for, and estimate effects where no experiment was run, each with its diagnostic, a sensitivity analysis and the assumptions stated
 
-Participants answer causal questions where no experiment was run. For the Rimal Employment Fund, a fictional agency whose wage subsidy reached regions in different years, they write each question as an estimand, draw a causal graph to decide what to adjust for, and estimate effects with matching and weighting, staggered difference-in-differences, synthetic control and regression discontinuity. The synthetic data carry known true effects, and each analysis ends with a sensitivity analysis and a plain list of assumptions.
+Participants answer causal questions where no experiment was run. For a fictional public employment agency whose wage subsidy reached regions in different years, they write each question as an estimand, draw a causal graph to decide what to adjust for, and estimate effects with matching and weighting, staggered difference-in-differences, synthetic control and regression discontinuity. The synthetic data carry known true effects, and each analysis ends with a sensitivity analysis and a plain list of assumptions.
 
 - **Audience:** Specialists. Analysts and data scientists who have completed the level 200 set or can show equivalent work: an analysis or model they built, validated and can explain.
 - **Prerequisites:** DS-205 Designing and Reading Experiments; DS-301 Regression and Generalised Linear Modelling; Explains why randomisation removes confounding; Setup: a laptop CPU with uv, or Google Colab. Nothing calls or downloads a model. Two hours of pre-work on potential outcomes (labs/P0_prework_potential_outcomes.ipynb) with its entry quiz before Day 1; see labs/README.md.
-- **Case study:** Rimal Employment Fund: Rimal Employment Fund (صندوق رمال للتوظيف) is a fictional public employment agency working in 13 fictional regions, and all of its data are synthetic, generated with a fixed seed and carrying known true effects: 60,000 job seekers of the 2024 and 2025 intakes with a training track offered by a need score cut-off of 60, a nine-year regional panel in which a wage subsidy reached ten regions in four different years with an effect that grows, and a quarterly series in which one region, Ghadir, alone started a graduate apprenticeship. Planted problems (a collider and a bad control among the candidate variables, training that goes to the hardest cases, almost no trained seekers above a prior wage of 15,000 riyals, a growing effect that misleads two-way fixed effects, employers who waited for the announced subsidy, caseworkers who lifted scores over the line, an earlier estimate made without education) are each found by a named lab; participants work as an evaluation analyst answering the director of programme evaluation, with the data governance officer on what the data rules allow.
+- **Case study:** A public employment agency: The case organisation is a fictional public employment agency (جهة عامة للتوظيف) working in 13 fictional regions, and all of its data are synthetic, generated with a fixed seed and carrying known true effects: 60,000 job seekers of the 2024 and 2025 intakes with a training track offered by a need score cut-off of 60, a nine-year regional panel in which a wage subsidy reached ten regions in four different years with an effect that grows, and a quarterly series in which one region, R11, alone started a graduate apprenticeship. Planted problems (a collider and a bad control among the candidate variables, training that goes to the hardest cases, almost no trained seekers above a prior wage of 15,000 riyals, a growing effect that misleads two-way fixed effects, employers who waited for the announced subsidy, caseworkers who lifted scores over the line, an earlier estimate made without education) are each found by a named lab; participants work as an evaluation analyst answering the director of programme evaluation, with the data governance officer on what the data rules allow.
 
 ## Outcomes
 
@@ -58,15 +58,15 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Distinguish the average effect, the effect on the treated and the effect on the untreated
 - Name the five parts of an estimand for a programme request
 
-#### [day1#no-experiment-was-run] The Fund ran three programmes and randomised none of them
+#### [day1#no-experiment-was-run] A public employment agency ran three programmes and randomised none of them
 
 *The case*
 
 - **Training track.** Offered to job seekers with a need score of 60 or more; 7,567 of 60,000 seekers in the 2024 and 2025 intakes took it.
 - **Wage subsidy.** Reached ten of 13 regions in four different years, 2021 to 2024. Three regions still have none.
-- **Graduate apprenticeship.** Started in one region, Ghadir, in the first quarter of 2023. No other region has it.
+- **Graduate apprenticeship.** Started in one region, R11, in the first quarter of 2023. No other region has it.
 
-Rimal Employment Fund is fictional; all data are synthetic with known true effects, so every estimate this week can be set against the truth.
+The agency is the case organisation of the course and is fictional; all data are synthetic with known true effects, so every estimate this week can be set against the truth.
 
 #### [day1#two-outcomes-one-seen] Every job seeker has two outcomes, and we only ever see one
 
@@ -115,7 +115,7 @@ Rimal Employment Fund is fictional; all data are synthetic with known true effec
 | Request | Who it is about | Kind |
 | --- | --- | --- |
 | R1 · Did training raise employment for those who took it? | the trained seekers | ATT |
-| R2 · How much would placement rise if the three regions without the subsidy got it? | Ghadir, Batin, Zahr | ATU |
+| R2 · How much would placement rise if the three regions without the subsidy got it? | regions R11, R12, R13 | ATU |
 | R3 · Does offering training help seekers right at the line of 60? | seekers at a score of 60 | ITT at the cut-off |
 
 Each answer also needs an assumption: no file shows a trained seeker untrained, a subsidy in a region that never had one, or the effect at 55.
@@ -149,7 +149,7 @@ Each answer also needs an assumption: no file shows a trained seeker untrained, 
 
 Lab 1.1 · 25 min
 
-Rewrite three requests from the Fund's director as estimands with population, contrast, outcome, time and summary measure, then check the kind of effect each asks for against the key.
+Rewrite three requests from the agency's director as estimands with population, contrast, outcome, time and summary measure, then check the kind of effect each asks for against the key.
 
 [D1_1_rewrite_three_requests.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D1_1_rewrite_three_requests.ipynb)
 
@@ -179,7 +179,7 @@ Rewrite three requests from the Fund's director as estimands with population, co
 - A missing arrow says "no effect at all", which is the strongest claim on the page
 - The graph comes from knowledge of the programme, not from the data
 
-- **At the Fund.** The evaluation unit drew the training graph from the eligibility rules, caseworker practice and the labour market: 14 variables, 28 arrows (data/dags.json).
+- **At the agency.** The evaluation unit drew the training graph from the eligibility rules, caseworker practice and the labour market: 14 variables, 28 arrows (data/dags.json).
 
 #### [day1#three-junctions] A path is open through chains and forks, and closed at a collider
 
@@ -395,7 +395,7 @@ Write the backdoor test, derive the minimal adjustment sets for three programme 
 - No arrow into treatment means no backdoor path
 - The naive difference then estimates the average effect
 
-- **This course.** No coin was tossed at the Fund. Every method this week replaces the coin with an assumption you must state and test.
+- **This course.** No coin was tossed at the agency. Every method this week replaces the coin with an assumption you must state and test.
 
 #### [day1#world-you-wrote] A world you wrote is the only place where the truth is known
 
@@ -422,9 +422,9 @@ Simulation before analysis: if a method cannot recover an effect you planted, it
 
 > **What goes wrong.** Adjusting for x does not protect you: the collider adds its own bias on top of a correct adjustment.
 
-#### [day1#records-four-estimates] On the Fund's records the naive comparison says training hurt
+#### [day1#records-four-estimates] On the agency's records the naive comparison says training hurt
 
-*Lab 1.4, the Fund's 60,000 records, true ATE 10.2 points*
+*Lab 1.4, the agency's 60,000 records, true ATE 10.2 points*
 
 | Estimate (linear probability model) | Effect | Bias |
 | --- | --- | --- |
@@ -471,14 +471,14 @@ Both traits lower the chance of a job with or without training, so the untrained
 
 Lab 1.4 · 25 min
 
-Simulate a confounded programme with a known effect, set naive, adjusted and collider-adjusted estimates against the truth, then make the same three comparisons on the Fund's records.
+Simulate a confounded programme with a known effect, set naive, adjusted and collider-adjusted estimates against the truth, then make the same three comparisons on the agency's records.
 
 [D1_4_simulate_confounded_data.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D1_4_simulate_confounded_data.ipynb)
 
 - [ ] Simulate a confounded programme with a known effect (6 min)
 - [ ] Naive and adjusted estimates against the truth (5 min)
 - [ ] Add a collider and adjust for it (5 min)
-- [ ] The same comparisons on the Rimal records (6 min)
+- [ ] The same comparisons on the agency's records (6 min)
 - [ ] One table of biases (3 min)
 - [ ] ✱ Stretch: Repeat the simulation 200 times and plot the spread of each estimate
 
@@ -547,7 +547,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - **Consistency**: "trained" means the same programme for everyone
 - The first cannot be tested; the second can, and is today's first check
 
-- **At the Fund.** Day 1's graph says the six covariates of set B are enough. Day 4 asks what happens if the graph missed something.
+- **At the agency.** Day 1's graph says the six covariates of set B are enough. Day 4 asks what happens if the graph missed something.
 
 #### [day2#propensity-score] One number, the chance of training given the covariates, balances them all
 
@@ -595,7 +595,7 @@ Figure: From the solution run of Lab 2.1 on the 60,000 seekers.
 
 - 23,727 below 0.05, of whom 614 trained; 23 above 0.95
 - Above 15,000 riyals of prior wage: 2,716 seekers, 27 trained
-- By region from 35.7% (Rawdah) to 44.3% (Batin)
+- By region from 35.7% (R07) to 44.3% (R12)
 
 > **What goes wrong.** An average effect "for the intake" quietly extrapolates to recently employed, better-paid men the training almost never reached.
 
@@ -789,8 +789,8 @@ Match trained to untrained job seekers on the logit propensity score with a cali
 | --- | --- |
 | Men dropped | 45.0% |
 | Women dropped | 32.9% |
-| Batin dropped | 44.3% |
-| Rawdah dropped | 35.7% |
+| Region R12 dropped | 44.3% |
+| Region R07 dropped | 35.7% |
 
 Women are 37% of the dropped and 50% of the kept. The trimmed effect describes a poorer, longer-unemployed and more female population than the intake.
 
@@ -937,7 +937,7 @@ Estimate the training effect with augmented inverse probability weighting, break
 
 *Next*
 
-Tomorrow the question moves from seekers to regions: the wage subsidy that reached ten regions in four years, and the apprenticeship that only Ghadir has. Finish any lab at home.
+Tomorrow the question moves from seekers to regions: the wage subsidy that reached ten regions in four years, and the apprenticeship that only region R11 has. Finish any lab at home.
 
 ## Day 3: Panels and timing
 
@@ -987,13 +987,15 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 | Mean placement, % | 2018 to 2020 | 2021 to 2026 | Change |
 | --- | --- | --- | --- |
-| First adopters (Hadba, Sidr) | 34.32 | 42.90 | 8.58 |
-| Never treated (Ghadir, Batin, Zahr) | 33.42 | 37.79 | 4.37 |
+| First adopters (R01, R02) | 34.32 | 42.90 | 8.58 |
+| Never treated (R11, R12, R13) | 33.42 | 37.79 | 4.37 |
 | Difference | 0.90 | 5.11 | 4.21 |
 
 - The first adopters placed more already before 2021
 - Both groups rose after 2020: the national recovery
-- The difference of the changes is the estimate: 4.21 points
+- The difference of the changes is the estimate: 4.21 percentage points
+
+> **In plain words.** Subtract each group's before from its after, then subtract the two changes. Fixed gaps and shared shocks cancel.
 
 #### [day3#parallel-trends] Parallel trends: without the subsidy, both groups would have changed alike
 
@@ -1014,6 +1016,8 @@ fit = smf.ols("placement_rate ~ treated:post + C(region) + C(year)", d) \
          .fit(cov_type="cluster", cov_kwds={"groups": d["region"]})
 fit.params["treated:post"]   # 4.21, clustered standard error 0.12
 ```
+
+This is a two-way fixed-effects regression: one term per region, one per year. The term treated:post is 1 for a first adopter from 2021 on.
 
 > **What goes wrong.** Five regions are five clusters. The usual clustered standard error is unreliable with so few; report it with that caveat, or use a wild cluster bootstrap or randomisation inference.
 
@@ -1091,11 +1095,15 @@ Estimate the wage subsidy's effect for the two regions that adopted first agains
 
 Before adoption each cell compares a year with the one before it (a lead); after, with the year before adoption. Callaway and Sant'Anna (2021) build their estimator from these cells.
 
+A cohort is the regions that adopted in the same year. A cell after adoption is a lag.
+
 #### [day3#event-study-plot] The event study: flat before adoption, except the year just before
 
 *Lab 3.2, task 2*
 
-Figure: Group-time effects averaged by event time, intervals from resampling regions; crosses mark the truth.
+Figure: Group-time effects averaged by event time, intervals from resampling regions within cohorts; crosses mark the truth.
+
+Event time counts years from adoption: 0 is the adoption year, -1 the year before.
 
 #### [day3#anticipation] Employers waited for the announced subsidy: the 2024 cohort dipped in 2023
 
@@ -1111,6 +1119,8 @@ Figure: Group-time effects averaged by event time, intervals from resampling reg
 | None | 3.73 |
 | One year | 3.26 |
 | Truth | 3.45 |
+
+> **In plain words.** Anticipation means people react to an expected policy before it starts.
 
 #### [day3#leads-limits] Flat leads support parallel trends; they never prove them
 
@@ -1128,6 +1138,8 @@ Methods exist that bound how far post-period trends may depart from the pre-peri
 - Each coefficient mixes effects of other cohorts and other event times
 - With effects that grow, the leads can look non-zero, or flat, for the wrong reason
 - Build the event study from group-time effects (as in the lab) or an interacted regression (Sun and Abraham 2021)
+
+> **Term.** Staggered adoption: regions start the treatment in different years, here from 2021 to 2024.
 
 #### [day3#check-leads] What should you do about this lead?
 
@@ -1171,11 +1183,11 @@ Estimate group-time effects before and after adoption, draw the event-study plot
 
 | Cohort | Regions | Years under the subsidy by 2026 |
 | --- | --- | --- |
-| 2021 | Hadba, Sidr | 6 |
-| 2022 | Nafal, Ghurab, Jurf | 5 |
-| 2023 | Thamad, Rawdah, Khabt | 4 |
-| 2024 | Sahm, Ufuq | 3 |
-| never | Ghadir, Batin, Zahr | 0 |
+| 2021 | R01, R02 | 6 |
+| 2022 | R03, R04, R05 | 5 |
+| 2023 | R06, R07, R08 | 4 |
+| 2024 | R09, R10 | 3 |
+| never | R11, R12, R13 | 0 |
 
 The effect grows by about one point a year after adoption. That growth is what misleads the usual regression.
 
@@ -1187,7 +1199,9 @@ The effect grows by about one point a year after adoption. That growth is what m
 - **3.26** group-time, one year of anticipation
 - **3.45** truth
 
-Group-time interval from resampling regions: 2.57 to 3.59. Not-yet-treated comparison (stretch): 3.23.
+Interval: resample regions within each adoption cohort, so every draw keeps all three never-treated regions: 3.07 to 3.41. Not-yet-treated comparison (stretch): 3.23.
+
+With two or three regions per cohort, that interval is too narrow: the truth sits just outside it.
 
 #### [day3#forbidden-comparisons] Using early adopters as controls erases the late adopters' effect
 
@@ -1200,6 +1214,8 @@ Group-time interval from resampling regions: 2.57 to 3.59. Not-yet-treated compa
 | Truth for the 2023 cohort | 3.08 |
 
 Over the years compared, the 2021 cohort's own effect kept growing by about a point a year. As a control, that growth is subtracted from the 2023 cohort.
+
+> **Term.** A forbidden comparison uses an already-treated region as the control. The estimators on the next slide avoid it.
 
 #### [day3#staggered-tools] Several estimators avoid the forbidden comparisons
 
@@ -1259,30 +1275,36 @@ Estimate the wage subsidy rollout with two-way fixed effects and with a group-ti
 
 1. **1 · Donors** the 12 regions without the apprenticeship
 2. **2 · Weights** non-negative, adding to 1, fitted on 20 quarters before 2023
-3. **3 · Gap** Ghadir minus its synthetic after 2023
+3. **3 · Gap** R11 minus its synthetic after 2023
 4. **4 · Placebos** the same for every donor
+
+The donor pool is the untreated regions the mix may use. It must exclude regions with a similar programme or a shock of their own.
 
 > **Takeaway.** No extrapolation: the synthetic region is inside the range of real ones (Abadie, Diamond and Hainmueller 2010).
 
-#### [day3#synthetic-fit] Synthetic Ghadir tracks the real one within 0.26 points for five years
+#### [day3#synthetic-fit] Synthetic R11 tracks the real region within 0.26 points for five years
 
 *Lab 3.4, tasks 1 and 2*
 
-Figure: Weights: Rawdah 0.29, Batin 0.26, Zahr 0.19, Ufuq 0.10, others below 0.08. Mean gap after 2023: 2.89 points.
+Figure: Weights: R07 0.29, R12 0.26, R13 0.19, R10 0.10, others below 0.08. Mean gap after 2023: 2.89 points.
 
-#### [day3#placebos] Ghadir's post-to-pre error ratio is four times the next region's
+Pre-period fit is how closely the synthetic tracks the real region before 2023. A close fit makes the later gap believable.
+
+#### [day3#placebos] Region R11's post-to-pre error ratio is four times the next region's
 
 *Lab 3.4, tasks 3 and 4*
 
 | Item | Value |
 | --- | --- |
-| Ghadir | 11.65 |
-| Ufuq | 2.58 |
-| Nafal | 2.07 |
-| Hadba | 1.99 |
-| Zahr (lowest) | 0.73 |
+| R11 | 11.65 |
+| R10 | 2.58 |
+| R03 | 2.07 |
+| R01 | 1.99 |
+| R13 (lowest) | 0.73 |
 
 Rank 1 of 13: p = 1/13 = 0.077, the smallest this design can give.
+
+> **In plain words.** A placebo pretends a donor region got the programme and runs the same method on it. The ratio divides the misfit after 2023 by the misfit before.
 
 #### [day3#scm-truth] The gap is 2.89 points; the truth is 2.72, and a false start shows nothing
 
@@ -1308,18 +1330,18 @@ The in-time placebo fits on 2018 to 2020 only and pretends the programme began i
 
 *Checkpoint*
 
-**Question:** Ghadir's post-to-pre error ratio is the largest of the 13 regions. What can the report claim?
+**Question:** Region R11's post-to-pre error ratio is the largest of the 13 regions. What can the report claim?
 
 - A. The effect is significant at the 1% level
 - B. If the programme had no effect, a ratio this extreme would arise for 1 region in 13, so p is about 0.077
 - C. The effect is 11.65 points
 - D. Graduate employment trends were parallel in all regions
 
-#### [day3#lab-3-4] Synthetic Ghadir and placebos
+#### [day3#lab-3-4] A synthetic region R11 and placebos
 
 Lab 3.4 · 25 min
 
-Build a synthetic control for Ghadir, the only region with the graduate apprenticeship, read the gap after 2023, and run a placebo for every donor region.
+Build a synthetic control for region R11, the only region with the graduate apprenticeship, read the gap after 2023, and run a placebo for every donor region.
 
 [D3_4_build_synthetic_control.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D3_4_build_synthetic_control.ipynb)
 
@@ -1390,7 +1412,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *Regression discontinuity*
 
-- The Fund offers the training track at a need score of **60 or more**
+- A public employment agency (the case organisation) offers the training track at a need score of **60 or more**
 - Just either side of the line, seekers are alike on average, measured or not
 - A jump in employment at the line is the effect of the offer, for seekers at the line
 - The assumption: nothing else changes at 60, and nobody chose their side
@@ -1590,11 +1612,12 @@ Run the density test and covariate balance tests at the cut-off, try placebo cut
 | Gamma | Largest p-value |
 | --- | --- |
 | 1.0 (no hidden bias) | below 0.0001 |
-| 1.2 | 0.0007 |
-| 1.3 | 0.055 |
+| 1.2 | 0.0004 |
+| 1.3 | 0.035 |
+| 1.32 | 0.065 |
 
-- Estimate: 8.2 points from 3,315 pairs
-- 929 discordant pairs favour the trained seeker, 658 the control
+- Estimate: 8.3 points from 3,315 pairs
+- 916 discordant pairs favour the trained seeker, 641 the control
 - Gamma: how many times one seeker of a pair may have the other's odds of training
 
 #### [day4#robustness-value] A confounder must explain 6.2% of both training and employment to erase the effect
@@ -1630,7 +1653,7 @@ The truth for trained seekers of the 2025 intake is 11.0 points. The worry was r
 
 *Lab 4.3, task 5*
 
-- "The analyst's matched estimate is 8.2 percentage points. It would stop being statistically significant if an unmeasured trait could give one seeker of a pair 1.3 times the other's odds of being trained. In the regression version, a confounder would have to explain 6% of the remaining variation in both training and employment to bring the effect to zero; a hidden confounder as strong as months unemployed could move it by at most 9.3 points."
+- "The analyst's matched estimate is 8.3 percentage points. It would stop being statistically significant if an unmeasured trait could give one seeker of a pair 1.32 times the other's odds of being trained. In the regression version, a confounder would have to explain 6% of the remaining variation in both training and employment to bring the effect to zero; a hidden confounder as strong as months unemployed could move it by at most 9.3 points."
 
 #### [day4#sensitivity-tools] Pick the sensitivity analysis that matches the estimator
 
@@ -1647,11 +1670,11 @@ The truth for trained seekers of the 2025 intake is 11.0 points. The worry was r
 
 *Checkpoint*
 
-**Question:** A matched estimate of 8.2 points loses significance at a Rosenbaum gamma of 1.3. Which sentence is right?
+**Question:** A matched estimate of 8.3 points loses significance at a Rosenbaum gamma of about 1.3. Which sentence is right?
 
 - A. A hidden trait giving one seeker of a pair 1.3 times the other's odds of training would be enough to make the finding inconclusive
 - B. Hidden bias raised the odds of training by 30%
-- C. The corrected effect is 8.2 / 1.3, about 6.3 points
+- C. The corrected effect is 8.3 / 1.3, about 6.4 points
 - D. The estimate is wrong and should not be reported
 
 #### [day4#lab-4-3] How strong a hidden confounder must be
@@ -1736,7 +1759,7 @@ Take an earlier analyst's matched estimate made without education, find the conf
 - **-0.02** points: placebo start in July 2024, pre-stipend months only (SE 0.12)
 - **-0.19** points: men in the same regions, real start (SE 0.06)
 
-The placebo date supports parallel trends before the stipend. Men, who received nothing, move slightly with the stipend regions: a small regional shock the triple difference would absorb.
+The placebo date supports parallel trends before the stipend. Men, who received nothing, show -0.19 with an interval that excludes zero, yet the generator planted no shock: with three stipend regions, an error of 0.06 is too small.
 
 #### [day4#capstone-briefs] Choose your capstone brief today
 
@@ -1896,7 +1919,7 @@ Rerun your analysis from a clean clone, rehearse once, open your repository on t
 
 - **Follow-up task:** write a design memo for one causal question from your own work, with its data rules, and review it with your manager (`labs/followup/README.md`).
 - **Your analysis stays yours:** keep it rerunnable and add the strategy you named as the next check.
-- **When effects differ by person:** DS-402 Causal Machine Learning and Policy Evaluation.
+- **When effects differ by group, spill over or fade:** DS-406 Measuring the Impact of Data and AI Programmes.
 
 #### [capstone#thanks] Thank you
 

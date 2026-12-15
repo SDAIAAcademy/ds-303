@@ -1,7 +1,7 @@
 ---
 course: "Causal Inference from Observational Data"
 code: "DS-303"
-version: "2027.1.0"
+version: "2027.2.1"
 deck: "capstone"
 day: 5
 language: "en"
@@ -120,7 +120,7 @@ Rerun your analysis from a clean clone, rehearse once, open your repository on t
 
 - **Follow-up task:** write a design memo for one causal question from your own work, with its data rules, and review it with your manager (`labs/followup/README.md`).
 - **Your analysis stays yours:** keep it rerunnable and add the strategy you named as the next check.
-- **When effects differ by person:** DS-402 Causal Machine Learning and Policy Evaluation.
+- **When effects differ by group, spill over or fade:** DS-406 Measuring the Impact of Data and AI Programmes.
 
 #### [capstone#thanks] Thank you
 

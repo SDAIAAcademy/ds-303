@@ -1,7 +1,7 @@
 ---
 course: "Causal Inference from Observational Data"
 code: "DS-303"
-version: "2027.1.0"
+version: "2027.2.1"
 deck: "day2"
 day: 2
 language: "en"
@@ -62,7 +62,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - **Consistency**: "trained" means the same programme for everyone
 - The first cannot be tested; the second can, and is today's first check
 
-- **At the Fund.** Day 1's graph says the six covariates of set B are enough. Day 4 asks what happens if the graph missed something.
+- **At the agency.** Day 1's graph says the six covariates of set B are enough. Day 4 asks what happens if the graph missed something.
 
 #### [day2#propensity-score] One number, the chance of training given the covariates, balances them all
 
@@ -110,7 +110,7 @@ Figure: From the solution run of Lab 2.1 on the 60,000 seekers.
 
 - 23,727 below 0.05, of whom 614 trained; 23 above 0.95
 - Above 15,000 riyals of prior wage: 2,716 seekers, 27 trained
-- By region from 35.7% (Rawdah) to 44.3% (Batin)
+- By region from 35.7% (R07) to 44.3% (R12)
 
 > **What goes wrong.** An average effect "for the intake" quietly extrapolates to recently employed, better-paid men the training almost never reached.
 
@@ -304,8 +304,8 @@ Match trained to untrained job seekers on the logit propensity score with a cali
 | --- | --- |
 | Men dropped | 45.0% |
 | Women dropped | 32.9% |
-| Batin dropped | 44.3% |
-| Rawdah dropped | 35.7% |
+| Region R12 dropped | 44.3% |
+| Region R07 dropped | 35.7% |
 
 Women are 37% of the dropped and 50% of the kept. The trimmed effect describes a poorer, longer-unemployed and more female population than the intake.
 
@@ -452,4 +452,4 @@ Estimate the training effect with augmented inverse probability weighting, break
 
 *Next*
 
-Tomorrow the question moves from seekers to regions: the wage subsidy that reached ten regions in four years, and the apprenticeship that only Ghadir has. Finish any lab at home.
+Tomorrow the question moves from seekers to regions: the wage subsidy that reached ten regions in four years, and the apprenticeship that only region R11 has. Finish any lab at home.

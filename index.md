@@ -1,7 +1,7 @@
 ---
 course: "Causal Inference from Observational Data"
 code: "DS-303"
-version: "2027.1.0"
+version: "2027.2.1"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ds-303/index.html"
@@ -15,7 +15,7 @@ Data Science Track · 4 teaching days + capstone day · 26 hours · Level 300
 
 Turn a programme question into an estimand, decide from a causal graph what to adjust for, and estimate effects where no experiment was run, each with its diagnostic, a sensitivity analysis and the assumptions stated
 
-Participants answer causal questions where no experiment was run. For the Rimal Employment Fund, a fictional agency whose wage subsidy reached regions in different years, they write each question as an estimand, draw a causal graph to decide what to adjust for, and estimate effects with matching and weighting, staggered difference-in-differences, synthetic control and regression discontinuity. The synthetic data carry known true effects, and each analysis ends with a sensitivity analysis and a plain list of assumptions.
+Participants answer causal questions where no experiment was run. For a fictional public employment agency whose wage subsidy reached regions in different years, they write each question as an estimand, draw a causal graph to decide what to adjust for, and estimate effects with matching and weighting, staggered difference-in-differences, synthetic control and regression discontinuity. The synthetic data carry known true effects, and each analysis ends with a sensitivity analysis and a plain list of assumptions.
 
 **Who it is for:** Specialists. Analysts and data scientists who have completed the level 200 set or can show equivalent work: an analysis or model they built, validated and can explain.
 
@@ -23,7 +23,7 @@ Participants answer causal questions where no experiment was run. For the Rimal 
 
 ## The case study
 
-**Rimal Employment Fund.** Rimal Employment Fund (صندوق رمال للتوظيف) is a fictional public employment agency working in 13 fictional regions, and all of its data are synthetic, generated with a fixed seed and carrying known true effects: 60,000 job seekers of the 2024 and 2025 intakes with a training track offered by a need score cut-off of 60, a nine-year regional panel in which a wage subsidy reached ten regions in four different years with an effect that grows, and a quarterly series in which one region, Ghadir, alone started a graduate apprenticeship. Planted problems (a collider and a bad control among the candidate variables, training that goes to the hardest cases, almost no trained seekers above a prior wage of 15,000 riyals, a growing effect that misleads two-way fixed effects, employers who waited for the announced subsidy, caseworkers who lifted scores over the line, an earlier estimate made without education) are each found by a named lab; participants work as an evaluation analyst answering the director of programme evaluation, with the data governance officer on what the data rules allow.
+**A public employment agency.** The case organisation is a fictional public employment agency (جهة عامة للتوظيف) working in 13 fictional regions, and all of its data are synthetic, generated with a fixed seed and carrying known true effects: 60,000 job seekers of the 2024 and 2025 intakes with a training track offered by a need score cut-off of 60, a nine-year regional panel in which a wage subsidy reached ten regions in four different years with an effect that grows, and a quarterly series in which one region, R11, alone started a graduate apprenticeship. Planted problems (a collider and a bad control among the candidate variables, training that goes to the hardest cases, almost no trained seekers above a prior wage of 15,000 riyals, a growing effect that misleads two-way fixed effects, employers who waited for the announced subsidy, caseworkers who lifted scores over the line, an earlier estimate made without education) are each found by a named lab; participants work as an evaluation analyst answering the director of programme evaluation, with the data governance officer on what the data rules allow.
 
 ## The course
 
@@ -100,7 +100,7 @@ Slides: https://sdaiaacademy.github.io/ds-303/slides/day3.md
   - Build donor weights that reproduce the treated region before the change
   - Read the gap after the change against the pre-period fit
   - Run in-space placebos and compute a rank-based p-value
-  - [Lab 3.4: Synthetic Ghadir and placebos (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D3_4_build_synthetic_control.ipynb)
+  - [Lab 3.4: A synthetic region R11 and placebos (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D3_4_build_synthetic_control.ipynb)
 
 ### Day 4: Thresholds and credibility
 
@@ -229,4 +229,4 @@ An observational analysis of a supplied question or public dataset, in a public 
 
 SDAIA Academy · Data Science Track · Causal Inference from Observational Data
 
-Course version 2027.1.0 · engine 1.0.4 · built 2026-12-14 · commit 912ca47
+Course version 2027.2.1 · engine 1.0.4 · built 2026-12-15 · commit 630392d

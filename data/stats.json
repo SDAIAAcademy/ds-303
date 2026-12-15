@@ -2,16 +2,16 @@
   "v": 1,
   "engine": "1.0.4",
   "build": {
-    "at": "2026-12-14T18:28:13Z",
-    "version": "2027.1.0",
-    "commit": "912ca47"
+    "at": "2026-12-15T12:00:59Z",
+    "version": "2027.2.1",
+    "commit": "630392d"
   },
   "lang": "en",
   "dir": "ltr",
   "totals": {
     "decks": 5,
     "slides": 167,
-    "words": 11202,
+    "words": 11478,
     "notes": 146,
     "notes_ratio": 0.87,
     "activities": 19,
@@ -20,7 +20,7 @@
     "components": {
       "cards": 65,
       "pills": 0,
-      "callouts": 35,
+      "callouts": 40,
       "tables": 31,
       "code": 9,
       "tokens": 0,
@@ -53,7 +53,7 @@
       "label": "Day 1",
       "title": "Questions, estimands and graphs",
       "slides": 40,
-      "words": 2863,
+      "words": 2873,
       "notes": 35,
       "notes_ratio": 0.88,
       "activities": 4,
@@ -93,7 +93,7 @@
           "label": "Session 1",
           "title": "From a question to an estimand",
           "slides": 9,
-          "words": 743,
+          "words": 753,
           "notes": 8,
           "notes_ratio": 0.89,
           "activities": 1,
@@ -260,7 +260,7 @@
       "label": "Day 2",
       "title": "Selection on observables",
       "slides": 38,
-      "words": 2578,
+      "words": 2581,
       "notes": 33,
       "notes_ratio": 0.87,
       "activities": 5,
@@ -382,7 +382,7 @@
           "label": "Session 3",
           "title": "Weighting",
           "slides": 8,
-          "words": 539,
+          "words": 541,
           "notes": 7,
           "notes_ratio": 0.88,
           "activities": 1,
@@ -423,7 +423,7 @@
           "label": "Session 4",
           "title": "Combining outcome and treatment models",
           "slides": 10,
-          "words": 658,
+          "words": 659,
           "notes": 9,
           "notes_ratio": 0.9,
           "activities": 1,
@@ -467,7 +467,7 @@
       "label": "Day 3",
       "title": "Panels and timing",
       "slides": 37,
-      "words": 2422,
+      "words": 2661,
       "notes": 32,
       "notes_ratio": 0.86,
       "activities": 5,
@@ -476,7 +476,7 @@
       "components": {
         "cards": 12,
         "pills": 0,
-        "callouts": 7,
+        "callouts": 12,
         "tables": 5,
         "code": 1,
         "tokens": 0,
@@ -507,7 +507,7 @@
           "label": "Session 1",
           "title": "Difference-in-differences",
           "slides": 8,
-          "words": 537,
+          "words": 584,
           "notes": 7,
           "notes_ratio": 0.88,
           "activities": 1,
@@ -516,7 +516,7 @@
           "components": {
             "cards": 2,
             "pills": 0,
-            "callouts": 2,
+            "callouts": 3,
             "tables": 1,
             "code": 1,
             "tokens": 0,
@@ -548,7 +548,7 @@
           "label": "Session 2",
           "title": "Event studies",
           "slides": 8,
-          "words": 547,
+          "words": 611,
           "notes": 7,
           "notes_ratio": 0.88,
           "activities": 1,
@@ -557,7 +557,7 @@
           "components": {
             "cards": 2,
             "pills": 0,
-            "callouts": 1,
+            "callouts": 3,
             "tables": 2,
             "code": 0,
             "tokens": 0,
@@ -589,7 +589,7 @@
           "label": "Session 3",
           "title": "Staggered adoption",
           "slides": 8,
-          "words": 515,
+          "words": 562,
           "notes": 7,
           "notes_ratio": 0.88,
           "activities": 1,
@@ -598,7 +598,7 @@
           "components": {
             "cards": 4,
             "pills": 0,
-            "callouts": 1,
+            "callouts": 2,
             "tables": 2,
             "code": 0,
             "tokens": 0,
@@ -630,7 +630,7 @@
           "label": "Session 4",
           "title": "Synthetic control",
           "slides": 10,
-          "words": 599,
+          "words": 680,
           "notes": 9,
           "notes_ratio": 0.9,
           "activities": 1,
@@ -639,7 +639,7 @@
           "components": {
             "cards": 4,
             "pills": 0,
-            "callouts": 2,
+            "callouts": 3,
             "tables": 0,
             "code": 0,
             "tokens": 0,
@@ -674,7 +674,7 @@
       "label": "Day 4",
       "title": "Thresholds and credibility",
       "slides": 40,
-      "words": 2799,
+      "words": 2817,
       "notes": 35,
       "notes_ratio": 0.88,
       "activities": 5,
@@ -714,7 +714,7 @@
           "label": "Session 1",
           "title": "Regression discontinuity",
           "slides": 9,
-          "words": 632,
+          "words": 637,
           "notes": 8,
           "notes_ratio": 0.89,
           "activities": 1,
@@ -796,7 +796,7 @@
           "label": "Session 3",
           "title": "Sensitivity to hidden confounding",
           "slides": 9,
-          "words": 679,
+          "words": 682,
           "notes": 8,
           "notes_ratio": 0.89,
           "activities": 1,
@@ -837,7 +837,7 @@
           "label": "Session 4",
           "title": "Choosing a design",
           "slides": 11,
-          "words": 751,
+          "words": 761,
           "notes": 10,
           "notes_ratio": 0.91,
           "activities": 1,
@@ -881,7 +881,7 @@
       "label": "Capstone",
       "title": "Capstone project presentations",
       "slides": 12,
-      "words": 540,
+      "words": 546,
       "notes": 11,
       "notes_ratio": 0.92,
       "activities": 0,
@@ -965,9 +965,11 @@
       ],
       "questions": [
         "q-graph-01",
-        "q-adjust-01",
-        "q-adjust-02",
-        "q-naive-01"
+        "q-naive-01",
+        "q-graph-21",
+        "q-adjust-21",
+        "q-adjust-22",
+        "q-naive-21"
       ],
       "covered": true
     },
@@ -1024,10 +1026,13 @@
       ],
       "questions": [
         "q-propensity-01",
-        "q-overlap-01",
         "q-matching-01",
         "q-weighting-01",
-        "q-aipw-01"
+        "q-aipw-01",
+        "q-propensity-21",
+        "q-match-21",
+        "q-weight-21",
+        "q-aipw-21"
       ],
       "covered": true
     },
@@ -1073,10 +1078,11 @@
         "3.3"
       ],
       "questions": [
-        "q-did-01",
         "q-did-02",
-        "q-event-01",
-        "q-staggered-01"
+        "q-did-21",
+        "q-did-22",
+        "q-event-21",
+        "q-stagger-21"
       ],
       "covered": true
     },
@@ -1123,9 +1129,10 @@
       "questions": [
         "q-scm-01",
         "q-scm-02",
-        "q-rd-01",
-        "q-rd-02",
-        "q-rd-03"
+        "q-synth-21",
+        "q-rd-21",
+        "q-rd-22",
+        "q-rdcheck-21"
       ],
       "covered": true
     },
@@ -1163,10 +1170,11 @@
       ],
       "questions": [
         "q-estimand-01",
-        "q-estimand-02",
         "q-design-01",
         "q-design-02",
-        "q-design-03"
+        "q-estimand-21",
+        "q-design-21",
+        "q-design-22"
       ],
       "covered": true
     },
@@ -1194,9 +1202,8 @@
       ],
       "questions": [
         "q-sens-01",
-        "q-sens-02",
-        "q-sens-03",
-        "q-sens-04"
+        "q-sens-04",
+        "q-sens-21"
       ],
       "covered": true
     }

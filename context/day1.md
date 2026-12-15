@@ -1,7 +1,7 @@
 ---
 course: "Causal Inference from Observational Data"
 code: "DS-303"
-version: "2027.1.0"
+version: "2027.2.1"
 deck: "day1"
 day: 1
 language: "en"
@@ -42,15 +42,15 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Distinguish the average effect, the effect on the treated and the effect on the untreated
 - Name the five parts of an estimand for a programme request
 
-#### [day1#no-experiment-was-run] The Fund ran three programmes and randomised none of them
+#### [day1#no-experiment-was-run] A public employment agency ran three programmes and randomised none of them
 
 *The case*
 
 - **Training track.** Offered to job seekers with a need score of 60 or more; 7,567 of 60,000 seekers in the 2024 and 2025 intakes took it.
 - **Wage subsidy.** Reached ten of 13 regions in four different years, 2021 to 2024. Three regions still have none.
-- **Graduate apprenticeship.** Started in one region, Ghadir, in the first quarter of 2023. No other region has it.
+- **Graduate apprenticeship.** Started in one region, R11, in the first quarter of 2023. No other region has it.
 
-Rimal Employment Fund is fictional; all data are synthetic with known true effects, so every estimate this week can be set against the truth.
+The agency is the case organisation of the course and is fictional; all data are synthetic with known true effects, so every estimate this week can be set against the truth.
 
 #### [day1#two-outcomes-one-seen] Every job seeker has two outcomes, and we only ever see one
 
@@ -99,7 +99,7 @@ Rimal Employment Fund is fictional; all data are synthetic with known true effec
 | Request | Who it is about | Kind |
 | --- | --- | --- |
 | R1 · Did training raise employment for those who took it? | the trained seekers | ATT |
-| R2 · How much would placement rise if the three regions without the subsidy got it? | Ghadir, Batin, Zahr | ATU |
+| R2 · How much would placement rise if the three regions without the subsidy got it? | regions R11, R12, R13 | ATU |
 | R3 · Does offering training help seekers right at the line of 60? | seekers at a score of 60 | ITT at the cut-off |
 
 Each answer also needs an assumption: no file shows a trained seeker untrained, a subsidy in a region that never had one, or the effect at 55.
@@ -133,7 +133,7 @@ Each answer also needs an assumption: no file shows a trained seeker untrained, 
 
 Lab 1.1 · 25 min
 
-Rewrite three requests from the Fund's director as estimands with population, contrast, outcome, time and summary measure, then check the kind of effect each asks for against the key.
+Rewrite three requests from the agency's director as estimands with population, contrast, outcome, time and summary measure, then check the kind of effect each asks for against the key.
 
 [D1_1_rewrite_three_requests.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D1_1_rewrite_three_requests.ipynb)
 
@@ -163,7 +163,7 @@ Rewrite three requests from the Fund's director as estimands with population, co
 - A missing arrow says "no effect at all", which is the strongest claim on the page
 - The graph comes from knowledge of the programme, not from the data
 
-- **At the Fund.** The evaluation unit drew the training graph from the eligibility rules, caseworker practice and the labour market: 14 variables, 28 arrows (data/dags.json).
+- **At the agency.** The evaluation unit drew the training graph from the eligibility rules, caseworker practice and the labour market: 14 variables, 28 arrows (data/dags.json).
 
 #### [day1#three-junctions] A path is open through chains and forks, and closed at a collider
 
@@ -379,7 +379,7 @@ Write the backdoor test, derive the minimal adjustment sets for three programme 
 - No arrow into treatment means no backdoor path
 - The naive difference then estimates the average effect
 
-- **This course.** No coin was tossed at the Fund. Every method this week replaces the coin with an assumption you must state and test.
+- **This course.** No coin was tossed at the agency. Every method this week replaces the coin with an assumption you must state and test.
 
 #### [day1#world-you-wrote] A world you wrote is the only place where the truth is known
 
@@ -406,9 +406,9 @@ Simulation before analysis: if a method cannot recover an effect you planted, it
 
 > **What goes wrong.** Adjusting for x does not protect you: the collider adds its own bias on top of a correct adjustment.
 
-#### [day1#records-four-estimates] On the Fund's records the naive comparison says training hurt
+#### [day1#records-four-estimates] On the agency's records the naive comparison says training hurt
 
-*Lab 1.4, the Fund's 60,000 records, true ATE 10.2 points*
+*Lab 1.4, the agency's 60,000 records, true ATE 10.2 points*
 
 | Estimate (linear probability model) | Effect | Bias |
 | --- | --- | --- |
@@ -455,14 +455,14 @@ Both traits lower the chance of a job with or without training, so the untrained
 
 Lab 1.4 · 25 min
 
-Simulate a confounded programme with a known effect, set naive, adjusted and collider-adjusted estimates against the truth, then make the same three comparisons on the Fund's records.
+Simulate a confounded programme with a known effect, set naive, adjusted and collider-adjusted estimates against the truth, then make the same three comparisons on the agency's records.
 
 [D1_4_simulate_confounded_data.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D1_4_simulate_confounded_data.ipynb)
 
 - [ ] Simulate a confounded programme with a known effect (6 min)
 - [ ] Naive and adjusted estimates against the truth (5 min)
 - [ ] Add a collider and adjust for it (5 min)
-- [ ] The same comparisons on the Rimal records (6 min)
+- [ ] The same comparisons on the agency's records (6 min)
 - [ ] One table of biases (3 min)
 - [ ] ✱ Stretch: Repeat the simulation 200 times and plot the spread of each estimate
 

@@ -1,7 +1,7 @@
-"""Helpers for the DS-303 labs: the data of the Rimal Employment Fund, graph tools, estimators the
+"""Helpers for the DS-303 labs: the data of a public employment agency (the case organisation), graph tools, estimators the
 course provides, checks and safety nets.
 
-    import rimal as U
+    import employment as U
 
 NumPy, pandas, SciPy, statsmodels and networkx. Nothing calls or downloads a model.
 
@@ -188,9 +188,10 @@ def dag(name: str):
 
 
 def paths(g, x: str, y: str) -> list[list[str]]:
-    """Every path between x and y that visits no node twice, ignoring the direction of the arrows."""
+    """Every path between x and y that visits no node twice, ignoring the direction of the arrows.
+    Sorted by length, then by name, so the order is the same with every networkx version."""
     import networkx as nx
-    return [p for p in nx.all_simple_paths(g.to_undirected(as_view=True), x, y)]
+    return sorted(nx.all_simple_paths(g.to_undirected(as_view=True), x, y), key=lambda p: (len(p), p))
 
 
 def arrows(g, path: list[str]) -> str:
@@ -256,17 +257,31 @@ def ess(w) -> float:
     return float(w.sum() ** 2 / (w ** 2).sum())
 
 
-def bootstrap(fn, df: pd.DataFrame, reps: int | None = None, cluster: str | None = None, seed: int = 0):
-    """A percentile bootstrap of fn(df) -> float. With cluster, whole clusters are resampled."""
+def cluster_draw(df: pd.DataFrame, cluster: str, g: np.random.Generator, strata: str | None = None) -> pd.DataFrame:
+    """One bootstrap sample of whole clusters, drawn with replacement. Each drawn copy gets its own id
+    ('R03#4'), so a cluster drawn twice counts as two. With strata (a column constant within a cluster,
+    such as the adoption cohort), clusters are drawn within each stratum: every sample keeps the number
+    of clusters of each stratum, so it never loses all the never-treated regions."""
+    if strata:
+        first = df.groupby(cluster, sort=False)[strata].first()
+        pools = [first.index[first == s].to_numpy() for s in pd.unique(first)]
+    else:
+        pools = [df[cluster].unique()]
+    draw = np.concatenate([g.choice(p, size=len(p), replace=True) for p in pools])
+    groups = {k: v for k, v in df.groupby(cluster)}
+    return pd.concat([groups[k].assign(**{cluster: f"{k}#{i}"}) for i, k in enumerate(draw)])
+
+
+def bootstrap(fn, df: pd.DataFrame, reps: int | None = None, cluster: str | None = None, seed: int = 0,
+              strata: str | None = None):
+    """A percentile bootstrap of fn(df) -> float. With cluster, whole clusters are resampled;
+    with strata as well, within each stratum (see cluster_draw)."""
     reps = reps or pick(200, 40)
     g = rng(seed)
     vals = []
     if cluster:
-        ids = df[cluster].unique()
-        groups = {k: v for k, v in df.groupby(cluster)}
         for _ in range(reps):
-            draw = g.choice(ids, size=len(ids), replace=True)
-            vals.append(fn(pd.concat([groups[k].assign(**{cluster: f"{k}#{i}"}) for i, k in enumerate(draw)])))
+            vals.append(fn(cluster_draw(df, cluster, g, strata)))
     else:
         for _ in range(reps):
             vals.append(fn(df.iloc[g.integers(0, len(df), len(df))]))

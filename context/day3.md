@@ -1,7 +1,7 @@
 ---
 course: "Causal Inference from Observational Data"
 code: "DS-303"
-version: "2027.1.0"
+version: "2027.2.1"
 deck: "day3"
 day: 3
 language: "en"
@@ -59,13 +59,15 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 | Mean placement, % | 2018 to 2020 | 2021 to 2026 | Change |
 | --- | --- | --- | --- |
-| First adopters (Hadba, Sidr) | 34.32 | 42.90 | 8.58 |
-| Never treated (Ghadir, Batin, Zahr) | 33.42 | 37.79 | 4.37 |
+| First adopters (R01, R02) | 34.32 | 42.90 | 8.58 |
+| Never treated (R11, R12, R13) | 33.42 | 37.79 | 4.37 |
 | Difference | 0.90 | 5.11 | 4.21 |
 
 - The first adopters placed more already before 2021
 - Both groups rose after 2020: the national recovery
-- The difference of the changes is the estimate: 4.21 points
+- The difference of the changes is the estimate: 4.21 percentage points
+
+> **In plain words.** Subtract each group's before from its after, then subtract the two changes. Fixed gaps and shared shocks cancel.
 
 #### [day3#parallel-trends] Parallel trends: without the subsidy, both groups would have changed alike
 
@@ -86,6 +88,8 @@ fit = smf.ols("placement_rate ~ treated:post + C(region) + C(year)", d) \
          .fit(cov_type="cluster", cov_kwds={"groups": d["region"]})
 fit.params["treated:post"]   # 4.21, clustered standard error 0.12
 ```
+
+This is a two-way fixed-effects regression: one term per region, one per year. The term treated:post is 1 for a first adopter from 2021 on.
 
 > **What goes wrong.** Five regions are five clusters. The usual clustered standard error is unreliable with so few; report it with that caveat, or use a wild cluster bootstrap or randomisation inference.
 
@@ -163,11 +167,15 @@ Estimate the wage subsidy's effect for the two regions that adopted first agains
 
 Before adoption each cell compares a year with the one before it (a lead); after, with the year before adoption. Callaway and Sant'Anna (2021) build their estimator from these cells.
 
+A cohort is the regions that adopted in the same year. A cell after adoption is a lag.
+
 #### [day3#event-study-plot] The event study: flat before adoption, except the year just before
 
 *Lab 3.2, task 2*
 
-Figure: Group-time effects averaged by event time, intervals from resampling regions; crosses mark the truth.
+Figure: Group-time effects averaged by event time, intervals from resampling regions within cohorts; crosses mark the truth.
+
+Event time counts years from adoption: 0 is the adoption year, -1 the year before.
 
 #### [day3#anticipation] Employers waited for the announced subsidy: the 2024 cohort dipped in 2023
 
@@ -183,6 +191,8 @@ Figure: Group-time effects averaged by event time, intervals from resampling reg
 | None | 3.73 |
 | One year | 3.26 |
 | Truth | 3.45 |
+
+> **In plain words.** Anticipation means people react to an expected policy before it starts.
 
 #### [day3#leads-limits] Flat leads support parallel trends; they never prove them
 
@@ -200,6 +210,8 @@ Methods exist that bound how far post-period trends may depart from the pre-peri
 - Each coefficient mixes effects of other cohorts and other event times
 - With effects that grow, the leads can look non-zero, or flat, for the wrong reason
 - Build the event study from group-time effects (as in the lab) or an interacted regression (Sun and Abraham 2021)
+
+> **Term.** Staggered adoption: regions start the treatment in different years, here from 2021 to 2024.
 
 #### [day3#check-leads] What should you do about this lead?
 
@@ -243,11 +255,11 @@ Estimate group-time effects before and after adoption, draw the event-study plot
 
 | Cohort | Regions | Years under the subsidy by 2026 |
 | --- | --- | --- |
-| 2021 | Hadba, Sidr | 6 |
-| 2022 | Nafal, Ghurab, Jurf | 5 |
-| 2023 | Thamad, Rawdah, Khabt | 4 |
-| 2024 | Sahm, Ufuq | 3 |
-| never | Ghadir, Batin, Zahr | 0 |
+| 2021 | R01, R02 | 6 |
+| 2022 | R03, R04, R05 | 5 |
+| 2023 | R06, R07, R08 | 4 |
+| 2024 | R09, R10 | 3 |
+| never | R11, R12, R13 | 0 |
 
 The effect grows by about one point a year after adoption. That growth is what misleads the usual regression.
 
@@ -259,7 +271,9 @@ The effect grows by about one point a year after adoption. That growth is what m
 - **3.26** group-time, one year of anticipation
 - **3.45** truth
 
-Group-time interval from resampling regions: 2.57 to 3.59. Not-yet-treated comparison (stretch): 3.23.
+Interval: resample regions within each adoption cohort, so every draw keeps all three never-treated regions: 3.07 to 3.41. Not-yet-treated comparison (stretch): 3.23.
+
+With two or three regions per cohort, that interval is too narrow: the truth sits just outside it.
 
 #### [day3#forbidden-comparisons] Using early adopters as controls erases the late adopters' effect
 
@@ -272,6 +286,8 @@ Group-time interval from resampling regions: 2.57 to 3.59. Not-yet-treated compa
 | Truth for the 2023 cohort | 3.08 |
 
 Over the years compared, the 2021 cohort's own effect kept growing by about a point a year. As a control, that growth is subtracted from the 2023 cohort.
+
+> **Term.** A forbidden comparison uses an already-treated region as the control. The estimators on the next slide avoid it.
 
 #### [day3#staggered-tools] Several estimators avoid the forbidden comparisons
 
@@ -331,30 +347,36 @@ Estimate the wage subsidy rollout with two-way fixed effects and with a group-ti
 
 1. **1 · Donors** the 12 regions without the apprenticeship
 2. **2 · Weights** non-negative, adding to 1, fitted on 20 quarters before 2023
-3. **3 · Gap** Ghadir minus its synthetic after 2023
+3. **3 · Gap** R11 minus its synthetic after 2023
 4. **4 · Placebos** the same for every donor
+
+The donor pool is the untreated regions the mix may use. It must exclude regions with a similar programme or a shock of their own.
 
 > **Takeaway.** No extrapolation: the synthetic region is inside the range of real ones (Abadie, Diamond and Hainmueller 2010).
 
-#### [day3#synthetic-fit] Synthetic Ghadir tracks the real one within 0.26 points for five years
+#### [day3#synthetic-fit] Synthetic R11 tracks the real region within 0.26 points for five years
 
 *Lab 3.4, tasks 1 and 2*
 
-Figure: Weights: Rawdah 0.29, Batin 0.26, Zahr 0.19, Ufuq 0.10, others below 0.08. Mean gap after 2023: 2.89 points.
+Figure: Weights: R07 0.29, R12 0.26, R13 0.19, R10 0.10, others below 0.08. Mean gap after 2023: 2.89 points.
 
-#### [day3#placebos] Ghadir's post-to-pre error ratio is four times the next region's
+Pre-period fit is how closely the synthetic tracks the real region before 2023. A close fit makes the later gap believable.
+
+#### [day3#placebos] Region R11's post-to-pre error ratio is four times the next region's
 
 *Lab 3.4, tasks 3 and 4*
 
 | Item | Value |
 | --- | --- |
-| Ghadir | 11.65 |
-| Ufuq | 2.58 |
-| Nafal | 2.07 |
-| Hadba | 1.99 |
-| Zahr (lowest) | 0.73 |
+| R11 | 11.65 |
+| R10 | 2.58 |
+| R03 | 2.07 |
+| R01 | 1.99 |
+| R13 (lowest) | 0.73 |
 
 Rank 1 of 13: p = 1/13 = 0.077, the smallest this design can give.
+
+> **In plain words.** A placebo pretends a donor region got the programme and runs the same method on it. The ratio divides the misfit after 2023 by the misfit before.
 
 #### [day3#scm-truth] The gap is 2.89 points; the truth is 2.72, and a false start shows nothing
 
@@ -380,18 +402,18 @@ The in-time placebo fits on 2018 to 2020 only and pretends the programme began i
 
 *Checkpoint*
 
-**Question:** Ghadir's post-to-pre error ratio is the largest of the 13 regions. What can the report claim?
+**Question:** Region R11's post-to-pre error ratio is the largest of the 13 regions. What can the report claim?
 
 - A. The effect is significant at the 1% level
 - B. If the programme had no effect, a ratio this extreme would arise for 1 region in 13, so p is about 0.077
 - C. The effect is 11.65 points
 - D. Graduate employment trends were parallel in all regions
 
-#### [day3#lab-3-4] Synthetic Ghadir and placebos
+#### [day3#lab-3-4] A synthetic region R11 and placebos
 
 Lab 3.4 · 25 min
 
-Build a synthetic control for Ghadir, the only region with the graduate apprenticeship, read the gap after 2023, and run a placebo for every donor region.
+Build a synthetic control for region R11, the only region with the graduate apprenticeship, read the gap after 2023, and run a placebo for every donor region.
 
 [D3_4_build_synthetic_control.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/D3_4_build_synthetic_control.ipynb)
 

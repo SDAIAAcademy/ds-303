@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.0.4",
   "build": {
-    "at": "2026-12-14T18:28:13Z",
-    "version": "2027.1.0",
-    "commit": "912ca47"
+    "at": "2026-12-15T12:00:59Z",
+    "version": "2027.2.1",
+    "commit": "630392d"
   },
   "lang": "en",
   "dir": "ltr",
@@ -41,8 +41,8 @@
       "id": "no-experiment-was-run",
       "n": 4,
       "session": 1,
-      "title": "The Fund ran three programmes and randomised none of them",
-      "text": "The case The Fund ran three programmes and randomised none of them Training track Offered to job seekers with a need score of 60 or more; 7,567 of 60,000 seekers in the 2024 and 2025 intakes took it. Wage subsidy Reached ten of 13 regions in four different years, 2021 to 2024. Three regions still have none. Graduate apprenticeship Started in one region, Ghadir, in the first quarter of 2023. No other region has it. Rimal Employment Fund is fictional; all data are synthetic with known true effects, so every estimate this week can be set against the truth.",
+      "title": "A public employment agency ran three programmes and randomised none of them",
+      "text": "The case A public employment agency ran three programmes and randomised none of them Training track Offered to job seekers with a need score of 60 or more; 7,567 of 60,000 seekers in the 2024 and 2025 intakes took it. Wage subsidy Reached ten of 13 regions in four different years, 2021 to 2024. Three regions still have none. Graduate apprenticeship Started in one region, R11, in the first quarter of 2023. No other region has it. The agency is the case organisation of the course and is fictional; all data are synthetic with known true effects, so every estimate this week can be set against the truth.",
       "href": "../slides/day1.html#no-experiment-was-run"
     },
     {
@@ -78,7 +78,7 @@
       "n": 8,
       "session": 1,
       "title": "The director's three requests ask for three different kinds of effect",
-      "text": "Lab 1.1 The director's three requests ask for three different kinds of effect Request Who it is about Kind R1 · Did training raise employment for those who took it? the trained seekers ATT R2 · How much would placement rise if the three regions without the subsidy got it? Ghadir, Batin, Zahr ATU R3 · Does offering training help seekers right at the line of 60? seekers at a score of 60 ITT at the cut-off Each answer also needs an assumption: no file shows a trained seeker untrained, a subsidy in a region that never had one, or the effect at 55.",
+      "text": "Lab 1.1 The director's three requests ask for three different kinds of effect Request Who it is about Kind R1 · Did training raise employment for those who took it? the trained seekers ATT R2 · How much would placement rise if the three regions without the subsidy got it? regions R11, R12, R13 ATU R3 · Does offering training help seekers right at the line of 60? seekers at a score of 60 ITT at the cut-off Each answer also needs an assumption: no file shows a trained seeker untrained, a subsidy in a region that never had one, or the effect at 55.",
       "href": "../slides/day1.html#three-requests"
     },
     {
@@ -105,7 +105,7 @@
       "n": 11,
       "session": 1,
       "title": "Three requests as estimands",
-      "text": "Lab 1.1 · 25 min Three requests as estimands Rewrite three requests from the Fund's director as estimands with population, contrast, outcome, time and summary measure, then check the kind of effect each asks for against the key. D1_1_rewrite_three_requests.ipynb Read the three requests and the data inventory 4 min Write request R1 as an estimand 6 min Write request R2 as an estimand 5 min Write request R3 as an estimand 5 min Check against the key and name what the data lack 5 min ✱ Stretch: Write a request from your own work as an estimand",
+      "text": "Lab 1.1 · 25 min Three requests as estimands Rewrite three requests from the agency's director as estimands with population, contrast, outcome, time and summary measure, then check the kind of effect each asks for against the key. D1_1_rewrite_three_requests.ipynb Read the three requests and the data inventory 4 min Write request R1 as an estimand 6 min Write request R2 as an estimand 5 min Write request R3 as an estimand 5 min Check against the key and name what the data lack 5 min ✱ Stretch: Write a request from your own work as an estimand",
       "href": "../slides/day1.html#lab-1-1"
     },
     {
@@ -123,7 +123,7 @@
       "n": 13,
       "session": 2,
       "title": "Every arrow is a claim, and every missing arrow is a stronger one",
-      "text": "Causal graphs Every arrow is a claim, and every missing arrow is a stronger one A node is a variable; an arrow says it can change the variable it points to No cycles: a directed acyclic graph (DAG) A missing arrow says \"no effect at all\", which is the strongest claim on the page The graph comes from knowledge of the programme, not from the data At the Fund The evaluation unit drew the training graph from the eligibility rules, caseworker practice and the labour market: 14 variables, 28 arrows (data/dags.json).",
+      "text": "Causal graphs Every arrow is a claim, and every missing arrow is a stronger one A node is a variable; an arrow says it can change the variable it points to No cycles: a directed acyclic graph (DAG) A missing arrow says \"no effect at all\", which is the strongest claim on the page The graph comes from knowledge of the programme, not from the data At the agency The evaluation unit drew the training graph from the eligibility rules, caseworker practice and the labour market: 14 variables, 28 arrows (data/dags.json).",
       "href": "../slides/day1.html#arrows-are-claims"
     },
     {
@@ -285,7 +285,7 @@
       "n": 31,
       "session": 4,
       "title": "Randomisation cuts every arrow into the treatment",
-      "text": "Recap from DS-205 Randomisation cuts every arrow into the treatment A coin decides who is treated, so nothing else can No arrow into treatment means no backdoor path The naive difference then estimates the average effect This course No coin was tossed at the Fund. Every method this week replaces the coin with an assumption you must state and test.",
+      "text": "Recap from DS-205 Randomisation cuts every arrow into the treatment A coin decides who is treated, so nothing else can No arrow into treatment means no backdoor path The naive difference then estimates the average effect This course No coin was tossed at the agency. Every method this week replaces the coin with an assumption you must state and test.",
       "href": "../slides/day1.html#randomisation-recap"
     },
     {
@@ -311,8 +311,8 @@
       "id": "records-four-estimates",
       "n": 34,
       "session": 4,
-      "title": "On the Fund's records the naive comparison says training hurt",
-      "text": "Lab 1.4, the Fund's 60,000 records, true ATE 10.2 points On the Fund's records the naive comparison says training hurt Estimate (linear probability model) Effect Bias Naive difference -4.2 points -14.4 Adjusted for set B 11.7 points 1.5 Set B + interviews (bad control) 6.4 points -3.8 Set B, survey responders only (collider) 4.5 points -5.7",
+      "title": "On the agency's records the naive comparison says training hurt",
+      "text": "Lab 1.4, the agency's 60,000 records, true ATE 10.2 points On the agency's records the naive comparison says training hurt Estimate (linear probability model) Effect Bias Naive difference -4.2 points -14.4 Adjusted for set B 11.7 points 1.5 Set B + interviews (bad control) 6.4 points -3.8 Set B, survey responders only (collider) 4.5 points -5.7",
       "href": "../slides/day1.html#records-four-estimates"
     },
     {
@@ -348,7 +348,7 @@
       "n": 38,
       "session": 4,
       "title": "Naive, adjusted and the truth",
-      "text": "Lab 1.4 · 25 min Naive, adjusted and the truth Simulate a confounded programme with a known effect, set naive, adjusted and collider-adjusted estimates against the truth, then make the same three comparisons on the Fund's records. D1_4_simulate_confounded_data.ipynb Simulate a confounded programme with a known effect 6 min Naive and adjusted estimates against the truth 5 min Add a collider and adjust for it 5 min The same comparisons on the Rimal records 6 min One table of biases 3 min ✱ Stretch: Repeat the simulation 200 times and plot the spread of each estimate",
+      "text": "Lab 1.4 · 25 min Naive, adjusted and the truth Simulate a confounded programme with a known effect, set naive, adjusted and collider-adjusted estimates against the truth, then make the same three comparisons on the agency's records. D1_4_simulate_confounded_data.ipynb Simulate a confounded programme with a known effect 6 min Naive and adjusted estimates against the truth 5 min Add a collider and adjust for it 5 min The same comparisons on the agency's records 6 min One table of biases 3 min ✱ Stretch: Repeat the simulation 200 times and plot the spread of each estimate",
       "href": "../slides/day1.html#lab-1-4"
     },
     {
@@ -411,7 +411,7 @@
       "n": 5,
       "session": 1,
       "title": "Selection on observables: within equal covariates, training is as good as random",
-      "text": "The assumption of the day Selection on observables: within equal covariates, training is as good as random No unmeasured confounding : set B blocks every backdoor path Overlap : every kind of seeker could have been trained or not Consistency : \"trained\" means the same programme for everyone The first cannot be tested; the second can, and is today's first check At the Fund Day 1's graph says the six covariates of set B are enough. Day 4 asks what happens if the graph missed something.",
+      "text": "The assumption of the day Selection on observables: within equal covariates, training is as good as random No unmeasured confounding : set B blocks every backdoor path Overlap : every kind of seeker could have been trained or not Consistency : \"trained\" means the same programme for everyone The first cannot be tested; the second can, and is today's first check At the agency Day 1's graph says the six covariates of set B are enough. Day 4 asks what happens if the graph missed something.",
       "href": "../slides/day2.html#selection-on-observables"
     },
     {
@@ -447,7 +447,7 @@
       "n": 9,
       "session": 1,
       "title": "Four seekers in ten fall outside the 0.05 to 0.95 band",
-      "text": "Lab 2.1, tasks 4 and 5 Four seekers in ten fall outside the 0.05 to 0.95 band Outside Inside Mean prior wage (SAR thousand) 9.3 3.1 Mean months unemployed 6.8 14.0 Share of men outside 45.0% Share of women outside 32.9% 23,727 below 0.05, of whom 614 trained; 23 above 0.95 Above 15,000 riyals of prior wage: 2,716 seekers, 27 trained By region from 35.7% (Rawdah) to 44.3% (Batin) What goes wrong. An average effect \"for the intake\" quietly extrapolates to recently employed, better-paid men the training almost never reached.",
+      "text": "Lab 2.1, tasks 4 and 5 Four seekers in ten fall outside the 0.05 to 0.95 band Outside Inside Mean prior wage (SAR thousand) 9.3 3.1 Mean months unemployed 6.8 14.0 Share of men outside 45.0% Share of women outside 32.9% 23,727 below 0.05, of whom 614 trained; 23 above 0.95 Above 15,000 riyals of prior wage: 2,716 seekers, 27 trained By region from 35.7% (R07) to 44.3% (R12) What goes wrong. An average effect \"for the intake\" quietly extrapolates to recently employed, better-paid men the training almost never reached.",
       "href": "../slides/day2.html#who-lacks-overlap"
     },
     {
@@ -591,7 +591,7 @@
       "n": 25,
       "session": 3,
       "title": "Trimming drops men and the better paid more often",
-      "text": "Lab 2.3, task 5 Trimming drops men and the better paid more often Men dropped 45.0% Women dropped 32.9% Batin dropped 44.3% Rawdah dropped 35.7% Women are 37% of the dropped and 50% of the kept. The trimmed effect describes a poorer, longer-unemployed and more female population than the intake.",
+      "text": "Lab 2.3, task 5 Trimming drops men and the better paid more often Men dropped 45.0% Women dropped 32.9% Region R12 dropped 44.3% Region R07 dropped 35.7% Women are 37% of the dropped and 50% of the kept. The trimmed effect describes a poorer, longer-unemployed and more female population than the intake.",
       "href": "../slides/day2.html#who-trimming-drops"
     },
     {
@@ -708,7 +708,7 @@
       "n": 38,
       "session": 4,
       "title": "Day 3: Panels and timing",
-      "text": "Next Day 3: Panels and timing Tomorrow the question moves from seekers to regions: the wage subsidy that reached ten regions in four years, and the apprenticeship that only Ghadir has. Finish any lab at home.",
+      "text": "Next Day 3: Panels and timing Tomorrow the question moves from seekers to regions: the wage subsidy that reached ten regions in four years, and the apprenticeship that only region R11 has. Finish any lab at home.",
       "href": "../slides/day2.html#next"
     },
     {
@@ -753,7 +753,7 @@
       "n": 5,
       "session": 1,
       "title": "Compare changes, not levels, and a fixed difference between regions drops out",
-      "text": "Difference-in-differences Compare changes, not levels, and a fixed difference between regions drops out Mean placement, % 2018 to 2020 2021 to 2026 Change First adopters (Hadba, Sidr) 34.32 42.90 8.58 Never treated (Ghadir, Batin, Zahr) 33.42 37.79 4.37 Difference 0.90 5.11 4.21 The first adopters placed more already before 2021 Both groups rose after 2020: the national recovery The difference of the changes is the estimate: 4.21 points",
+      "text": "Difference-in-differences Compare changes, not levels, and a fixed difference between regions drops out Mean placement, % 2018 to 2020 2021 to 2026 Change First adopters (R01, R02) 34.32 42.90 8.58 Never treated (R11, R12, R13) 33.42 37.79 4.37 Difference 0.90 5.11 4.21 The first adopters placed more already before 2021 Both groups rose after 2020: the national recovery The difference of the changes is the estimate: 4.21 percentage points In plain words. Subtract each group's before from its after, then subtract the two changes. Fixed gaps and shared shocks cancel.",
       "href": "../slides/day3.html#compare-changes"
     },
     {
@@ -771,7 +771,7 @@
       "n": 7,
       "session": 1,
       "title": "The regression gives the same 4.21, and its standard error needs care",
-      "text": "Lab 3.1, task 4 The regression gives the same 4.21, and its standard error needs care fit = smf.ols(\"placement_rate ~ treated:post + C(region) + C(year)\", d) \\ .fit(cov_type=\"cluster\", cov_kwds={\"groups\": d[\"region\"]}) fit.params[\"treated:post\"] # 4.21, clustered standard error 0.12 What goes wrong. Five regions are five clusters. The usual clustered standard error is unreliable with so few; report it with that caveat, or use a wild cluster bootstrap or randomisation inference.",
+      "text": "Lab 3.1, task 4 The regression gives the same 4.21, and its standard error needs care fit = smf.ols(\"placement_rate ~ treated:post + C(region) + C(year)\", d) \\ .fit(cov_type=\"cluster\", cov_kwds={\"groups\": d[\"region\"]}) fit.params[\"treated:post\"] # 4.21, clustered standard error 0.12 This is a two-way fixed-effects regression: one term per region, one per year. The term treated:post is 1 for a first adopter from 2021 on. What goes wrong. Five regions are five clusters. The usual clustered standard error is unreliable with so few; report it with that caveat, or use a wild cluster bootstrap or randomisation inference.",
       "href": "../slides/day3.html#did-regression"
     },
     {
@@ -825,7 +825,7 @@
       "n": 13,
       "session": 2,
       "title": "One effect for each cohort and each year, each against the never-treated",
-      "text": "Building blocks One effect for each cohort and each year, each against the never-treated Cohort 2020 2021 2022 2023 2024 2026 2021 -0.78 2.02 3.09 4.14 5.34 6.84 2022 -0.46 -0.04 1.71 2.47 3.70 5.43 2023 -0.09 0.09 -0.07 1.48 2.49 4.68 2024 0.06 0.45 0.04 -1.76 2.84 4.58 Before adoption each cell compares a year with the one before it (a lead); after, with the year before adoption. Callaway and Sant'Anna (2021) build their estimator from these cells.",
+      "text": "Building blocks One effect for each cohort and each year, each against the never-treated Cohort 2020 2021 2022 2023 2024 2026 2021 -0.78 2.02 3.09 4.14 5.34 6.84 2022 -0.46 -0.04 1.71 2.47 3.70 5.43 2023 -0.09 0.09 -0.07 1.48 2.49 4.68 2024 0.06 0.45 0.04 -1.76 2.84 4.58 Before adoption each cell compares a year with the one before it (a lead); after, with the year before adoption. Callaway and Sant'Anna (2021) build their estimator from these cells. A cohort is the regions that adopted in the same year. A cell after adoption is a lag.",
       "href": "../slides/day3.html#group-time"
     },
     {
@@ -834,7 +834,7 @@
       "n": 14,
       "session": 2,
       "title": "The event study: flat before adoption, except the year just before",
-      "text": "Lab 3.2, task 2 The event study: flat before adoption, except the year just before Group-time effects averaged by event time, intervals from resampling regions; crosses mark the truth.",
+      "text": "Lab 3.2, task 2 The event study: flat before adoption, except the year just before Group-time effects averaged by event time, intervals from resampling regions within cohorts; crosses mark the truth. Event time counts years from adoption: 0 is the adoption year, -1 the year before.",
       "href": "../slides/day3.html#event-study-plot"
     },
     {
@@ -843,7 +843,7 @@
       "n": 15,
       "session": 2,
       "title": "Employers waited for the announced subsidy: the 2024 cohort dipped in 2023",
-      "text": "Lab 3.2, tasks 3 and 4 Employers waited for the announced subsidy: the 2024 cohort dipped in 2023 The 2024 regions' lead in 2023: -1.76 points; every other lead within 0.8 of zero The subsidy was announced a year ahead; hiring waited A dip in the base year inflates every later difference Fix: allow one year of anticipation, so each cohort's base is two years before adoption Anticipation allowed Overall effect None 3.73 One year 3.26 Truth 3.45",
+      "text": "Lab 3.2, tasks 3 and 4 Employers waited for the announced subsidy: the 2024 cohort dipped in 2023 The 2024 regions' lead in 2023: -1.76 points; every other lead within 0.8 of zero The subsidy was announced a year ahead; hiring waited A dip in the base year inflates every later difference Fix: allow one year of anticipation, so each cohort's base is two years before adoption Anticipation allowed Overall effect None 3.73 One year 3.26 Truth 3.45 In plain words. Anticipation means people react to an expected policy before it starts.",
       "href": "../slides/day3.html#anticipation"
     },
     {
@@ -861,7 +861,7 @@
       "n": 17,
       "session": 2,
       "title": "Lead and lag dummies in a fixed-effects regression can mislead under staggered adoption",
-      "text": "A common shortcut Lead and lag dummies in a fixed-effects regression can mislead under staggered adoption Each coefficient mixes effects of other cohorts and other event times With effects that grow, the leads can look non-zero, or flat, for the wrong reason Build the event study from group-time effects (as in the lab) or an interacted regression (Sun and Abraham 2021)",
+      "text": "A common shortcut Lead and lag dummies in a fixed-effects regression can mislead under staggered adoption Each coefficient mixes effects of other cohorts and other event times With effects that grow, the leads can look non-zero, or flat, for the wrong reason Build the event study from group-time effects (as in the lab) or an interacted regression (Sun and Abraham 2021) Term. Staggered adoption: regions start the treatment in different years, here from 2021 to 2024.",
       "href": "../slides/day3.html#twfe-leads-trap"
     },
     {
@@ -897,7 +897,7 @@
       "n": 21,
       "session": 3,
       "title": "Ten regions adopted in four years; three never did",
-      "text": "The rollout Ten regions adopted in four years; three never did Cohort Regions Years under the subsidy by 2026 2021 Hadba, Sidr 6 2022 Nafal, Ghurab, Jurf 5 2023 Thamad, Rawdah, Khabt 4 2024 Sahm, Ufuq 3 never Ghadir, Batin, Zahr 0 The effect grows by about one point a year after adoption. That growth is what misleads the usual regression.",
+      "text": "The rollout Ten regions adopted in four years; three never did Cohort Regions Years under the subsidy by 2026 2021 R01, R02 6 2022 R03, R04, R05 5 2023 R06, R07, R08 4 2024 R09, R10 3 never R11, R12, R13 0 The effect grows by about one point a year after adoption. That growth is what misleads the usual regression.",
       "href": "../slides/day3.html#rollout-table"
     },
     {
@@ -906,7 +906,7 @@
       "n": 22,
       "session": 3,
       "title": "Two-way fixed effects misses by a point; the group-time estimator by 0.2",
-      "text": "Lab 3.3, tasks 1 to 3 Two-way fixed effects misses by a point; the group-time estimator by 0.2 2.49 two-way fixed effects, points 3.26 group-time, one year of anticipation 3.45 truth Group-time interval from resampling regions: 2.57 to 3.59. Not-yet-treated comparison (stretch): 3.23.",
+      "text": "Lab 3.3, tasks 1 to 3 Two-way fixed effects misses by a point; the group-time estimator by 0.2 2.49 two-way fixed effects, points 3.26 group-time, one year of anticipation 3.45 truth Interval: resample regions within each adoption cohort, so every draw keeps all three never-treated regions: 3.07 to 3.41. Not-yet-treated comparison (stretch): 3.23. With two or three regions per cohort, that interval is too narrow: the truth sits just outside it.",
       "href": "../slides/day3.html#twfe-vs-staggered"
     },
     {
@@ -915,7 +915,7 @@
       "n": 23,
       "session": 3,
       "title": "Using early adopters as controls erases the late adopters' effect",
-      "text": "Lab 3.3, task 4 Using early adopters as controls erases the late adopters' effect 2023 cohort compared with Estimate Never-treated regions 2.98 2021 cohort, already treated 0.00 Truth for the 2023 cohort 3.08 Over the years compared, the 2021 cohort's own effect kept growing by about a point a year. As a control, that growth is subtracted from the 2023 cohort.",
+      "text": "Lab 3.3, task 4 Using early adopters as controls erases the late adopters' effect 2023 cohort compared with Estimate Never-treated regions 2.98 2021 cohort, already treated 0.00 Truth for the 2023 cohort 3.08 Over the years compared, the 2021 cohort's own effect kept growing by about a point a year. As a control, that growth is subtracted from the 2023 cohort. Term. A forbidden comparison uses an already-treated region as the control. The estimators on the next slide avoid it.",
       "href": "../slides/day3.html#forbidden-comparisons"
     },
     {
@@ -969,7 +969,7 @@
       "n": 29,
       "session": 4,
       "title": "With one treated region, build its comparison from a mix of the others",
-      "text": "Synthetic control With one treated region, build its comparison from a mix of the others 1 · Donors the 12 regions without the apprenticeship → 2 · Weights non-negative, adding to 1, fitted on 20 quarters before 2023 → 3 · Gap Ghadir minus its synthetic after 2023 → 4 · Placebos the same for every donor Takeaway. No extrapolation: the synthetic region is inside the range of real ones (Abadie, Diamond and Hainmueller 2010).",
+      "text": "Synthetic control With one treated region, build its comparison from a mix of the others 1 · Donors the 12 regions without the apprenticeship → 2 · Weights non-negative, adding to 1, fitted on 20 quarters before 2023 → 3 · Gap R11 minus its synthetic after 2023 → 4 · Placebos the same for every donor The donor pool is the untreated regions the mix may use. It must exclude regions with a similar programme or a shock of their own. Takeaway. No extrapolation: the synthetic region is inside the range of real ones (Abadie, Diamond and Hainmueller 2010).",
       "href": "../slides/day3.html#one-treated-region"
     },
     {
@@ -977,8 +977,8 @@
       "id": "synthetic-fit",
       "n": 30,
       "session": 4,
-      "title": "Synthetic Ghadir tracks the real one within 0.26 points for five years",
-      "text": "Lab 3.4, tasks 1 and 2 Synthetic Ghadir tracks the real one within 0.26 points for five years Weights: Rawdah 0.29, Batin 0.26, Zahr 0.19, Ufuq 0.10, others below 0.08. Mean gap after 2023: 2.89 points.",
+      "title": "Synthetic R11 tracks the real region within 0.26 points for five years",
+      "text": "Lab 3.4, tasks 1 and 2 Synthetic R11 tracks the real region within 0.26 points for five years Weights: R07 0.29, R12 0.26, R13 0.19, R10 0.10, others below 0.08. Mean gap after 2023: 2.89 points. Pre-period fit is how closely the synthetic tracks the real region before 2023. A close fit makes the later gap believable.",
       "href": "../slides/day3.html#synthetic-fit"
     },
     {
@@ -986,8 +986,8 @@
       "id": "placebos",
       "n": 31,
       "session": 4,
-      "title": "Ghadir's post-to-pre error ratio is four times the next region's",
-      "text": "Lab 3.4, tasks 3 and 4 Ghadir's post-to-pre error ratio is four times the next region's Ghadir 11.65 Ufuq 2.58 Nafal 2.07 Hadba 1.99 Zahr (lowest) 0.73 Rank 1 of 13: p = 1/13 = 0.077, the smallest this design can give.",
+      "title": "Region R11's post-to-pre error ratio is four times the next region's",
+      "text": "Lab 3.4, tasks 3 and 4 Region R11's post-to-pre error ratio is four times the next region's R11 11.65 R10 2.58 R03 2.07 R01 1.99 R13 (lowest) 0.73 Rank 1 of 13: p = 1/13 = 0.077, the smallest this design can give. In plain words. A placebo pretends a donor region got the programme and runs the same method on it. The ratio divides the misfit after 2023 by the misfit before.",
       "href": "../slides/day3.html#placebos"
     },
     {
@@ -1014,7 +1014,7 @@
       "n": 34,
       "session": 4,
       "title": "What does the placebo rank tell you?",
-      "text": "Checkpoint What does the placebo rank tell you? Ghadir's post-to-pre error ratio is the largest of the 13 regions. What can the report claim? The effect is significant at the 1% level If the programme had no effect, a ratio this extreme would arise for 1 region in 13, so p is about 0.077 The effect is 11.65 points Graduate employment trends were parallel in all regions",
+      "text": "Checkpoint What does the placebo rank tell you? Region R11's post-to-pre error ratio is the largest of the 13 regions. What can the report claim? The effect is significant at the 1% level If the programme had no effect, a ratio this extreme would arise for 1 region in 13, so p is about 0.077 The effect is 11.65 points Graduate employment trends were parallel in all regions",
       "href": "../slides/day3.html#check-scm"
     },
     {
@@ -1022,8 +1022,8 @@
       "id": "lab-3-4",
       "n": 35,
       "session": 4,
-      "title": "Synthetic Ghadir and placebos",
-      "text": "Lab 3.4 · 25 min Synthetic Ghadir and placebos Build a synthetic control for Ghadir, the only region with the graduate apprenticeship, read the gap after 2023, and run a placebo for every donor region. D3_4_build_synthetic_control.ipynb Donor weights from the pre-period 6 min Pre-period fit and the gap after 2023 5 min In-space placebos for every donor 7 min Rank the post-to-pre error ratios 4 min Set the gap against the truth 3 min ✱ Stretch: An in-time placebo with a false start in 2021",
+      "title": "A synthetic region R11 and placebos",
+      "text": "Lab 3.4 · 25 min A synthetic region R11 and placebos Build a synthetic control for region R11, the only region with the graduate apprenticeship, read the gap after 2023, and run a placebo for every donor region. D3_4_build_synthetic_control.ipynb Donor weights from the pre-period 6 min Pre-period fit and the gap after 2023 5 min In-space placebos for every donor 7 min Rank the post-to-pre error ratios 4 min Set the gap against the truth 3 min ✱ Stretch: An in-time placebo with a false start in 2021",
       "href": "../slides/day3.html#lab-3-4"
     },
     {
@@ -1086,7 +1086,7 @@
       "n": 5,
       "session": 1,
       "title": "Seekers at 59.9 and 60.1 differ in the offer and in almost nothing else",
-      "text": "Regression discontinuity Seekers at 59.9 and 60.1 differ in the offer and in almost nothing else The Fund offers the training track at a need score of 60 or more Just either side of the line, seekers are alike on average, measured or not A jump in employment at the line is the effect of the offer, for seekers at the line The assumption: nothing else changes at 60, and nobody chose their side Request R3 \"Does offering the training help the seekers who sit right at the line?\" This is the design that answers it.",
+      "text": "Regression discontinuity Seekers at 59.9 and 60.1 differ in the offer and in almost nothing else A public employment agency (the case organisation) offers the training track at a need score of 60 or more Just either side of the line, seekers are alike on average, measured or not A jump in employment at the line is the effect of the offer, for seekers at the line The assumption: nothing else changes at 60, and nobody chose their side Request R3 \"Does offering the training help the seekers who sit right at the line?\" This is the design that answers it.",
       "href": "../slides/day4.html#the-line"
     },
     {
@@ -1248,7 +1248,7 @@
       "n": 23,
       "session": 3,
       "title": "The matched estimate survives hidden bias up to a gamma of 1.3",
-      "text": "Lab 4.3, task 2 The matched estimate survives hidden bias up to a gamma of 1.3 Gamma Largest p-value 1.0 (no hidden bias) below 0.0001 1.2 0.0007 1.3 0.055 Estimate: 8.2 points from 3,315 pairs 929 discordant pairs favour the trained seeker, 658 the control Gamma: how many times one seeker of a pair may have the other's odds of training",
+      "text": "Lab 4.3, task 2 The matched estimate survives hidden bias up to a gamma of 1.3 Gamma Largest p-value 1.0 (no hidden bias) below 0.0001 1.2 0.0004 1.3 0.035 1.32 0.065 Estimate: 8.3 points from 3,315 pairs 916 discordant pairs favour the trained seeker, 641 the control Gamma: how many times one seeker of a pair may have the other's odds of training",
       "href": "../slides/day4.html#rosenbaum"
     },
     {
@@ -1275,7 +1275,7 @@
       "n": 26,
       "session": 3,
       "title": "The sensitivity paragraph says what it would take, in plain words",
-      "text": "Lab 4.3, task 5 The sensitivity paragraph says what it would take, in plain words \"The analyst's matched estimate is 8.2 percentage points. It would stop being statistically significant if an unmeasured trait could give one seeker of a pair 1.3 times the other's odds of being trained. In the regression version, a confounder would have to explain 6% of the remaining variation in both training and employment to bring the effect to zero; a hidden confounder as strong as months unemployed could move it by at most 9.3 points.\"",
+      "text": "Lab 4.3, task 5 The sensitivity paragraph says what it would take, in plain words \"The analyst's matched estimate is 8.3 percentage points. It would stop being statistically significant if an unmeasured trait could give one seeker of a pair 1.32 times the other's odds of being trained. In the regression version, a confounder would have to explain 6% of the remaining variation in both training and employment to bring the effect to zero; a hidden confounder as strong as months unemployed could move it by at most 9.3 points.\"",
       "href": "../slides/day4.html#sensitivity-paragraph"
     },
     {
@@ -1293,7 +1293,7 @@
       "n": 28,
       "session": 3,
       "title": "What does a gamma of 1.3 tell the director?",
-      "text": "Checkpoint What does a gamma of 1.3 tell the director? A matched estimate of 8.2 points loses significance at a Rosenbaum gamma of 1.3. Which sentence is right? A hidden trait giving one seeker of a pair 1.3 times the other's odds of training would be enough to make the finding inconclusive Hidden bias raised the odds of training by 30% The corrected effect is 8.2 / 1.3, about 6.3 points The estimate is wrong and should not be reported",
+      "text": "Checkpoint What does a gamma of 1.3 tell the director? A matched estimate of 8.3 points loses significance at a Rosenbaum gamma of about 1.3. Which sentence is right? A hidden trait giving one seeker of a pair 1.3 times the other's odds of training would be enough to make the finding inconclusive Hidden bias raised the odds of training by 30% The corrected effect is 8.3 / 1.3, about 6.4 points The estimate is wrong and should not be reported",
       "href": "../slides/day4.html#check-sensitivity"
     },
     {
@@ -1356,7 +1356,7 @@
       "n": 35,
       "session": 4,
       "title": "A false start finds nothing, which is what a credible design must do",
-      "text": "Lab 4.4, task 3 A false start finds nothing, which is what a credible design must do -0.02 points: placebo start in July 2024, pre-stipend months only (SE 0.12) -0.19 points: men in the same regions, real start (SE 0.06) The placebo date supports parallel trends before the stipend. Men, who received nothing, move slightly with the stipend regions: a small regional shock the triple difference would absorb.",
+      "text": "Lab 4.4, task 3 A false start finds nothing, which is what a credible design must do -0.02 points: placebo start in July 2024, pre-stipend months only (SE 0.12) -0.19 points: men in the same regions, real start (SE 0.06) The placebo date supports parallel trends before the stipend. Men, who received nothing, show -0.19 with an interval that excludes zero, yet the generator planted no shock: with three stipend regions, an error of 0.06 is too small.",
       "href": "../slides/day4.html#falsification"
     },
     {
@@ -1500,7 +1500,7 @@
       "n": 11,
       "session": 0,
       "title": "Keep going",
-      "text": "After the course Keep going Follow-up task: write a design memo for one causal question from your own work, with its data rules, and review it with your manager (labs/followup/README.md). Your analysis stays yours: keep it rerunnable and add the strategy you named as the next check. When effects differ by person: DS-402 Causal Machine Learning and Policy Evaluation.",
+      "text": "After the course Keep going Follow-up task: write a design memo for one causal question from your own work, with its data rules, and review it with your manager (labs/followup/README.md). Your analysis stays yours: keep it rerunnable and add the strategy you named as the next check. When effects differ by group, spill over or fade: DS-406 Measuring the Impact of Data and AI Programmes.",
       "href": "../slides/capstone.html#what-next"
     },
     {

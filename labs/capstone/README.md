@@ -1,6 +1,6 @@
 # Capstone: an observational analysis, defended
 
-An individual analysis of one causal question where no experiment was run. You choose one of the three briefs below on the Rimal Employment Fund's synthetic data, or a public dataset of your own, cleared with the trainer before the end of Day 4. Lab 4.4 is where you choose.
+An individual analysis of one causal question where no experiment was run. You choose one of the three briefs below on the synthetic data of the case organisation (a public employment agency), or a public dataset of your own, cleared with the trainer before the end of Day 4. Lab 4.4 is where you choose.
 
 ## What you submit
 
@@ -41,7 +41,7 @@ Did a follow-up call raise employment within six months? Caseworkers with smalle
 
 Data: `../data/stipend_panel.csv` (13 regions, monthly from January 2023 to June 2026, women and men).
 
-Lab 4.4's question, answered: estimate the stipend's effect on women's employment in Sidr, Thamad and Batin from July 2025, with difference-in-differences and one alternative (a triple difference with men, or a synthetic control per region), with leads, placebo dates and a sensitivity analysis.
+Lab 4.4's question, answered: estimate the stipend's effect on women's employment in regions R02, R06 and R12 from July 2025, with difference-in-differences and one alternative (a triple difference with men, or a synthetic control per region), with leads, placebo dates and a sensitivity analysis.
 
 ### Your own public dataset
 
@@ -49,4 +49,4 @@ Any public dataset with a causal question, cleared with the trainer. It must be 
 
 ## For the trainer
 
-The true effects of the briefs on the Fund's data are in `../data/truth.json` (C1: `subsidy`, C3: `stipend`) and `data/truth_c2.json` (C2). They are in the public repository with the generator (`../prepare_data.py`), so participants can read them: the capstone is assessed on the design, the diagnostics, the sensitivity analysis and the defence, not on recovering the true effect.
+The true effects of the briefs on the agency's data are in `../data/truth.json` (C1: `subsidy`, C3: `stipend`) and `data/truth_c2.json` (C2). They are in the public repository with the generator (`../prepare_data.py`), so participants can read them: the capstone is assessed on the design, the diagnostics, the sensitivity analysis and the defence, not on recovering the true effect.

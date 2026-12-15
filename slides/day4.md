@@ -1,7 +1,7 @@
 ---
 course: "Causal Inference from Observational Data"
 code: "DS-303"
-version: "2027.1.0"
+version: "2027.2.1"
 deck: "day4"
 day: 4
 language: "en"
@@ -57,7 +57,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *Regression discontinuity*
 
-- The Fund offers the training track at a need score of **60 or more**
+- A public employment agency (the case organisation) offers the training track at a need score of **60 or more**
 - Just either side of the line, seekers are alike on average, measured or not
 - A jump in employment at the line is the effect of the offer, for seekers at the line
 - The assumption: nothing else changes at 60, and nobody chose their side
@@ -257,11 +257,12 @@ Run the density test and covariate balance tests at the cut-off, try placebo cut
 | Gamma | Largest p-value |
 | --- | --- |
 | 1.0 (no hidden bias) | below 0.0001 |
-| 1.2 | 0.0007 |
-| 1.3 | 0.055 |
+| 1.2 | 0.0004 |
+| 1.3 | 0.035 |
+| 1.32 | 0.065 |
 
-- Estimate: 8.2 points from 3,315 pairs
-- 929 discordant pairs favour the trained seeker, 658 the control
+- Estimate: 8.3 points from 3,315 pairs
+- 916 discordant pairs favour the trained seeker, 641 the control
 - Gamma: how many times one seeker of a pair may have the other's odds of training
 
 #### [day4#robustness-value] A confounder must explain 6.2% of both training and employment to erase the effect
@@ -297,7 +298,7 @@ The truth for trained seekers of the 2025 intake is 11.0 points. The worry was r
 
 *Lab 4.3, task 5*
 
-- "The analyst's matched estimate is 8.2 percentage points. It would stop being statistically significant if an unmeasured trait could give one seeker of a pair 1.3 times the other's odds of being trained. In the regression version, a confounder would have to explain 6% of the remaining variation in both training and employment to bring the effect to zero; a hidden confounder as strong as months unemployed could move it by at most 9.3 points."
+- "The analyst's matched estimate is 8.3 percentage points. It would stop being statistically significant if an unmeasured trait could give one seeker of a pair 1.32 times the other's odds of being trained. In the regression version, a confounder would have to explain 6% of the remaining variation in both training and employment to bring the effect to zero; a hidden confounder as strong as months unemployed could move it by at most 9.3 points."
 
 #### [day4#sensitivity-tools] Pick the sensitivity analysis that matches the estimator
 
@@ -314,11 +315,11 @@ The truth for trained seekers of the 2025 intake is 11.0 points. The worry was r
 
 *Checkpoint*
 
-**Question:** A matched estimate of 8.2 points loses significance at a Rosenbaum gamma of 1.3. Which sentence is right?
+**Question:** A matched estimate of 8.3 points loses significance at a Rosenbaum gamma of about 1.3. Which sentence is right?
 
 - A. A hidden trait giving one seeker of a pair 1.3 times the other's odds of training would be enough to make the finding inconclusive
 - B. Hidden bias raised the odds of training by 30%
-- C. The corrected effect is 8.2 / 1.3, about 6.3 points
+- C. The corrected effect is 8.3 / 1.3, about 6.4 points
 - D. The estimate is wrong and should not be reported
 
 #### [day4#lab-4-3] How strong a hidden confounder must be
@@ -403,7 +404,7 @@ Take an earlier analyst's matched estimate made without education, find the conf
 - **-0.02** points: placebo start in July 2024, pre-stipend months only (SE 0.12)
 - **-0.19** points: men in the same regions, real start (SE 0.06)
 
-The placebo date supports parallel trends before the stipend. Men, who received nothing, move slightly with the stipend regions: a small regional shock the triple difference would absorb.
+The placebo date supports parallel trends before the stipend. Men, who received nothing, show -0.19 with an interval that excludes zero, yet the generator planted no shock: with three stipend regions, an error of 0.06 is too small.
 
 #### [day4#capstone-briefs] Choose your capstone brief today
 
