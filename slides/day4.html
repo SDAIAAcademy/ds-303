@@ -148,6 +148,28 @@ sharp.coef, sharp.ci, sharp.bws                  # estimate, intervals, bandwidt
   <aside class="notes"><p>Density just left 0.0098, just right 0.0172. Ask the room who could move a score: the caseworkers who enter part of it. The data cannot say why; the programme team can.</p></aside>
 </section>
 
+<section class="slide" id="density-worked" data-lo="LO4" data-label="Worked: the density test">
+  <div class="kicker">Lab 4.2, worked</div>
+  <h2>The density test puts a number on the step in the histogram</h2>
+  <div class="cols cols-2">
+    <table class="t small">
+      <tr><th>Half points from</th><th class="num">Seekers</th></tr>
+      <tr><td>58.5, 59.0, 59.5</td><td class="num">299, 298, 276</td></tr>
+      <tr class="hl"><td>60.0, 60.5, 61.0</td><td class="num">448, 460, 434</td></tr>
+      <tr><td>61.5, 62.0, 62.5</td><td class="num">316, 292, 276</td></tr>
+    </table>
+    <ol class="bullets small">
+      <li>rddensity estimates the density at 60 from each side: 0.0098 below, 0.0172 above.</li>
+      <li>As counts: 0.0098 × 60,000 = 588 a score point, about 294 a half point, like the bins below.</li>
+      <li>Above, it is 0.0172 / 0.0098 = 1.76 times as high.</li>
+      <li>If nobody sorted, the two would meet; the test gives p&nbsp;=&nbsp;2&nbsp;×&nbsp;10⁻⁹.</li>
+      <li>The stretch counts about 532 extra seekers just above 60.</li>
+    </ol>
+  </div>
+  <div class="callout note mt-s"><b>What the test cannot say:</b> why the scores moved.</div>
+  <aside class="notes"><p>From the solution run of Lab 4.2 in full mode: the counts per half point (task 1), the two densities and the p-value, 1.7 × 10⁻⁹ (task 2), and the stretch's excess of 532 (the three half points from 60 hold 1,342 seekers; the stretch subtracts three times the mean of the six half points from 61.5 to 64, which are not all on the slide). By hand: 0.0098 × 60,000 = 588 and 588 / 2 = 294; 0.0172 / 0.0098 = 1.755. The density is per score point over all 60,000 seekers. The generator moved 445 seekers; the excess count is an estimate, so it is near that, not equal to it. The local fit at the boundary gives a higher density above than the raw bins (0.0172 × 60,000 / 2 = 516 per half point against 434 to 460), which is why the test is read for its p-value, not for counts.</p></aside>
+</section>
+
 <section class="slide" id="covariate-jumps" data-lo="LO4">
   <div class="kicker">Lab 4.2, task 3</div>
   <h2>Seekers just above the line have been unemployed two months longer</h2>
@@ -242,6 +264,20 @@ sharp.coef, sharp.ci, sharp.bws                  # estimate, intervals, bandwidt
     </ul>
   </div>
   <aside class="notes"><p>Rosenbaum bounds for McNemar's test: under hidden bias up to gamma, the chance that the trained seeker is the employed one in a discordant pair is at most gamma / (1 + gamma). Gamma 1.32 is modest: a confounder that raised the odds of training by about a third within pairs would remove significance (not necessarily the effect).</p></aside>
+</section>
+
+<section class="slide" id="rosenbaum-worked" data-lo="LO6" data-label="Worked: one gamma">
+  <div class="kicker">Lab 4.3, worked</div>
+  <h2>At a gamma of 1.32, hidden bias could give the trained 886 of 1,557 wins</h2>
+  <ol class="bullets small">
+    <li>Only discordant pairs count: 916 where only the trained seeker found work, 641 where only the control did.</li>
+    <li>With no hidden bias, each is a coin toss: expect 1,557 × 0.5 = 778.5, give or take 19.7.</li>
+    <li>916 is 7 standard deviations above that: p is below 0.0001.</li>
+    <li>A gamma of 1.32 may tilt each toss to 1.32 / 2.32 = 0.569 for the trained.</li>
+    <li>Then expect up to 1,557 × 0.569 = 886, give or take 19.5.</li>
+    <li>916 is only 1.5 standard deviations above, and the bound on p is 0.065.</li>
+  </ol>
+  <aside class="notes"><p>The discordant counts and the bounds are printed by the solution run of Lab 4.3 (task 1: 916 and 641; task 2: the bound at gamma 1.20 is 0.0004 and at 1.32 is 0.0646). The lab computes the bound exactly from the binomial distribution (U.rosenbaum_p); the slide uses the normal approximation to show where it comes from. By hand: the standard deviation is the square root of 1,557 × 0.5 × 0.5 = 19.7, and of 1,557 × 0.569 × 0.431 = 19.5; (916 - 778.5) / 19.7 = 7.0; (916 - 885.9) / 19.5 = 1.54, whose one-sided normal tail is 0.062, close to the exact 0.065. The bound is the worst case over every pattern of hidden bias up to gamma, which is why it is an upper bound on the p-value, not an estimate of it. In plain words: the finding survives a hidden trait that tilts the odds of training within a pair by up to 1.3 to 1.</p></aside>
 </section>
 
 <section class="slide" id="robustness-value" data-lo="LO6">
@@ -379,6 +415,20 @@ rv = (np.sqrt(f**4 + 4 * f**2) - f**2) / 2
     <tr><td>Triple difference with men</td><td>kept as a check</td></tr>
   </table>
   <aside class="notes"><p>"At least two alternatives" (LO5) means alternatives with reasons, not a list of methods. The reasons come from the inventory and the access limits.</p></aside>
+</section>
+
+<section class="slide" id="alternatives-worked" data-lo="LO5" data-label="Worked: the alternatives">
+  <div class="kicker">Lab 4.4, worked</div>
+  <h2>Test every alternative against the inventory with the same three questions</h2>
+  <ol class="bullets small">
+    <li>Ask: what does it need, what is granted, and what would change the verdict?</li>
+    <li>Matching needs person-level records, refused until an agreement is signed. Even then, take-up is not the question: every registered woman was eligible.</li>
+    <li>Regression discontinuity needs a score and a line; the eligibility rule has neither.</li>
+    <li>Synthetic control needs a long past and clean donors: 30 months, ten regions. Kept as a check.</li>
+    <li>Triple difference: men in the same regions, if the stipend missed them. Kept as a check.</li>
+    <li>The 2024 household survey ends before the stipend: it cannot measure the outcome.</li>
+  </ol>
+  <aside class="notes"><p>From the solution run of Lab 4.4: task 1 prints the inventory with its access column (aggregates by region, month and sex granted; payments by person refused while a data-sharing agreement is pending; the household survey granted for 2024 only; the eligibility rule with no score or cut-off) and the panel's size (13 regions, 42 months); task 2 prints the choice with the four alternatives and their verdicts. Thirty months before July 2025 is January 2023 to June 2025. The survey line is not one of the lab's four alternatives; it shows that a granted source can still be useless for the question. Teach the habit: write the reason, not the method's name. "Rejected: access refused" can change when an agreement is signed; "rejected: no cut-off" cannot. The next slide tests the chosen design and the men's check.</p></aside>
 </section>
 
 <section class="slide" id="falsification" data-lo="LO5">

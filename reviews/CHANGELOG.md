@@ -1,5 +1,13 @@
 # Changes
 
+## 2027.3.0 (2026-12-15)
+
+Source: the follow-up to the review of the Data Science experiments courses (pace and LO6 practice).
+
+- Pace: twelve worked-example slides, each built from a printed output of the lab solutions (all rerun in full mode). Day 1: `paths-by-hand` (four paths sorted by the first arrow and by colliders). Day 2: `score-tails-worked` (counterparts in each tail of the score), `reused-controls-worked` (the most used controls and reuse without replacement), `weight-spread-worked` (quartiles, largest weight and totals of the weights), `aipw-worked` (the correction and the interval of AIPW). Day 3: `did-by-year-worked` (the 4.21 as six yearly gaps), `event-time-by-cohort` (each event-study point as a weighted average of cohorts), `overall-from-cohorts` (the 3.26 weighted by regions and years), `rank-test-worked` (the placebo p-value and its floor). Day 4: `density-worked` (the density test against the histogram), `rosenbaum-worked` (one gamma by hand), `alternatives-worked` (each alternative against the inventory). Words a day with tables and code not counted: 1,833, 1,606, 1,876 and 1,732 before; 1,950, 1,974, 2,245 and 2,043 after.
+- Accuracy: the matched estimate's bootstrap interval is 10.1 to 13.4, as the solution run of Lab 2.2 prints (slide `matched-estimate` and the answer key said 10.4 to 12.9).
+- Questions: two exam-style practice questions on sensitivity (LO6): `q-sens-22` (a Rosenbaum bound worked from discordant pairs) and `q-sens-23` (reading a benchmark bound). LO6 now has five practice questions; practice pool: 36.
+
 ## 2027.2.1 (2026-12-15)
 
 Source: the independent review of the Data Science experiments courses.

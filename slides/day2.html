@@ -100,6 +100,26 @@ ps = fit.predict(rec)</code></pre>
   <aside class="notes"><p>This is the responsible-use point of the catalog: report whom the overlap drops, by sex and region. Ask the room what the director should be told about the 2,716 well-paid seekers.</p></aside>
 </section>
 
+<section class="slide" id="score-tails-worked" data-lo="LO2" data-label="Worked: the two tails">
+  <div class="kicker">Lab 2.1, worked</div>
+  <h2>Count the counterparts in each tail before you choose the estimand</h2>
+  <div class="cols cols-2">
+    <table class="t small">
+      <tr><th>Score band</th><th class="num">Seekers</th><th class="num">Trained</th><th class="num">Untrained</th></tr>
+      <tr><td>Below 0.05</td><td class="num">23,727</td><td class="num">614</td><td class="num">23,113</td></tr>
+      <tr><td>Above 0.95</td><td class="num">23</td><td class="num">20</td><td class="num">3</td></tr>
+    </table>
+    <ol class="bullets small">
+      <li>Half the trained score above 0.25; half the untrained below 0.06.</li>
+      <li>Below 0.05, each trained seeker has about 38 untrained like them: 23,113 / 614.</li>
+      <li>For the average effect, those 614 stand for all 23,727, each with a weight above 1 / 0.05 = 20.</li>
+      <li>Above 0.95, 20 trained seekers share 3 controls, so matching must reuse them.</li>
+    </ol>
+  </div>
+  <div class="callout note mt-s"><b>The estimand decides which tail hurts.</b> The effect on the trained needs controls only where the trained are.</div>
+  <aside class="notes"><p>Every count is printed by the solution run of Lab 2.1: task 2 prints the score quartiles by group (medians 0.25 for the trained and 0.06 for the untrained), task 4 the two bands (23,727 below 0.05, of whom 614 trained; 23 above 0.95, of whom 20 trained). The untrained counts are the differences, and 23,113 / 614 = 37.6. A trained seeker below 0.05 has a weight of 1 / score, so above 20; Lab 2.3 shows the largest, 1,993. Ask which tail matters for request R1, the effect on the trained: the right one, where 20 trained seekers compete for 3 controls.</p></aside>
+</section>
+
 <section class="slide" id="ps-model-choices" data-lo="LO2">
   <div class="kicker">What goes into the model</div>
   <h2>A propensity model is chosen for balance, not for accuracy</h2>
@@ -182,11 +202,34 @@ ok = abs(logit[best] - logit[ti]) &lt;= 0.2 * logit.std()</code></pre>
   <h2>The matched effect on the trained is 11.7 points; the truth is 11.0</h2>
   <div class="cols cols-3">
     <div class="stat"><div class="big">11.7</div><div class="lbl">matched ATT, points</div></div>
-    <div class="stat"><div class="big">10.4 to 12.9</div><div class="lbl">bootstrap 95% interval</div></div>
+    <div class="stat"><div class="big">10.1 to 13.4</div><div class="lbl">bootstrap 95% interval</div></div>
     <div class="stat"><div class="big">11.0</div><div class="lbl">true ATT</div></div>
   </div>
   <p class="small mt">The bootstrap held the propensity model fixed, so the interval is a little too narrow. Matching without replacement (stretch): 6,285 pairs, 11.1 points.</p>
   <aside class="notes"><p>Compare with the naive -4.2 points from yesterday. Then the honest caveat: the interval treats the score as known. A bootstrap that refits the model each time, or the matching-specific standard errors of the literature, is wider.</p></aside>
+</section>
+
+<section class="slide" id="reused-controls-worked" data-lo="LO2" data-label="Worked: reused controls">
+  <div class="kicker">Lab 2.2, worked</div>
+  <h2>Five controls carry 88 pairs, so a few seekers weigh heavily</h2>
+  <div class="cols cols-2">
+    <table class="t small">
+      <tr><th>Control</th><th class="num">Months unemployed</th><th class="num">Score</th><th class="num">Pairs</th></tr>
+      <tr><td>Woman, R09</td><td class="num">38</td><td class="num">0.90</td><td class="num">22</td></tr>
+      <tr><td>Man, R07</td><td class="num">48</td><td class="num">0.93</td><td class="num">21</td></tr>
+      <tr><td>Man, R11</td><td class="num">32</td><td class="num">0.76</td><td class="num">16</td></tr>
+      <tr><td>Woman, R09</td><td class="num">45</td><td class="num">0.77</td><td class="num">15</td></tr>
+      <tr><td>Man, R08</td><td class="num">48</td><td class="num">0.84</td><td class="num">14</td></tr>
+    </table>
+    <ol class="bullets small">
+      <li>7,567 pairs use 5,338 controls; 4,165 controls serve one pair each.</li>
+      <li>So 3,402 pairs share 1,173 controls, about 3 each.</li>
+      <li>The five above serve 22 + 21 + 16 + 15 + 14 = 88 pairs.</li>
+      <li>If one of them is unusual, 22 pairs move together. The bootstrap, 10.1 to 13.4, carries that risk.</li>
+      <li>Without reuse: 6,285 pairs and 11.1 points, but 1,282 trained seekers lose their match.</li>
+    </ol>
+  </div>
+  <aside class="notes"><p>Every figure is printed by the solution run of Lab 2.2 in full mode: task 1 (7,567 matched to 5,338 distinct controls), task 3 (the bootstrap interval, 100 draws, propensity model held fixed), task 5 (4,165 controls used once, the five most used controls with their sex, region, months unemployed, prior wage and score) and the stretch (6,285 pairs without replacement, 11.1 points, largest |SMD| 0.054). The differences are by hand: 7,567 - 4,165 = 3,402 pairs; 5,338 - 4,165 = 1,173 controls; 3,402 / 1,173 = 2.9; 7,567 - 6,285 = 1,282. Three of the five had no prior wage. The trade: with reuse, every trained seeker keeps a match and a few controls count many times; without it, each control counts once and the estimate describes fewer trained seekers. The untrained pool has few seekers like them, which is the right tail of Lab 2.1.</p></aside>
 </section>
 
 <section class="slide" id="balance-is-not-proof" data-lo="LO2">
@@ -259,6 +302,29 @@ ok = abs(logit[best] - logit[ti]) &lt;= 0.2 * logit.std()</code></pre>
   </div>
   <div class="callout warn mt"><b>What goes wrong.</b> Poor overlap turns into a handful of enormous weights; balance fails and the estimate follows a few seekers.</div>
   <aside class="notes"><p>Kish's effective sample size: the square of the sum of weights over the sum of squares. 370 effective trainees from 7,567 means the estimate rests on a few well-paid trainees with tiny scores. Always print the largest weight and the effective sample size next to a weighted estimate.</p></aside>
+</section>
+
+<section class="slide" id="weight-spread-worked" data-lo="LO2" data-label="Worked: the weights">
+  <div class="kicker">Lab 2.3, worked</div>
+  <h2>Half the trained weigh 4 or less, and a few weigh hundreds</h2>
+  <div class="cols cols-2">
+    <table class="t small">
+      <tr><th>Weights of the 7,567 trained</th><th class="num">Value</th></tr>
+      <tr><td>A quarter below</td><td class="num">2.1</td></tr>
+      <tr><td>Median</td><td class="num">4.0</td></tr>
+      <tr><td>A quarter above</td><td class="num">8.2</td></tr>
+      <tr><td>Mean</td><td class="num">9.4</td></tr>
+      <tr class="hl"><td>Largest</td><td class="num">1,993</td></tr>
+    </table>
+    <ol class="bullets small">
+      <li>A trained seeker's weight is 1 / score: the median, 4.0, means a score of 0.25.</li>
+      <li>The largest, 1,993, means a score of about 0.0005.</li>
+      <li>The mean is over twice the median: the tail pulls it up.</li>
+      <li>Each group's weights should add up to about the intake, 60,000. The untrained reach 60,025; the trained 71,472, 19% too many.</li>
+      <li>After trimming: largest weight 20, Kish's size 4,189 instead of 370.</li>
+    </ol>
+  </div>
+  <aside class="notes"><p>Every figure is printed by the solution run of Lab 2.3: task 1 prints the summary of the trained weights (quartiles 2.1, 4.0 and 8.2, mean 9.4, largest 1,993) and the two totals; task 2 the effective size, 370 of 7,567; task 4 the largest weight after trimming, 20, and the trimmed effective size, 4,189. By hand: 1 / 4.0 = 0.25, which is the trained median score in Lab 2.1; 1 / 1,993 = 0.0005; 71,472 / 60,000 = 1.19. With a right model the total of 1 / score over the trained has the intake as its expected value; a total far from it says a few weights dominate. The Hájek estimate divides by the total, so the 19% does not bias it by itself; it is a warning, not a correction. The habit to teach: print the quartiles, the largest weight, each group's total and the effective size next to any weighted estimate.</p></aside>
 </section>
 
 <section class="slide" id="trimming" data-lo="LO2">
@@ -349,6 +415,21 @@ se = psi.std(ddof=1) / np.sqrt(len(psi))   # 95% interval 6.3 to 12.5</code></pr
     <li>Propensity model right: the weighted residuals repair the outcome model's bias</li>
   </ul>
   <aside class="notes"><p>The standard error comes from the influence function: no bootstrap needed. The interval is wide (6.3 to 12.5) because the untrimmed weights are still in the correction term.</p></aside>
+</section>
+
+<section class="slide" id="aipw-worked" data-lo="LO2" data-label="Worked: AIPW">
+  <div class="kicker">Lab 2.4, worked</div>
+  <h2>The correction moves the estimate by half a point; the weights widen the interval</h2>
+  <ol class="bullets small">
+    <li>The outcome model alone gives 9.9 points.</li>
+    <li>AIPW adds the weighted mean of that model's errors: 9.4 - 9.9, about -0.5 points.</li>
+    <li>The spread of the per-seeker values psi gives the standard error: 1.6 points.</li>
+    <li>The interval is 9.4 ± 1.96 × 1.6 = 9.4 ± 3.1, so 6.3 to 12.5.</li>
+    <li>A bootstrap that refits both models gives 6.1 to 11.9, about as wide.</li>
+    <li>Why so wide: the seeker with a weight of 1,993 brings 1,993 times its error into psi.</li>
+  </ol>
+  <div class="callout tip mt-s"><b>Before you report AIPW,</b> look at overlap again: extreme weights sit in its correction.</div>
+  <aside class="notes"><p>From the solution run of Lab 2.4 in full mode: the outcome-model estimate, 9.9 (task 1); AIPW 9.4 with the interval 6.3 to 12.5 (task 2); the stretch bootstrap, 6.1 to 11.9 (both models refitted in each draw). The standard error, 0.0161 on the probability scale, is stored with the estimate in the lab's reference file (d2_4, "aipw"); 1.96 × 1.61 = 3.15. The mean of psi is the outcome model's average difference plus the mean of the two weighted residual terms, so the correction is the difference of the two printed estimates. The weight of 1,993 is Lab 2.3's largest. Trimming the scores, as in Lab 2.3, would shrink the correction term's spread.</p></aside>
 </section>
 
 <section class="slide" id="ranking" data-lo="LO2">

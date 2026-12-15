@@ -24,7 +24,7 @@ Effects on employment are in percentage points of the probability of employment 
 | Lab | Planted | What a correct run shows |
 |---|---|---|
 | 2.1 Propensity model | Overlap failure above a prior wage of 15,000 riyals | 7,567 trained (12.6%); 39.6% of seekers outside [0.05, 0.95], almost all below 0.05 and with a higher prior wage (9.3k against 3.1k); men 45% outside, women 33%. Adding distance (an instrument) raises it to 42.3% |
-| 2.2 Matching | Same | Caliper 0.2 SD: all 7,567 matched, largest SMD 0.92 → 0.028; ATT 11.7 (10.4 to 12.9) against a truth of 11.0; the most used control serves 22 trained seekers. Without replacement: 6,285 pairs, 11.1 |
+| 2.2 Matching | Same | Caliper 0.2 SD: all 7,567 matched, largest SMD 0.92 → 0.028; ATT 11.7 (10.1 to 13.4) against a truth of 11.0; the most used control serves 22 trained seekers. Without replacement: 6,285 pairs, 11.1 |
 | 2.3 Weighting | Same | Untrimmed IPW 15.1 (truth 10.2), largest weight 1,993, ESS of the trained 370, prior wage SMD 0.50. Trimmed to [0.05, 0.95]: 60.4% kept, 11.0 against 11.1 for the kept; women 37% of the dropped and 50% of the kept |
 | 2.4 Augmented weighting | A weak propensity model and a weak outcome model | g-computation 9.9, AIPW 9.4 (6.3 to 12.5); weak propensity model: IPW −3.8, AIPW 9.9; weak outcome model: outcome model −3.8, AIPW 18.2 |
 

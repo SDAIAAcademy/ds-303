@@ -81,6 +81,31 @@ fit.params["treated:post"]   # 4.21, clustered standard error 0.12</code></pre>
   <aside class="notes"><p>One number averages a growing effect. Ask what the director should be told: the average over six years, or the path? The path, which is the event study of the next session.</p><p>Stretch result: women 5.58 points, men 3.10; the generator made the effect 1.3 and 0.8 times the average.</p></aside>
 </section>
 
+<section class="slide" id="did-by-year-worked" data-lo="LO3" data-label="Worked: year by year">
+  <div class="kicker">Lab 3.1, worked</div>
+  <h2>The 4.21 averages six yearly gaps, each above the gap before 2021</h2>
+  <div class="cols cols-2">
+    <table class="t small">
+      <tr><th>Year</th><th class="num">Gap</th><th class="num">Gap minus 0.90</th></tr>
+      <tr><td>2018 to 2020, mean</td><td class="num">0.90</td><td class="num"></td></tr>
+      <tr><td>2021</td><td class="num">2.57</td><td class="num">1.67</td></tr>
+      <tr><td>2022</td><td class="num">3.64</td><td class="num">2.74</td></tr>
+      <tr><td>2023</td><td class="num">4.68</td><td class="num">3.78</td></tr>
+      <tr><td>2024</td><td class="num">5.89</td><td class="num">4.99</td></tr>
+      <tr><td>2025</td><td class="num">6.52</td><td class="num">5.62</td></tr>
+      <tr><td>2026</td><td class="num">7.38</td><td class="num">6.48</td></tr>
+    </table>
+    <ol class="bullets small">
+      <li>Before 2021 the gap was 0.83, 1.32 and 0.55: a mean of 2.70 / 3 = 0.90.</li>
+      <li>Subtract 0.90 from each later gap: that removes the fixed difference between the groups.</li>
+      <li>The six results run from 1.67 in 2021 to 6.48 in 2026.</li>
+      <li>Their mean is 25.28 / 6 = 4.21, the estimate of the last two slides.</li>
+    </ol>
+  </div>
+  <div class="callout note mt-s"><b>In plain words.</b> One estimate hides an effect that grew almost fourfold; a director needs the path too.</div>
+  <aside class="notes"><p>The yearly gaps are printed by the solution run of Lab 3.1, task 5 (first adopters minus never treated, by year). The rest is arithmetic: 0.83 + 1.32 + 0.55 = 2.70; the six differences add up to 25.28; 25.28 / 6 = 4.213, which matches the 4.21 the lab computes from period means and from the regression. With the same years in every region, the difference of period means and the mean of yearly differences are the same number. 6.48 / 1.67 = 3.9. The path is what the event study of session 2 estimates, cohort by cohort.</p></aside>
+</section>
+
 <section class="slide" id="did-by-sex" data-lo="LO3">
   <div class="kicker">Responsible use</div>
   <h2>Report the effect for women and men, not only the total</h2>
@@ -141,6 +166,28 @@ fit.params["treated:post"]   # 4.21, clustered standard error 0.12</code></pre>
   </figure>
   <p class="small">Event time counts years from adoption: 0 is the adoption year, -1 the year before.</p>
   <aside class="notes"><p>Leads -5 to -2 are within about 0.35 of zero. Lead -1 is -0.54 with an interval of -0.80 to -0.28, and it comes from one cohort. Lead -3 (0.29, 0.11 to 0.52) also misses zero: with two or three regions per cohort these intervals are too narrow (the notes of the two-way fixed effects slide give the size), so read small leads by size, not by whether the bar crosses zero. The lags trace the growing effect and sit near the truth.</p></aside>
+</section>
+
+<section class="slide" id="event-time-by-cohort" data-lo="LO3" data-label="Worked: cohorts to event time">
+  <div class="kicker">Lab 3.2, worked</div>
+  <h2>Each point of the event study averages the cohorts, weighted by their regions</h2>
+  <div class="cols cols-2">
+    <table class="t small">
+      <tr><th>Cohort</th><th class="num">Regions</th><th class="num">Year before adoption</th><th class="num">Adoption year</th></tr>
+      <tr><td>2021</td><td class="num">2</td><td class="num">-0.78</td><td class="num">2.02</td></tr>
+      <tr><td>2022</td><td class="num">3</td><td class="num">-0.04</td><td class="num">1.71</td></tr>
+      <tr><td>2023</td><td class="num">3</td><td class="num">-0.07</td><td class="num">1.48</td></tr>
+      <tr class="hl"><td>2024</td><td class="num">2</td><td class="num">-1.76</td><td class="num">2.84</td></tr>
+      <tr><td>Event study</td><td class="num">10</td><td class="num">-0.54</td><td class="num">1.93</td></tr>
+    </table>
+    <ol class="bullets small">
+      <li>Event time -1: (2 × -0.78 + 3 × -0.04 + 3 × -0.07 + 2 × -1.76) / 10 = -0.54.</li>
+      <li>Without the 2024 cohort: -1.89 / 8 = -0.24. Two regions make most of the dip.</li>
+      <li>Event time 0: 19.29 / 10 = 1.93; the 2024 cell starts from its dip year.</li>
+      <li>Event time 5 is the 2021 cohort alone: two regions.</li>
+    </ol>
+  </div>
+  <aside class="notes"><p>The cells are printed by the solution run of Lab 3.2: the group-time table (task 1), the event-study estimates (task 2: -0.54 at -1, 1.93 at 0, 6.84 at 5) and the leads by cohort (task 3). The course's estimator weights each cell by the cohort's number of regions (U.aggregate). By hand: -1.56 - 0.12 - 0.21 - 3.52 = -5.41; without the 2024 cohort, -1.89 over 8 regions; 4.04 + 5.13 + 4.44 + 5.68 = 19.29. Event time 5 equals the 2021 cohort's 2026 cell, 6.84. The 2024 cell at event time 0, 2.84, is measured from the dip year, so it is too high. Read the cohort table under every event-study plot: a pooled lead can hide one cohort's dip, and a late lag can rest on one cohort. The next slide asks why the 2024 cohort dipped.</p></aside>
 </section>
 
 <section class="slide" id="anticipation" data-lo="LO3">
@@ -239,6 +286,27 @@ fit.params["treated:post"]   # 4.21, clustered standard error 0.12</code></pre>
   <aside class="notes"><p>Both numbers are LO3's evidence ("two-way fixed-effects and staggered estimates with an explanation of the gap"). The fixed-effects standard error was 0.38 with 13 clusters; it looks precise and is centred on the wrong value. Why within cohorts: a plain resample of 13 regions draws none of the three never-treated regions about once in 30 draws ((10/13)^13 = 0.033), and then there is no control at all. Why too narrow: a bootstrap within a stratum of two or three regions understates its spread; rerunning the generator 200 times with fresh noise gives this estimator a standard deviation of 0.14 points, against 0.09 from the bootstrap. Not-yet-treated regions adopt later and serve as controls only before their own start.</p></aside>
 </section>
 
+<section class="slide" id="overall-from-cohorts" data-lo="LO3" data-label="Worked: the overall effect">
+  <div class="kicker">Lab 3.3, worked</div>
+  <h2>The overall 3.26 weights each cohort by its regions and its years since adoption</h2>
+  <div class="cols cols-2">
+    <table class="t small">
+      <tr><th>Cohort</th><th class="num">Regions</th><th class="num">Years</th><th class="num">Cells</th><th class="num">Effect</th></tr>
+      <tr><td>2021</td><td class="num">2</td><td class="num">6</td><td class="num">12</td><td class="num">3.79</td></tr>
+      <tr><td>2022</td><td class="num">3</td><td class="num">5</td><td class="num">15</td><td class="num">3.57</td></tr>
+      <tr><td>2023</td><td class="num">3</td><td class="num">4</td><td class="num">12</td><td class="num">2.98</td></tr>
+      <tr><td>2024</td><td class="num">2</td><td class="num">3</td><td class="num">6</td><td class="num">1.97</td></tr>
+    </table>
+    <ol class="bullets small">
+      <li>Each region-year after adoption is one cell: 12 + 15 + 12 + 6 = 45.</li>
+      <li>Overall: (12 × 3.79 + 15 × 3.57 + 12 × 2.98 + 6 × 1.97) / 45 = 3.26.</li>
+      <li>The 2021 cohort's six years, with their larger late effects, fill 12 cells; the 2024 cohort fills 6.</li>
+      <li>So a new region's first year brings about 1.9 points (Lab 3.2), not 3.26.</li>
+    </ol>
+  </div>
+  <aside class="notes"><p>The cohort effects are printed by the solution run of Lab 3.3, task 2 (group-time, one year of anticipation, each the mean of the cohort's cells after adoption), with the overall 3.26. The course's estimator weights each cell by its cohort's regions (U.aggregate), so the overall equals the cohort effects weighted by regions times years: 45.48 + 53.55 + 35.76 + 11.82 = 146.61, and 146.61 / 45 = 3.258. The 1.9 is the adoption-year point of Lab 3.2's event study (1.93, no anticipation). Other weightings exist; Callaway and Sant'Anna also report effects by cohort and by event time, and the report should say which summary it gives. For request R2: regions that adopt next year should expect the event study's early years first, not the overall average.</p></aside>
+</section>
+
 <section class="slide" id="forbidden-comparisons" data-lo="LO3">
   <div class="kicker">Lab 3.3, task 4</div>
   <h2>Using early adopters as controls erases the late adopters' effect</h2>
@@ -334,6 +402,21 @@ fit.params["treated:post"]   # 4.21, clustered standard error 0.12</code></pre>
   <p class="small mt">Rank 1 of 13: p = 1/13 = 0.077, the smallest this design can give.</p>
   <div class="callout note mt"><b>In plain words.</b> A placebo pretends a donor region got the programme and runs the same method on it. The ratio divides the misfit after 2023 by the misfit before.</div>
   <aside class="notes"><p>The ratio divides the post-period misfit by the pre-period one, so a region that was hard to fit does not look like an effect. With 13 regions the test cannot reach 5%: that is a property of the design, and the report says so.</p></aside>
+</section>
+
+<section class="slide" id="rank-test-worked" data-lo="LO4" data-label="Worked: the rank test">
+  <div class="kicker">Lab 3.4, worked</div>
+  <h2>The placebo p-value is a count of regions, so the design sets its floor</h2>
+  <ol class="bullets small">
+    <li>Before 2023, synthetic R11 misses the real region by 0.26 points.</li>
+    <li>After 2023 the ratio is 11.65, so the misfit is about 11.65 × 0.26 = 3.0 points.</li>
+    <li>The 12 donors get the same test; their ratios run from 0.73 to 2.58.</li>
+    <li>With no effect, R11's ratio is one draw among 13: any rank is equally likely.</li>
+    <li>p = 1 / 13 = 0.077. Had R11 ranked third, p = 3 / 13 = 0.23.</li>
+    <li>Reaching 0.05 needs rank 1 among at least 20 regions.</li>
+  </ol>
+  <div class="callout warn mt-s"><b>With 13 regions, 0.077 is the strongest result the design allows.</b></div>
+  <aside class="notes"><p>Inputs from the solution run of Lab 3.4: the pre-period RMSPE (0.26, task 2), the thirteen ratios (task 3: R11 11.65, R10 2.58 down to R13 0.73) and the rank (task 4: 1 of 13, p = 0.077). The post-period misfit, 11.65 × 0.26 = 3.03, is arithmetic from those two printed figures; it is above the mean gap of 2.89 because a root mean square is never below the mean of the same gaps, and these gaps grow over the first year. The two what-ifs (rank 3, 20 regions) are arithmetic, not lab results. Abadie (2021) describes this permutation logic.</p></aside>
 </section>
 
 <section class="slide" id="scm-truth" data-lo="LO4">

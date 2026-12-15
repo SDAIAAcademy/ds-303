@@ -205,6 +205,18 @@
   <aside class="notes"><p>Open with nothing adjusted means: no collider on the path. The 19 open backdoor paths all run through one of the six covariates, which is why Lab 1.3's answer is that set.</p><p>The need score is a good discussion: it is the strongest predictor of training, and still not a confounder.</p></aside>
 </section>
 
+<section class="slide" id="paths-by-hand" data-lo="LO1" data-label="Worked: four paths">
+  <div class="kicker">Lab 1.2, worked</div>
+  <h2>Two questions sort any path: where does the first arrow point, and do arrowheads meet?</h2>
+  <ol class="bullets small">
+    <li><code>trained ← months_unemployed → employed_12m</code>: the first arrow points into training, so it is a backdoor path. Nothing meets, so it is open. Adjust for months unemployed to block it.</li>
+    <li><code>trained → interviews_6m → employed_12m</code>: every arrow points forward, so it is causal. Leave it open.</li>
+    <li><code>trained → survey_responded ← employed_12m</code>: two arrowheads meet at the reply, a collider, so it is blocked. Adjusting for the reply opens it.</li>
+    <li><code>trained ← age → need_score ← education → employed_12m</code>: a backdoor path, blocked at the need score. The need score is a collider on 46 paths.</li>
+  </ol>
+  <aside class="notes"><p>The four paths are printed by the solution run of Lab 1.2: the first two among the five shortest paths (task 2), the last two among the examples of blocked paths with their colliders (task 4), which also prints how often each collider blocks a path (need score 46, interviews 9, survey reply 1; a path can have more than one collider, so these add up to more than the 49 blocked paths). Lab 1.2 asks the same two questions of all 70 paths; by hand, ask them of every path that a variable you plan to adjust for sits on. Path 2 has a twin, the direct arrow from training to employment. Ask the room which of the four an analysis of survey responders only would change: path 3, which it opens. That is the collider estimate of 4.5 points in session 4.</p></aside>
+</section>
+
 <section class="slide" id="graphs-in-code" data-lo="LO1">
   <div class="kicker">Tools</div>
   <h2>A graph in code can be tested, not only drawn</h2>

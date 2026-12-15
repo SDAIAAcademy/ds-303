@@ -996,6 +996,68 @@
       "timer": 90
     },
     {
+      "id": "q-sens-22",
+      "type": "single",
+      "prompt": "An analyst matched 2,000 pairs of seekers to study a coaching call. In 420 pairs only the coached seeker found work within 6 months; in 330 pairs only the control did. In the other pairs both or neither found work. The director asks whether the finding stays significant at the 5% level if a hidden trait gives one seeker of a pair up to 1.2 times the other's odds of being coached. Which answer is right?",
+      "options": [
+        "Yes: the coached seeker won 56% of the 750 pairs, which is above the 54.5% that bias could explain",
+        "No: bias could give the coached seeker about 409 of 750; 420 is within one standard deviation",
+        "Yes: with no hidden bias the p-value is about 0.0006, which is far below the 5% level reports use",
+        "No: a gamma of 1.2 means hidden bias explains 20% of the 420 wins, so only about 336 wins are real"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Only the 750 discordant pairs count. With a gamma of 1.2, hidden bias can tilt each of them towards the coached seeker with a probability of at most 1.2 / 2.2 = 0.545. The coached seeker could then be expected to win up to 750 × 0.545 = 409 pairs, with a standard deviation of about 13.6. The observed 420 is less than one standard deviation above that, so the bound on the p-value is about 0.22 and the finding does not survive. Comparing 56% with 54.5% ignores the noise. The p-value without hidden bias answers a different question. Gamma is a limit on the odds of treatment within a pair, not a share of the wins.",
+      "misconceptions": [
+        "Compares the share won with the bound and ignores the noise around it",
+        "",
+        "Answers with the p-value under no hidden bias, which is not the question asked",
+        "Reads gamma as the share of the outcome that is bias"
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": "day4",
+      "session": 3,
+      "slide": "rosenbaum-worked",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-sens-23",
+      "type": "single",
+      "prompt": "A regression on 20,000 seekers estimates that a job-fair invitation raised employment within 6 months by 5.0 points (standard error 0.9). The file has no measure of each seeker's own job-search effort. The robustness value is 3.9%. A hidden confounder as strong as prior wage, the strongest measured covariate, could lower the estimate by at most 1.2 points. Which sentence belongs in the sensitivity paragraph?",
+      "options": [
+        "A confounder as strong as prior wage would still leave at least 3.8 points of effect",
+        "Hidden bias is at most 3.9% of the 5.0 points, so the effect lies between 4.8 and 5.2",
+        "Job-search effort is missing, so the report can say nothing yet about the size of the effect",
+        "Prior wage is in the model, so no hidden confounder of any kind can lower it by more than 1.2"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The benchmark says what a hidden confounder as strong as prior wage would do: lower the estimate by at most 1.2 points, so 5.0 - 1.2 = 3.8 points or more would remain. The robustness value adds how strong a confounder must be to erase the effect: it must explain 3.9% of the remaining variation in both the invitation and employment. The robustness value is not a share of the estimate, so 4.8 to 5.2 is not a bound. A missing variable is the reason to write the paragraph, not to skip it. The 1.2-point bound holds only for confounders up to prior wage's strength; a stronger one could move the estimate further.",
+      "misconceptions": [
+        "",
+        "Reads the robustness value as a share of the estimate instead of the strength a confounder needs",
+        "Gives up instead of stating how strong a confounder would have to be",
+        "Treats the benchmark as a bound on every possible confounder"
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": "day4",
+      "session": 3,
+      "slide": "robustness-value",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
       "id": "q-design-21",
       "type": "single",
       "prompt": "A social benefits office started a childcare fee waiver in March 2025 in all 15 regions at once. It covers households with a hardship score of 40 or more. The director of programme evaluation asks whether the waiver raised parents' employment within 6 months. The data inventory has open regional monthly employment totals for 2021 to 2026. It also has person-level hardship scores and employment. These may be used only inside the office's in-Kingdom secure research environment. Their use follows an agreement that meets the Personal Data Protection Law. About 11,400 households score between 35 and 45. Which design should the memo choose?",
