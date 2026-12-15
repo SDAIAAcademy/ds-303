@@ -41,7 +41,7 @@ Did a follow-up call raise employment within six months? Caseworkers with smalle
 
 Data: `../data/stipend_panel.csv` (13 regions, monthly from January 2023 to June 2026, women and men).
 
-Lab 4.4's question, answered: estimate the stipend's effect on women's employment in Sidr, Thamad and Batin from July 2025, with difference-in-differences and one alternative (a triple difference with men, or a synthetic control per region), with leads, placebo dates and a sensitivity analysis.
+Lab 4.4's question, answered: estimate the stipend's effect on women's employment in regions R02, R06 and R12 from July 2025, with difference-in-differences and one alternative (a triple difference with men, or a synthetic control per region), with leads, placebo dates and a sensitivity analysis.
 
 ### Your own public dataset
 

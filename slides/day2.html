@@ -93,7 +93,7 @@ ps = fit.predict(rec)</code></pre>
     <ul class="bullets small">
       <li>23,727 below 0.05, of whom 614 trained; 23 above 0.95</li>
       <li>Above 15,000 riyals of prior wage: 2,716 seekers, 27 trained</li>
-      <li>By region from 35.7% (Rawdah) to 44.3% (Batin)</li>
+      <li>By region from 35.7% (R07) to 44.3% (R12)</li>
     </ul>
   </div>
   <div class="callout warn mt"><b>What goes wrong.</b> An average effect "for the intake" quietly extrapolates to recently employed, better-paid men the training almost never reached.</div>
@@ -108,7 +108,7 @@ ps = fit.predict(rec)</code></pre>
     <div class="card c-coral flat"><h4>Out</h4><p class="small mb0">Instruments (distance, need score, offer), mediators, colliders and anything measured after training.</p></div>
   </div>
   <p class="small mt">Adding distance to a centre, a pure instrument, pushes the share outside the band from 39.6% to 42.3% (Lab 2.1 stretch) and buys no bias reduction.</p>
-  <aside class="notes"><p>Machine-learning propensity models (boosting, forests) are fine when judged by balance; DS-402 uses them with cross-fitting. The trap is choosing them by AUC.</p></aside>
+  <aside class="notes"><p>Machine-learning propensity models (boosting, forests) are fine when judged by balance; double machine learning fits them on separate folds (cross-fitting). The trap is choosing them by AUC.</p></aside>
 </section>
 
 <section class="slide" id="check-overlap" data-lo="LO2">
@@ -281,8 +281,8 @@ ok = abs(logit[best] - logit[ti]) &lt;= 0.2 * logit.std()</code></pre>
   <div class="bars">
     <div class="row"><span>Men dropped</span><div class="bar c-coral" style="--w:45%"></div><span class="val">45.0%</span></div>
     <div class="row"><span>Women dropped</span><div class="bar c-teal" style="--w:33%"></div><span class="val">32.9%</span></div>
-    <div class="row"><span>Batin dropped</span><div class="bar c-coral" style="--w:44%"></div><span class="val">44.3%</span></div>
-    <div class="row"><span>Rawdah dropped</span><div class="bar c-teal" style="--w:36%"></div><span class="val">35.7%</span></div>
+    <div class="row"><span>Region R12 dropped</span><div class="bar c-coral" style="--w:44%"></div><span class="val">44.3%</span></div>
+    <div class="row"><span>Region R07 dropped</span><div class="bar c-teal" style="--w:36%"></div><span class="val">35.7%</span></div>
   </div>
   <p class="small mt">Women are 37% of the dropped and 50% of the kept. The trimmed effect describes a poorer, longer-unemployed and more female population than the intake.</p>
   <aside class="notes"><p>This is the sentence the report must carry: whom the estimate speaks for. Programme evaluations shape who receives public support; a trimmed estimate presented as "the effect" hides who was left out.</p></aside>
@@ -374,7 +374,7 @@ se = psi.std(ddof=1) / np.sqrt(len(psi))   # 95% interval 6.3 to 12.5</code></pr
     <tr><td>Weak outcome model</td><td class="num">outcome model: -3.8</td><td class="num">18.2</td></tr>
   </table>
   <div class="callout warn mt"><b>What goes wrong.</b> With the outcome model broken, AIPW leans on the weights, and the extreme weights of Lab 2.3 throw it 8 points off. Double robustness does not repair poor overlap.</div>
-  <aside class="notes"><p>Truth 10.2 points. The first row is the textbook result. The second is the honest one: AIPW beats the broken outcome model, but with weights of up to 2,000 the correction is noisy. Trimming or overlap weights would help; DS-402 adds cross-fitting.</p></aside>
+  <aside class="notes"><p>Truth 10.2 points. The first row is the textbook result. The second is the honest one: AIPW beats the broken outcome model, but with weights of up to 2,000 the correction is noisy. Trimming or overlap weights would help; cross-fitted flexible models (double machine learning) are the next step beyond this course.</p></aside>
 </section>
 
 <section class="slide" id="for-the-director" data-lo="LO2">
@@ -422,6 +422,6 @@ se = psi.std(ddof=1) / np.sqrt(len(psi))   # 95% interval 6.3 to 12.5</code></pr
 <section class="slide dark" id="next" data-label="Next">
   <div class="kicker">Next</div>
   <h2>Day 3: Panels and timing</h2>
-  <p class="lead">Tomorrow the question moves from seekers to regions: the wage subsidy that reached ten regions in four years, and the apprenticeship that only Ghadir has. Finish any lab at home.</p>
+  <p class="lead">Tomorrow the question moves from seekers to regions: the wage subsidy that reached ten regions in four years, and the apprenticeship that only region R11 has. Finish any lab at home.</p>
   <aside class="notes"><p>No new installs: linearmodels and statsmodels are in the environment already. Suggest reading the first pages of Goodman-Bacon (2021) for those who want the theory of tomorrow's session 3.</p></aside>
 </section>

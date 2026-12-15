@@ -231,16 +231,17 @@ sharp.coef, sharp.ci, sharp.bws                  # estimate, intervals, bandwidt
     <table class="t small">
       <tr><th>Gamma</th><th class="num">Largest p-value</th></tr>
       <tr><td>1.0 (no hidden bias)</td><td class="num">below 0.0001</td></tr>
-      <tr><td>1.2</td><td class="num">0.0007</td></tr>
-      <tr class="hl"><td>1.3</td><td class="num">0.055</td></tr>
+      <tr><td>1.2</td><td class="num">0.0004</td></tr>
+      <tr><td>1.3</td><td class="num">0.035</td></tr>
+      <tr class="hl"><td>1.32</td><td class="num">0.065</td></tr>
     </table>
     <ul class="bullets small">
-      <li>Estimate: 8.2 points from 3,315 pairs</li>
-      <li>929 discordant pairs favour the trained seeker, 658 the control</li>
+      <li>Estimate: 8.3 points from 3,315 pairs</li>
+      <li>916 discordant pairs favour the trained seeker, 641 the control</li>
       <li>Gamma: how many times one seeker of a pair may have the other's odds of training</li>
     </ul>
   </div>
-  <aside class="notes"><p>Rosenbaum bounds for McNemar's test: under hidden bias up to gamma, the chance that the trained seeker is the employed one in a discordant pair is at most gamma / (1 + gamma). Gamma 1.3 is modest: a confounder that raised the odds of training by 30% within pairs would remove significance (not necessarily the effect).</p></aside>
+  <aside class="notes"><p>Rosenbaum bounds for McNemar's test: under hidden bias up to gamma, the chance that the trained seeker is the employed one in a discordant pair is at most gamma / (1 + gamma). Gamma 1.32 is modest: a confounder that raised the odds of training by about a third within pairs would remove significance (not necessarily the effect).</p></aside>
 </section>
 
 <section class="slide" id="robustness-value" data-lo="LO6">
@@ -276,7 +277,7 @@ rv = (np.sqrt(f**4 + 4 * f**2) - f**2) / 2
 <section class="slide" id="sensitivity-paragraph" data-lo="LO6">
   <div class="kicker">Lab 4.3, task 5</div>
   <h2>The sensitivity paragraph says what it would take, in plain words</h2>
-  <div class="card c-navy flat"><p class="small mb0">"The analyst's matched estimate is 8.2 percentage points. It would stop being statistically significant if an unmeasured trait could give one seeker of a pair 1.3 times the other's odds of being trained. In the regression version, a confounder would have to explain 6% of the remaining variation in both training and employment to bring the effect to zero; a hidden confounder as strong as months unemployed could move it by at most 9.3 points."</p></div>
+  <div class="card c-navy flat"><p class="small mb0">"The analyst's matched estimate is 8.3 percentage points. It would stop being statistically significant if an unmeasured trait could give one seeker of a pair 1.32 times the other's odds of being trained. In the regression version, a confounder would have to explain 6% of the remaining variation in both training and employment to bring the effect to zero; a hidden confounder as strong as months unemployed could move it by at most 9.3 points."</p></div>
   <aside class="notes"><p>This is the shape of LO6's evidence: a sensitivity section with bounds in plain language. The capstone asks for the same on the participant's own estimate.</p></aside>
 </section>
 
@@ -297,11 +298,11 @@ rv = (np.sqrt(f**4 + 4 * f**2) - f**2) / 2
   <div class="kicker">Checkpoint</div>
   <h2>What does a gamma of 1.3 tell the director?</h2>
   <div class="quiz" data-type="single" data-lo="LO6">
-    <p class="lead">A matched estimate of 8.2 points loses significance at a Rosenbaum gamma of 1.3. Which sentence is right?</p>
+    <p class="lead">A matched estimate of 8.3 points loses significance at a Rosenbaum gamma of about 1.3. Which sentence is right?</p>
     <div class="opts">
       <div class="opt" data-ok>A hidden trait giving one seeker of a pair 1.3 times the other's odds of training would be enough to make the finding inconclusive</div>
       <div class="opt" data-why="Reads the sensitivity parameter as an estimate of the hidden bias that exists">Hidden bias raised the odds of training by 30%</div>
-      <div class="opt" data-why="Thinks a sensitivity analysis corrects the estimate">The corrected effect is 8.2 / 1.3, about 6.3 points</div>
+      <div class="opt" data-why="Thinks a sensitivity analysis corrects the estimate">The corrected effect is 8.3 / 1.3, about 6.4 points</div>
       <div class="opt" data-why="Believes a small gamma proves the estimate is wrong">The estimate is wrong and should not be reported</div>
     </div>
     <div class="callout tip why"><b>Why.</b> Gamma states how much hidden bias the finding can survive, not how much exists; whether 1.3 is plausible is argued with benchmarks.</div>
@@ -387,8 +388,8 @@ rv = (np.sqrt(f**4 + 4 * f**2) - f**2) / 2
     <div class="stat"><div class="big">-0.02</div><div class="lbl">points: placebo start in July 2024, pre-stipend months only (SE 0.12)</div></div>
     <div class="stat"><div class="big">-0.19</div><div class="lbl">points: men in the same regions, real start (SE 0.06)</div></div>
   </div>
-  <p class="small mt">The placebo date supports parallel trends before the stipend. Men, who received nothing, move slightly with the stipend regions: a small regional shock the triple difference would absorb.</p>
-  <aside class="notes"><p>The men result is small but its interval excludes zero: a good capstone discussion. It is why brief C3 asks for a second strategy.</p></aside>
+  <p class="small mt">The placebo date supports parallel trends before the stipend. Men, who received nothing, show -0.19 with an interval that excludes zero, yet the generator planted no shock: with three stipend regions, an error of 0.06 is too small.</p>
+  <aside class="notes"><p>Noise alone gives the men's contrast a standard deviation of about 0.11 here (rerunning the generator's stipend series 400 times; 9% of runs show 0.19 or more either way), so the clustered 0.06 understates it, as with few clusters on Day 3. A real regional shock would look the same, and a triple difference with men would absorb it: that is why brief C3 asks for a second strategy, and a good capstone discussion.</p></aside>
 </section>
 
 <section class="slide" id="capstone-briefs" data-lo="LO5">

@@ -30,8 +30,8 @@
   <div class="cols cols-2">
     <table class="t">
       <tr><th>Mean placement, %</th><th class="num">2018 to 2020</th><th class="num">2021 to 2026</th><th class="num">Change</th></tr>
-      <tr><td>First adopters (Hadba, Sidr)</td><td class="num">34.32</td><td class="num">42.90</td><td class="num">8.58</td></tr>
-      <tr><td>Never treated (Ghadir, Batin, Zahr)</td><td class="num">33.42</td><td class="num">37.79</td><td class="num">4.37</td></tr>
+      <tr><td>First adopters (R01, R02)</td><td class="num">34.32</td><td class="num">42.90</td><td class="num">8.58</td></tr>
+      <tr><td>Never treated (R11, R12, R13)</td><td class="num">33.42</td><td class="num">37.79</td><td class="num">4.37</td></tr>
       <tr class="hl"><td>Difference</td><td class="num">0.90</td><td class="num">5.11</td><td class="num">4.21</td></tr>
     </table>
     <ul class="bullets small">
@@ -137,10 +137,10 @@ fit.params["treated:post"]   # 4.21, clustered standard error 0.12</code></pre>
   <h2>The event study: flat before adoption, except the year just before</h2>
   <figure class="figure">
     <img src="../assets/event_study.png" width="900" alt="Event-study estimates with 95% intervals by years since adoption: leads from minus 5 to minus 2 near zero, minus 1 at minus 0.54 with an interval below zero, then effects rising from 1.9 in the adoption year to 6.8 five years later, close to the true values marked with crosses.">
-    <figcaption>Group-time effects averaged by event time, intervals from resampling regions; crosses mark the truth.</figcaption>
+    <figcaption>Group-time effects averaged by event time, intervals from resampling regions within cohorts; crosses mark the truth.</figcaption>
   </figure>
   <p class="small">Event time counts years from adoption: 0 is the adoption year, -1 the year before.</p>
-  <aside class="notes"><p>Leads -5 to -2 are within about 0.35 of zero. Lead -1 is -0.54 with an interval of -1.08 to -0.20, and it comes from one cohort. The lags trace the growing effect and sit near the truth.</p></aside>
+  <aside class="notes"><p>Leads -5 to -2 are within about 0.35 of zero. Lead -1 is -0.54 with an interval of -0.80 to -0.28, and it comes from one cohort. Lead -3 (0.29, 0.11 to 0.52) also misses zero: with two or three regions per cohort these intervals are too narrow (the notes of the two-way fixed effects slide give the size), so read small leads by size, not by whether the bar crosses zero. The lags trace the growing effect and sit near the truth.</p></aside>
 </section>
 
 <section class="slide" id="anticipation" data-lo="LO3">
@@ -216,11 +216,11 @@ fit.params["treated:post"]   # 4.21, clustered standard error 0.12</code></pre>
   <h2>Ten regions adopted in four years; three never did</h2>
   <table class="t small">
     <tr><th>Cohort</th><th>Regions</th><th>Years under the subsidy by 2026</th></tr>
-    <tr><td>2021</td><td>Hadba, Sidr</td><td class="num">6</td></tr>
-    <tr><td>2022</td><td>Nafal, Ghurab, Jurf</td><td class="num">5</td></tr>
-    <tr><td>2023</td><td>Thamad, Rawdah, Khabt</td><td class="num">4</td></tr>
-    <tr><td>2024</td><td>Sahm, Ufuq</td><td class="num">3</td></tr>
-    <tr><td>never</td><td>Ghadir, Batin, Zahr</td><td class="num">0</td></tr>
+    <tr><td>2021</td><td>R01, R02</td><td class="num">6</td></tr>
+    <tr><td>2022</td><td>R03, R04, R05</td><td class="num">5</td></tr>
+    <tr><td>2023</td><td>R06, R07, R08</td><td class="num">4</td></tr>
+    <tr><td>2024</td><td>R09, R10</td><td class="num">3</td></tr>
+    <tr><td>never</td><td>R11, R12, R13</td><td class="num">0</td></tr>
   </table>
   <p class="small mt">The effect grows by about one point a year after adoption. That growth is what misleads the usual regression.</p>
   <aside class="notes"><p>The regions are fictional. Read the table as the design: early adopters are long-treated by 2026, which makes them tempting, and wrong, controls for late adopters.</p></aside>
@@ -234,9 +234,9 @@ fit.params["treated:post"]   # 4.21, clustered standard error 0.12</code></pre>
     <div class="stat"><div class="big">3.26</div><div class="lbl">group-time, one year of anticipation</div></div>
     <div class="stat"><div class="big">3.45</div><div class="lbl">truth</div></div>
   </div>
-  <p class="small mt">Group-time interval from resampling regions: 2.57 to 3.59. Not-yet-treated comparison (stretch): 3.23.</p>
-  <p class="small">Not-yet-treated regions adopt later and serve as controls only before their own start. The group-time interval contains the truth.</p>
-  <aside class="notes"><p>Both numbers are LO3's evidence ("two-way fixed-effects and staggered estimates with an explanation of the gap"). The fixed-effects standard error was 0.38 with 13 clusters; it looks precise and is centred on the wrong value.</p></aside>
+  <p class="small mt">Interval: resample regions within each adoption cohort, so every draw keeps all three never-treated regions: 3.07 to 3.41. Not-yet-treated comparison (stretch): 3.23.</p>
+  <p class="small">With two or three regions per cohort, that interval is too narrow: the truth sits just outside it.</p>
+  <aside class="notes"><p>Both numbers are LO3's evidence ("two-way fixed-effects and staggered estimates with an explanation of the gap"). The fixed-effects standard error was 0.38 with 13 clusters; it looks precise and is centred on the wrong value. Why within cohorts: a plain resample of 13 regions draws none of the three never-treated regions about once in 30 draws ((10/13)^13 = 0.033), and then there is no control at all. Why too narrow: a bootstrap within a stratum of two or three regions understates its spread; rerunning the generator 200 times with fresh noise gives this estimator a standard deviation of 0.14 points, against 0.09 from the bootstrap. Not-yet-treated regions adopt later and serve as controls only before their own start.</p></aside>
 </section>
 
 <section class="slide" id="forbidden-comparisons" data-lo="LO3">
@@ -302,7 +302,7 @@ fit.params["treated:post"]   # 4.21, clustered standard error 0.12</code></pre>
   <div class="flow">
     <div class="step c-teal"><b>1 · Donors</b>the 12 regions without the apprenticeship</div>
     <div class="arrow frag" data-frag="b">→</div><div class="step c-cyan frag" data-frag="b"><b>2 · Weights</b>non-negative, adding to 1, fitted on 20 quarters before 2023</div>
-    <div class="arrow frag" data-frag="c">→</div><div class="step c-purple frag" data-frag="c"><b>3 · Gap</b>Ghadir minus its synthetic after 2023</div>
+    <div class="arrow frag" data-frag="c">→</div><div class="step c-purple frag" data-frag="c"><b>3 · Gap</b>R11 minus its synthetic after 2023</div>
     <div class="arrow frag" data-frag="d">→</div><div class="step c-coral frag" data-frag="d"><b>4 · Placebos</b>the same for every donor</div>
   </div>
   <p class="small mt">The donor pool is the untreated regions the mix may use. It must exclude regions with a similar programme or a shock of their own.</p>
@@ -312,24 +312,24 @@ fit.params["treated:post"]   # 4.21, clustered standard error 0.12</code></pre>
 
 <section class="slide" id="synthetic-fit" data-lo="LO4">
   <div class="kicker">Lab 3.4, tasks 1 and 2</div>
-  <h2>Synthetic Ghadir tracks the real one within 0.26 points for five years</h2>
+  <h2>Synthetic R11 tracks the real region within 0.26 points for five years</h2>
   <figure class="figure">
-    <img src="../assets/synthetic_ghadir.png" width="1200" alt="Left: Ghadir's graduate employment and its synthetic control overlap closely until 2023 and then separate, while the plain average of the donors runs about 3 points lower throughout the pre-period. Right: the gap is near zero before 2023 and rises to about 3 points within four quarters.">
-    <figcaption>Weights: Rawdah 0.29, Batin 0.26, Zahr 0.19, Ufuq 0.10, others below 0.08. Mean gap after 2023: 2.89 points.</figcaption>
+    <img src="../assets/synthetic_control.png" width="1200" alt="Left: region R11's graduate employment and its synthetic control overlap closely until 2023 and then separate, while the plain average of the donors runs about 3 points lower throughout the pre-period. Right: the gap is near zero before 2023 and rises to about 3 points within four quarters.">
+    <figcaption>Weights: R07 0.29, R12 0.26, R13 0.19, R10 0.10, others below 0.08. Mean gap after 2023: 2.89 points.</figcaption>
   </figure>
   <p class="small">Pre-period fit is how closely the synthetic tracks the real region before 2023. A close fit makes the later gap believable.</p>
-  <aside class="notes"><p>Pre-period RMSPE 0.26 points. The weights differ from the generator's true mix (Sahm, Batin, Jurf): several mixes track the same past. Do not read weights as a finding about which regions are alike.</p></aside>
+  <aside class="notes"><p>Pre-period RMSPE 0.26 points. The weights differ from the generator's true mix (R09, R12, R05): several mixes track the same past. Do not read weights as a finding about which regions are alike.</p></aside>
 </section>
 
 <section class="slide" id="placebos" data-lo="LO4">
   <div class="kicker">Lab 3.4, tasks 3 and 4</div>
-  <h2>Ghadir's post-to-pre error ratio is four times the next region's</h2>
+  <h2>Region R11's post-to-pre error ratio is four times the next region's</h2>
   <div class="bars">
-    <div class="row"><span>Ghadir</span><div class="bar c-coral" style="--w:100%"></div><span class="val">11.65</span></div>
-    <div class="row"><span>Ufuq</span><div class="bar c-navy" style="--w:22%"></div><span class="val">2.58</span></div>
-    <div class="row"><span>Nafal</span><div class="bar c-navy" style="--w:18%"></div><span class="val">2.07</span></div>
-    <div class="row"><span>Hadba</span><div class="bar c-navy" style="--w:17%"></div><span class="val">1.99</span></div>
-    <div class="row"><span>Zahr (lowest)</span><div class="bar c-navy" style="--w:6%"></div><span class="val">0.73</span></div>
+    <div class="row"><span>R11</span><div class="bar c-coral" style="--w:100%"></div><span class="val">11.65</span></div>
+    <div class="row"><span>R10</span><div class="bar c-navy" style="--w:22%"></div><span class="val">2.58</span></div>
+    <div class="row"><span>R03</span><div class="bar c-navy" style="--w:18%"></div><span class="val">2.07</span></div>
+    <div class="row"><span>R01</span><div class="bar c-navy" style="--w:17%"></div><span class="val">1.99</span></div>
+    <div class="row"><span>R13 (lowest)</span><div class="bar c-navy" style="--w:6%"></div><span class="val">0.73</span></div>
   </div>
   <p class="small mt">Rank 1 of 13: p = 1/13 = 0.077, the smallest this design can give.</p>
   <div class="callout note mt"><b>In plain words.</b> A placebo pretends a donor region got the programme and runs the same method on it. The ratio divides the misfit after 2023 by the misfit before.</div>
@@ -359,14 +359,14 @@ fit.params["treated:post"]   # 4.21, clustered standard error 0.12</code></pre>
     </ul>
     <div class="card c-coral flat"><h4>What goes wrong</h4><p class="small mb0">A treated region with the highest graduate employment of all cannot be matched by any mix: the pre-fit fails and the gap means nothing.</p></div>
   </div>
-  <aside class="notes"><p>Here the plain donor average happens to run nearly parallel to Ghadir, so a difference-in-differences would land close too. Synthetic control earns its place when no simple average runs parallel, and its placebos give inference with a single treated unit.</p></aside>
+  <aside class="notes"><p>Here the plain donor average happens to run nearly parallel to R11, so a difference-in-differences would land close too. Synthetic control earns its place when no simple average runs parallel, and its placebos give inference with a single treated unit.</p></aside>
 </section>
 
 <section class="slide" id="check-scm" data-lo="LO4">
   <div class="kicker">Checkpoint</div>
   <h2>What does the placebo rank tell you?</h2>
   <div class="quiz" data-type="single" data-lo="LO4">
-    <p class="lead">Ghadir's post-to-pre error ratio is the largest of the 13 regions. What can the report claim?</p>
+    <p class="lead">Region R11's post-to-pre error ratio is the largest of the 13 regions. What can the report claim?</p>
     <div class="opts">
       <div class="opt" data-why="Reads rank 1 as significance at any level, ignoring that 13 units allow at best 1/13">The effect is significant at the 1% level</div>
       <div class="opt" data-ok>If the programme had no effect, a ratio this extreme would arise for 1 region in 13, so p is about 0.077</div>
@@ -379,7 +379,7 @@ fit.params["treated:post"]   # 4.21, clustered standard error 0.12</code></pre>
 </section>
 
 <section class="slide lab" id="lab-3-4" data-auto="lab" data-lab="3.4">
-  <aside class="notes"><p>Typical problems: fitting the weights on all 36 quarters (the post period must not shape the comparison); leaving Ghadir in the donor pool of the placebos. The SLSQP fit takes under a second per region.</p></aside>
+  <aside class="notes"><p>Typical problems: fitting the weights on all 36 quarters (the post period must not shape the comparison); leaving R11 in the donor pool of the placebos. The SLSQP fit takes under a second per region.</p></aside>
 </section>
 
 <section class="slide" id="wrap-up">

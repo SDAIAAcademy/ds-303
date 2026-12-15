@@ -58,7 +58,7 @@ Exercises are marked **✏️ Exercise** and raise `NotImplementedError` until y
 |---|---|---|---|
 | Job seekers | `data/records.csv` | 60,000 seekers of the 2024 and 2025 intakes: region, sex, age, education, months unemployed, prior wage, distance to a centre, regional unemployment, need score, offer, training, interviews within 6 months, survey reply, employed within 12 months | Days 1 and 2, Labs 4.1 and 4.2 |
 | Regional panel | `data/panel.csv` | 13 regions, 2018 to 2026: wage subsidy adoption year (2021, 2022, 2023, 2024 or never) and placement rates overall and by sex | Day 3 |
-| Graduate employment | `data/graduates_q.csv` | 13 regions by quarter, 2018 to 2026; the apprenticeship starts in Ghadir in 2023Q1 | Lab 3.4 |
+| Graduate employment | `data/graduates_q.csv` | 13 regions by quarter, 2018 to 2026; the apprenticeship starts in region R11 in 2023Q1 | Lab 3.4 |
 | The analyst's file | `data/analyst_2025.csv`, `data/analyst_2025_pairs.csv` | the 2025 intake without education, and an earlier analyst's 3,315 matched pairs | Lab 4.3 |
 | Stipend panel | `data/stipend_panel.csv` | 13 regions by month, January 2023 to June 2026, women and men | Lab 4.4, capstone C3 |
 | Requests and graphs | `data/requests.json`, `data/dags.json` | three requests to the evaluation team; the causal graphs of the training, the subsidy and the apprenticeship | Day 1 |
