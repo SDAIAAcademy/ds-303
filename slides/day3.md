@@ -53,6 +53,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - State the parallel trends assumption for a regional programme
 - Read pre-period trends as evidence for or against it
 
+Course map: Day 3 of 4, session 1 of 4
+
 #### [day3#compare-changes] Compare changes, not levels, and a fixed difference between regions drops out
 
 *Difference-in-differences*
@@ -175,6 +177,8 @@ Estimate the wage subsidy's effect for the two regions that adopted first agains
 - Read leads as a check on parallel trends and on anticipation
 - Say what flat leads do and do not prove
 
+Course map: Day 3 of 4, session 2 of 4
+
 #### [day3#group-time] One effect for each cohort and each year, each against the never-treated
 
 *Building blocks*
@@ -287,6 +291,8 @@ Estimate group-time effects before and after adoption, draw the event-study plot
 - Estimate it with a group-time estimator and aggregate by cohort and overall
 - Explain the gap between the two by the comparisons each makes
 
+Course map: Day 3 of 4, session 3 of 4
+
 #### [day3#rollout-table] Ten regions adopted in four years; three never did
 
 *The rollout*
@@ -394,6 +400,8 @@ Estimate the wage subsidy rollout with two-way fixed effects and with a group-ti
 - Build donor weights that reproduce the treated region before the change
 - Read the gap after the change against the pre-period fit
 - Run in-space placebos and compute a rank-based p-value
+
+Course map: Day 3 of 4, session 4 of 4
 
 #### [day3#one-treated-region] With one treated region, build its comparison from a mix of the others
 

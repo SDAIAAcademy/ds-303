@@ -53,6 +53,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Read an overlap plot and name the region without overlap
 - Report who lacks overlap by sex and region
 
+Course map: Day 2 of 4, session 1 of 4
+
 #### [day2#selection-on-observables] Selection on observables: within equal covariates, training is as good as random
 
 *The assumption of the day*
@@ -175,6 +177,8 @@ Fit a logistic propensity model for the training track on the Day 1 adjustment s
 - Report balance with standardised mean differences before and after
 - Estimate the effect on the treated and say who went unmatched
 
+Course map: Day 2 of 4, session 2 of 4
+
 #### [day2#matching-idea] Give each trained seeker an untrained twin with the same score
 
 *Matching*
@@ -290,6 +294,8 @@ Match trained to untrained job seekers on the logit propensity score with a cali
 - Estimate an average effect with inverse probability weights
 - Check weighted balance and the effective sample size
 - Explain how trimming changes whom the estimate describes
+
+Course map: Day 2 of 4, session 3 of 4
 
 #### [day2#weights-rebuild] Weights make each group stand in for the whole intake
 
@@ -408,6 +414,8 @@ Estimate the average effect of training with inverse probability weights, check 
 - Fit an outcome model for each arm and predict both potential outcomes
 - Compute the augmented inverse probability weighted estimate and its standard error
 - Rank several estimates of one effect against the truth and explain the order
+
+Course map: Day 2 of 4, session 4 of 4
 
 #### [day2#two-models] An outcome model predicts both potential outcomes; weights correct its mistakes
 

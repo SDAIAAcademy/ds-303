@@ -53,6 +53,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Estimate a fuzzy discontinuity as an instrument for take-up
 - Explain how the bandwidth changes the estimate and whom it describes
 
+Course map: Day 4 of 4, session 1 of 4
+
 #### [day4#the-line] Seekers at 59.9 and 60.1 differ in the offer and in almost nothing else
 
 *Regression discontinuity*
@@ -152,6 +154,8 @@ Plot employment and training against the need score, estimate the sharp effect o
 - Run a density test for manipulation of the running variable
 - Test covariates and placebo cut-offs for jumps
 - Decide what a failed check means for the estimate
+
+Course map: Day 4 of 4, session 2 of 4
 
 #### [day4#checks-list] Three checks before anyone believes the jump
 
@@ -257,6 +261,8 @@ Run the density test and covariate balance tests at the cut-off, try placebo cut
 - Compute a Rosenbaum bound for a matched estimate
 - Compute a robustness value and bounds from partial R2 for a regression estimate
 - Benchmark a hypothetical confounder against a measured covariate in plain language
+
+Course map: Day 4 of 4, session 3 of 4
 
 #### [day4#how-wrong] Every estimate from selection on observables ends with: how wrong could it be?
 
@@ -375,6 +381,8 @@ Take an earlier analyst's matched estimate made without education, find the conf
 - Choose an identification strategy for a new question against two alternatives
 - Specify a falsification test and run it
 - State the conditions the data rules set for using administrative data
+
+Course map: Day 4 of 4, session 4 of 4
 
 #### [day4#design-menu] The design follows the question, the data and the access rules
 

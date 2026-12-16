@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "engine": "1.0.6",
+  "engine": "1.1.1",
   "build": {
     "at": "2026-12-15T14:10:10Z",
     "version": "2027.3.1",
@@ -33,7 +33,7 @@
       "n": 3,
       "session": 1,
       "title": "From a question to an estimand",
-      "text": "Session 1 From a question to an estimand Write a causal question as potential outcomes Distinguish the average effect, the effect on the treated and the effect on the untreated Name the five parts of an estimand for a programme request 01",
+      "text": "Session 1 From a question to an estimand Write a causal question as potential outcomes Distinguish the average effect, the effect on the treated and the effect on the untreated Name the five parts of an estimand for a programme request 01 Day 1 Questions, estimands and graphs You are here Day 2 Selection on observables Day 3 Panels and timing Day 4 Thresholds and credibility Capstone",
       "href": "../slides/day1.html#s1"
     },
     {
@@ -114,7 +114,7 @@
       "n": 12,
       "session": 2,
       "title": "Causal graphs",
-      "text": "Session 2 Causal graphs Draw a causal graph from a description of a programme Classify chains, forks and colliders on a path List every path between a treatment and an outcome and say which are open 02",
+      "text": "Session 2 Causal graphs Draw a causal graph from a description of a programme Classify chains, forks and colliders on a path List every path between a treatment and an outcome and say which are open 02 Day 1 Questions, estimands and graphs You are here Day 2 Selection on observables Day 3 Panels and timing Day 4 Thresholds and credibility Capstone",
       "href": "../slides/day1.html#s2"
     },
     {
@@ -204,7 +204,7 @@
       "n": 22,
       "session": 3,
       "title": "What to adjust for",
-      "text": "Session 3 What to adjust for Apply the backdoor criterion to a candidate adjustment set Derive the minimal adjustment sets of a graph Justify excluding a collider, a mediator and an instrument 03",
+      "text": "Session 3 What to adjust for Apply the backdoor criterion to a candidate adjustment set Derive the minimal adjustment sets of a graph Justify excluding a collider, a mediator and an instrument 03 Day 1 Questions, estimands and graphs You are here Day 2 Selection on observables Day 3 Panels and timing Day 4 Thresholds and credibility Capstone",
       "href": "../slides/day1.html#s3"
     },
     {
@@ -285,7 +285,7 @@
       "n": 31,
       "session": 4,
       "title": "Why naive comparisons fail",
-      "text": "Session 4 Why naive comparisons fail Simulate data with a confounder and a known effect Compare naive, adjusted and collider-adjusted estimates with the truth Explain why the naive training comparison has the wrong sign 04",
+      "text": "Session 4 Why naive comparisons fail Simulate data with a confounder and a known effect Compare naive, adjusted and collider-adjusted estimates with the truth Explain why the naive training comparison has the wrong sign 04 Day 1 Questions, estimands and graphs You are here Day 2 Selection on observables Day 3 Panels and timing Day 4 Thresholds and credibility Capstone",
       "href": "../slides/day1.html#s4"
     },
     {
@@ -411,7 +411,7 @@
       "n": 4,
       "session": 1,
       "title": "Propensity scores",
-      "text": "Session 1 Propensity scores Fit a propensity model on the covariates of an adjustment set Read an overlap plot and name the region without overlap Report who lacks overlap by sex and region 01",
+      "text": "Session 1 Propensity scores Fit a propensity model on the covariates of an adjustment set Read an overlap plot and name the region without overlap Report who lacks overlap by sex and region 01 Day 1 Questions, estimands… Day 2 Selection on observables You are here Day 3 Panels and timing Day 4 Thresholds and credibility Capstone",
       "href": "../slides/day2.html#s1"
     },
     {
@@ -501,7 +501,7 @@
       "n": 14,
       "session": 2,
       "title": "Matching",
-      "text": "Session 2 Matching Match treated to control units on the logit of the propensity score with a caliper Report balance with standardised mean differences before and after Estimate the effect on the treated and say who went unmatched 02",
+      "text": "Session 2 Matching Match treated to control units on the logit of the propensity score with a caliper Report balance with standardised mean differences before and after Estimate the effect on the treated and say who went unmatched 02 Day 1 Questions, estimands… Day 2 Selection on observables You are here Day 3 Panels and timing Day 4 Thresholds and credibility Capstone",
       "href": "../slides/day2.html#s2"
     },
     {
@@ -582,7 +582,7 @@
       "n": 23,
       "session": 3,
       "title": "Weighting",
-      "text": "Session 3 Weighting Estimate an average effect with inverse probability weights Check weighted balance and the effective sample size Explain how trimming changes whom the estimate describes 03",
+      "text": "Session 3 Weighting Estimate an average effect with inverse probability weights Check weighted balance and the effective sample size Explain how trimming changes whom the estimate describes 03 Day 1 Questions, estimands… Day 2 Selection on observables You are here Day 3 Panels and timing Day 4 Thresholds and credibility Capstone",
       "href": "../slides/day2.html#s3"
     },
     {
@@ -663,7 +663,7 @@
       "n": 32,
       "session": 4,
       "title": "Combining outcome and treatment models",
-      "text": "Session 4 Combining outcome and treatment models Fit an outcome model for each arm and predict both potential outcomes Compute the augmented inverse probability weighted estimate and its standard error Rank several estimates of one effect against the truth and explain the order 04",
+      "text": "Session 4 Combining outcome and treatment models Fit an outcome model for each arm and predict both potential outcomes Compute the augmented inverse probability weighted estimate and its standard error Rank several estimates of one effect against the truth and explain the order 04 Day 1 Questions, estimands… Day 2 Selection on observables You are here Day 3 Panels and timing Day 4 Thresholds and credibility Capstone",
       "href": "../slides/day2.html#s4"
     },
     {
@@ -789,7 +789,7 @@
       "n": 4,
       "session": 1,
       "title": "Difference-in-differences",
-      "text": "Session 1 Difference-in-differences Compute a two-by-two difference-in-differences by hand and by regression State the parallel trends assumption for a regional programme Read pre-period trends as evidence for or against it 01",
+      "text": "Session 1 Difference-in-differences Compute a two-by-two difference-in-differences by hand and by regression State the parallel trends assumption for a regional programme Read pre-period trends as evidence for or against it 01 Day 1 Questions, estimands… Day 2 Selection on observables Day 3 Panels and timing You are here Day 4 Thresholds and credibility Capstone",
       "href": "../slides/day3.html#s1"
     },
     {
@@ -870,7 +870,7 @@
       "n": 13,
       "session": 2,
       "title": "Event studies",
-      "text": "Session 2 Event studies Estimate effects by event time from group-time comparisons Read leads as a check on parallel trends and on anticipation Say what flat leads do and do not prove 02",
+      "text": "Session 2 Event studies Estimate effects by event time from group-time comparisons Read leads as a check on parallel trends and on anticipation Say what flat leads do and do not prove 02 Day 1 Questions, estimands… Day 2 Selection on observables Day 3 Panels and timing You are here Day 4 Thresholds and credibility Capstone",
       "href": "../slides/day3.html#s2"
     },
     {
@@ -951,7 +951,7 @@
       "n": 22,
       "session": 3,
       "title": "Staggered adoption",
-      "text": "Session 3 Staggered adoption Estimate a staggered rollout with two-way fixed effects Estimate it with a group-time estimator and aggregate by cohort and overall Explain the gap between the two by the comparisons each makes 03",
+      "text": "Session 3 Staggered adoption Estimate a staggered rollout with two-way fixed effects Estimate it with a group-time estimator and aggregate by cohort and overall Explain the gap between the two by the comparisons each makes 03 Day 1 Questions, estimands… Day 2 Selection on observables Day 3 Panels and timing You are here Day 4 Thresholds and credibility Capstone",
       "href": "../slides/day3.html#s3"
     },
     {
@@ -1032,7 +1032,7 @@
       "n": 31,
       "session": 4,
       "title": "Synthetic control",
-      "text": "Session 4 Synthetic control Build donor weights that reproduce the treated region before the change Read the gap after the change against the pre-period fit Run in-space placebos and compute a rank-based p-value 04",
+      "text": "Session 4 Synthetic control Build donor weights that reproduce the treated region before the change Read the gap after the change against the pre-period fit Run in-space placebos and compute a rank-based p-value 04 Day 1 Questions, estimands… Day 2 Selection on observables Day 3 Panels and timing You are here Day 4 Thresholds and credibility Capstone",
       "href": "../slides/day3.html#s4"
     },
     {
@@ -1158,7 +1158,7 @@
       "n": 4,
       "session": 1,
       "title": "Regression discontinuity",
-      "text": "Session 1 Regression discontinuity Estimate a sharp discontinuity with local linear regression Estimate a fuzzy discontinuity as an instrument for take-up Explain how the bandwidth changes the estimate and whom it describes 01",
+      "text": "Session 1 Regression discontinuity Estimate a sharp discontinuity with local linear regression Estimate a fuzzy discontinuity as an instrument for take-up Explain how the bandwidth changes the estimate and whom it describes 01 Day 1 Questions, estimands… Day 2 Selection on observables Day 3 Panels and timing Day 4 Thresholds and credibility You are here Capstone",
       "href": "../slides/day4.html#s1"
     },
     {
@@ -1239,7 +1239,7 @@
       "n": 13,
       "session": 2,
       "title": "Checking a discontinuity",
-      "text": "Session 2 Checking a discontinuity Run a density test for manipulation of the running variable Test covariates and placebo cut-offs for jumps Decide what a failed check means for the estimate 02",
+      "text": "Session 2 Checking a discontinuity Run a density test for manipulation of the running variable Test covariates and placebo cut-offs for jumps Decide what a failed check means for the estimate 02 Day 1 Questions, estimands… Day 2 Selection on observables Day 3 Panels and timing Day 4 Thresholds and credibility You are here Capstone",
       "href": "../slides/day4.html#s2"
     },
     {
@@ -1320,7 +1320,7 @@
       "n": 22,
       "session": 3,
       "title": "Sensitivity to hidden confounding",
-      "text": "Session 3 Sensitivity to hidden confounding Compute a Rosenbaum bound for a matched estimate Compute a robustness value and bounds from partial R2 for a regression estimate Benchmark a hypothetical confounder against a measured covariate in plain language 03",
+      "text": "Session 3 Sensitivity to hidden confounding Compute a Rosenbaum bound for a matched estimate Compute a robustness value and bounds from partial R2 for a regression estimate Benchmark a hypothetical confounder against a measured covariate in plain language 03 Day 1 Questions, estimands… Day 2 Selection on observables Day 3 Panels and timing Day 4 Thresholds and credibility You are here Capstone",
       "href": "../slides/day4.html#s3"
     },
     {
@@ -1410,7 +1410,7 @@
       "n": 32,
       "session": 4,
       "title": "Choosing a design",
-      "text": "Session 4 Choosing a design Choose an identification strategy for a new question against two alternatives Specify a falsification test and run it State the conditions the data rules set for using administrative data 04",
+      "text": "Session 4 Choosing a design Choose an identification strategy for a new question against two alternatives Specify a falsification test and run it State the conditions the data rules set for using administrative data 04 Day 1 Questions, estimands… Day 2 Selection on observables Day 3 Panels and timing Day 4 Thresholds and credibility You are here Capstone",
       "href": "../slides/day4.html#s4"
     },
     {

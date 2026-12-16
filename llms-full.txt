@@ -58,6 +58,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Distinguish the average effect, the effect on the treated and the effect on the untreated
 - Name the five parts of an estimand for a programme request
 
+Course map: Day 1 of 4, session 1 of 4
+
 #### [day1#no-experiment-was-run] A public employment agency ran three programmes and randomised none of them
 
 *The case*
@@ -169,6 +171,8 @@ Rewrite three requests from the agency's director as estimands with population, 
 - Draw a causal graph from a description of a programme
 - Classify chains, forks and colliders on a path
 - List every path between a treatment and an outcome and say which are open
+
+Course map: Day 1 of 4, session 2 of 4
 
 #### [day1#arrows-are-claims] Every arrow is a claim, and every missing arrow is a stronger one
 
@@ -288,6 +292,8 @@ Draw the graph for the training track from the evaluation unit's note and compar
 - Derive the minimal adjustment sets of a graph
 - Justify excluding a collider, a mediator and an instrument
 
+Course map: Day 1 of 4, session 3 of 4
+
 #### [day1#backdoor-criterion] A set is valid when it blocks every backdoor path and holds no descendant of the treatment
 
 *The backdoor criterion*
@@ -395,6 +401,8 @@ Write the backdoor test, derive the minimal adjustment sets for three programme 
 - Simulate data with a confounder and a known effect
 - Compare naive, adjusted and collider-adjusted estimates with the truth
 - Explain why the naive training comparison has the wrong sign
+
+Course map: Day 1 of 4, session 4 of 4
 
 #### [day1#randomisation-recap] Randomisation cuts every arrow into the treatment
 
@@ -547,6 +555,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Read an overlap plot and name the region without overlap
 - Report who lacks overlap by sex and region
 
+Course map: Day 2 of 4, session 1 of 4
+
 #### [day2#selection-on-observables] Selection on observables: within equal covariates, training is as good as random
 
 *The assumption of the day*
@@ -669,6 +679,8 @@ Fit a logistic propensity model for the training track on the Day 1 adjustment s
 - Report balance with standardised mean differences before and after
 - Estimate the effect on the treated and say who went unmatched
 
+Course map: Day 2 of 4, session 2 of 4
+
 #### [day2#matching-idea] Give each trained seeker an untrained twin with the same score
 
 *Matching*
@@ -784,6 +796,8 @@ Match trained to untrained job seekers on the logit propensity score with a cali
 - Estimate an average effect with inverse probability weights
 - Check weighted balance and the effective sample size
 - Explain how trimming changes whom the estimate describes
+
+Course map: Day 2 of 4, session 3 of 4
 
 #### [day2#weights-rebuild] Weights make each group stand in for the whole intake
 
@@ -902,6 +916,8 @@ Estimate the average effect of training with inverse probability weights, check 
 - Fit an outcome model for each arm and predict both potential outcomes
 - Compute the augmented inverse probability weighted estimate and its standard error
 - Rank several estimates of one effect against the truth and explain the order
+
+Course map: Day 2 of 4, session 4 of 4
 
 #### [day2#two-models] An outcome model predicts both potential outcomes; weights correct its mistakes
 
@@ -1055,6 +1071,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - State the parallel trends assumption for a regional programme
 - Read pre-period trends as evidence for or against it
 
+Course map: Day 3 of 4, session 1 of 4
+
 #### [day3#compare-changes] Compare changes, not levels, and a fixed difference between regions drops out
 
 *Difference-in-differences*
@@ -1177,6 +1195,8 @@ Estimate the wage subsidy's effect for the two regions that adopted first agains
 - Read leads as a check on parallel trends and on anticipation
 - Say what flat leads do and do not prove
 
+Course map: Day 3 of 4, session 2 of 4
+
 #### [day3#group-time] One effect for each cohort and each year, each against the never-treated
 
 *Building blocks*
@@ -1289,6 +1309,8 @@ Estimate group-time effects before and after adoption, draw the event-study plot
 - Estimate it with a group-time estimator and aggregate by cohort and overall
 - Explain the gap between the two by the comparisons each makes
 
+Course map: Day 3 of 4, session 3 of 4
+
 #### [day3#rollout-table] Ten regions adopted in four years; three never did
 
 *The rollout*
@@ -1396,6 +1418,8 @@ Estimate the wage subsidy rollout with two-way fixed effects and with a group-ti
 - Build donor weights that reproduce the treated region before the change
 - Read the gap after the change against the pre-period fit
 - Run in-space placebos and compute a rank-based p-value
+
+Course map: Day 3 of 4, session 4 of 4
 
 #### [day3#one-treated-region] With one treated region, build its comparison from a mix of the others
 
@@ -1549,6 +1573,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Estimate a fuzzy discontinuity as an instrument for take-up
 - Explain how the bandwidth changes the estimate and whom it describes
 
+Course map: Day 4 of 4, session 1 of 4
+
 #### [day4#the-line] Seekers at 59.9 and 60.1 differ in the offer and in almost nothing else
 
 *Regression discontinuity*
@@ -1648,6 +1674,8 @@ Plot employment and training against the need score, estimate the sharp effect o
 - Run a density test for manipulation of the running variable
 - Test covariates and placebo cut-offs for jumps
 - Decide what a failed check means for the estimate
+
+Course map: Day 4 of 4, session 2 of 4
 
 #### [day4#checks-list] Three checks before anyone believes the jump
 
@@ -1753,6 +1781,8 @@ Run the density test and covariate balance tests at the cut-off, try placebo cut
 - Compute a Rosenbaum bound for a matched estimate
 - Compute a robustness value and bounds from partial R2 for a regression estimate
 - Benchmark a hypothetical confounder against a measured covariate in plain language
+
+Course map: Day 4 of 4, session 3 of 4
 
 #### [day4#how-wrong] Every estimate from selection on observables ends with: how wrong could it be?
 
@@ -1871,6 +1901,8 @@ Take an earlier analyst's matched estimate made without education, find the conf
 - Choose an identification strategy for a new question against two alternatives
 - Specify a falsification test and run it
 - State the conditions the data rules set for using administrative data
+
+Course map: Day 4 of 4, session 4 of 4
 
 #### [day4#design-menu] The design follows the question, the data and the access rules
 

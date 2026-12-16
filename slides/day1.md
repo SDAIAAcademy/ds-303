@@ -42,6 +42,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Distinguish the average effect, the effect on the treated and the effect on the untreated
 - Name the five parts of an estimand for a programme request
 
+Course map: Day 1 of 4, session 1 of 4
+
 #### [day1#no-experiment-was-run] A public employment agency ran three programmes and randomised none of them
 
 *The case*
@@ -153,6 +155,8 @@ Rewrite three requests from the agency's director as estimands with population, 
 - Draw a causal graph from a description of a programme
 - Classify chains, forks and colliders on a path
 - List every path between a treatment and an outcome and say which are open
+
+Course map: Day 1 of 4, session 2 of 4
 
 #### [day1#arrows-are-claims] Every arrow is a claim, and every missing arrow is a stronger one
 
@@ -272,6 +276,8 @@ Draw the graph for the training track from the evaluation unit's note and compar
 - Derive the minimal adjustment sets of a graph
 - Justify excluding a collider, a mediator and an instrument
 
+Course map: Day 1 of 4, session 3 of 4
+
 #### [day1#backdoor-criterion] A set is valid when it blocks every backdoor path and holds no descendant of the treatment
 
 *The backdoor criterion*
@@ -379,6 +385,8 @@ Write the backdoor test, derive the minimal adjustment sets for three programme 
 - Simulate data with a confounder and a known effect
 - Compare naive, adjusted and collider-adjusted estimates with the truth
 - Explain why the naive training comparison has the wrong sign
+
+Course map: Day 1 of 4, session 4 of 4
 
 #### [day1#randomisation-recap] Randomisation cuts every arrow into the treatment
 
