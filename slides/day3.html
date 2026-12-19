@@ -52,7 +52,7 @@
     <div class="card c-coral flat"><h4>What breaks it</h4><p class="small mb0 frag">A region chosen because its placement was falling; a boom or a rule change in one group only.</p></div>
   </div>
   <p class="small mt frag">It is about the years after adoption, which nobody observes untreated. The years before give evidence, never proof.</p>
-  <aside class="notes"><p>Before press 1 ask what may differ between the two groups without harm; before press 2 ask for something that would break the assumption. Press 3: why the data cannot settle it.</p><p>Then ask how the case organisation, a public employment agency, chose the first adopters. If it chose regions whose placement was dropping, the estimate would include a rebound. That is a question for the programme team, not for the data.</p></aside>
+  <aside class="notes"><p>Press 1 repeats what the subtraction cancels. Before press 2 ask for something that would break the assumption: a story about one region is enough. Press 3: why the data cannot settle it.</p><p>Then ask how the case organisation, a public employment agency, chose the first adopters. If it chose regions whose placement was dropping, the estimate would include a rebound. That is a question for the programme team, not for the data.</p></aside>
 </section>
 
 <section class="slide" id="did-regression" data-lo="LO3">
@@ -144,8 +144,8 @@ fit.params["treated:post"]   # 4.21, clustered standard error 0.12</code></pre>
 
 <section class="slide" id="group-time" data-lo="LO3">
   <div class="kicker">Building blocks</div>
-  <h2>One effect for each cohort and each year, against the never-treated regions</h2>
-  <p class="small">A cohort is the regions that adopted in the same year. Each cell is a <dfn>group-time effect</dfn>, in points.</p>
+  <h2>One effect for each adoption year and each calendar year, against the never-treated regions</h2>
+  <p class="small">A <dfn>cohort</dfn> is the regions that adopted in the same year. Each cell is a <dfn>group-time effect</dfn>, in points.</p>
   <table class="t small">
     <tr><th>Cohort</th><th class="num">2020</th><th class="num">2021</th><th class="num">2022</th><th class="num">2023</th><th class="num">2024</th><th class="num">2026</th></tr>
     <tr><td>2021</td><td class="num">-0.78</td><td class="num">2.02</td><td class="num">3.09</td><td class="num">4.14</td><td class="num">5.34</td><td class="num">6.84</td></tr>
@@ -220,7 +220,7 @@ fit.params["treated:post"]   # 4.21, clustered standard error 0.12</code></pre>
     <div class="card c-coral flat"><h4>They cannot show</h4><p class="small mb0 frag">That the trends stayed parallel after adoption; and wide intervals can hide a drift that matters.</p></div>
   </div>
   <p class="small mt frag">Some methods bound how far the trends may depart after adoption; Roth and colleagues (2023) is the place to start.</p>
-  <aside class="notes"><p>Ask each half of the heading before its press; task 5 of the lab asks for the same two sentences. Press 3 is a pointer: do not go into the bounding methods.</p><p>The habit to teach: report the leads with intervals, and say what a drift of their size would do to the estimate.</p></aside>
+  <aside class="notes"><p>Press 1: what flat leads are worth. Then ask: name something that could happen in an adopting region after the subsidy starts and that flat leads would never reveal. A large employer opening there is one. Press 2 puts it in general terms. Task 5 of the lab asks for the same two sentences. Press 3 is a pointer: do not go into the bounding methods.</p><p>The habit to teach: report the leads with intervals, and say what a drift of their size would do to the estimate.</p></aside>
 </section>
 
 <section class="slide" id="twfe-leads-trap" data-lo="LO3">
@@ -284,7 +284,7 @@ fit.params["treated:post"]   # 4.21, clustered standard error 0.12</code></pre>
   </div>
   <p class="small mt frag" data-frag="b">Interval of the 3.26: resample regions within each cohort, so every draw keeps all three never-treated regions: 3.07 to 3.41.</p>
   <p class="small frag" data-frag="c">With two or three regions per cohort, that interval is too narrow: the truth sits just outside it.</p>
-  <aside class="notes"><p>The first two numbers are from session 2. Ask for a vote: will two-way fixed effects on all 13 regions land above, near or below the truth? Press 1: a full point below. Do not explain yet; a later slide does.</p><p>Press 2 gives the interval of the group-time estimate. Before press 3 ask: does it cover the truth, and why not?</p><p>Both estimates are LO3's evidence ("two-way fixed-effects and staggered estimates with an explanation of the gap"). The fixed-effects standard error was 0.38 with 13 clusters; it looks precise and is centred on the wrong value. Why within cohorts: a plain resample of 13 regions draws none of the three never-treated regions about once in 30 draws ((10/13)^13 = 0.033), and then there is no control at all. Why too narrow: rerunning the generator 200 times with fresh noise gives this estimator a standard deviation of 0.14 points, against 0.09 from the bootstrap. The stretch also uses regions that adopt later as controls before their own start: 3.23.</p></aside>
+  <aside class="notes"><p>The first two numbers are from session 2. Ask for a vote: will two-way fixed effects on all 13 regions land above, near or below the truth? Press 1: a full point below. Do not explain yet; a later slide does.</p><p>Press 2 gives the interval of the group-time estimate. The truth, 3.45, is just outside it. Before press 3 ask: why might this interval be too narrow?</p><p>Both estimates are LO3's evidence ("two-way fixed-effects and staggered estimates with an explanation of the gap"). The fixed-effects standard error was 0.38 with 13 clusters; it looks precise and is centred on the wrong value. Why within cohorts: a plain resample of 13 regions draws none of the three never-treated regions about once in 30 draws ((10/13)^13 = 0.033), and then there is no control at all. Why too narrow: rerunning the generator 200 times with fresh noise gives this estimator a standard deviation of 0.14 points, against 0.09 from the bootstrap. The stretch also uses regions that adopt later as controls before their own start: 3.23.</p></aside>
 </section>
 
 <section class="slide" id="overall-from-cohorts" data-lo="LO3" data-label="Worked: the overall effect">

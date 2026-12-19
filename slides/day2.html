@@ -36,7 +36,7 @@
     </ul>
     <div class="card c-teal frag" data-frag="a"><h4>At the agency</h4><p class="small mb0">Day 1's graph says the six covariates of set B are enough. Day 4 asks what happens if the graph missed something.</p></div>
   </div>
-  <aside class="notes"><p>Read the heading, then ask: what would have to be true for that to hold? Three presses, one condition each; the graph of Day 1 is the justification for the first, so say so.</p><p>Before press 4 ask: which of the three can the data check? Overlap is the one people skip, and the one the data can show.</p></aside>
+  <aside class="notes"><p>Read the heading, then ask: what would have to be true for that to hold? Three presses, one condition each; the graph of Day 1 is the justification for the first, so say so.</p><p>Press 4: overlap is the one people skip, and the one the data can show. Then ask: why can no table in this file show the first? A column nobody recorded leaves no trace in the file.</p></aside>
 </section>
 
 <section class="slide" id="propensity-score" data-lo="LO2" data-label="One number">
@@ -167,8 +167,8 @@ ps = fit.predict(rec)</code></pre>
     <div class="arrow frag" data-frag="d">→</div><div class="step c-amber frag" data-frag="d"><b>4 · Balance</b>check every covariate</div>
     <div class="arrow frag" data-frag="e">→</div><div class="step c-coral frag" data-frag="e"><b>5 · Estimate</b>mean difference in pairs: the ATT</div>
   </div>
-  <div class="callout recap mt"><b>Recap.</b> The <dfn data-term="standard deviation|SD">standard deviation</dfn> (SD) is the typical distance of values from their mean.</div>
-  <aside class="notes"><p>Press once per step, four presses. Before press 2, ask: what if the nearest untrained seeker is not near at all? The caliper is the answer: a limit on how far a twin may be. Before press 3: how do we know that the twins are alike?</p><p>The caliper of 0.2 standard deviations of the logit is the common choice in Austin (2011).</p></aside>
+  <div class="callout recap mt frag" data-frag="c"><b>Recap.</b> The <dfn data-term="standard deviation|SD">standard deviation</dfn> (SD) is the typical distance of values from their mean.</div>
+  <aside class="notes"><p>Press once per step, four presses. Before press 2, ask: what if the nearest untrained seeker is not near at all? The caliper is the answer: a limit on how far a twin may be. Before press 3: two seekers with the same score; must they have the same age and region? No: only the groups are alike, so each covariate is checked over all pairs.</p><p>The caliper of 0.2 standard deviations of the logit is the common choice in Austin (2011).</p></aside>
 </section>
 
 <section class="slide" id="nearest-in-code" data-lo="LO2">
@@ -196,7 +196,7 @@ ok = abs(logit[best] - logit[ti]) &lt;= 0.2 * logit.std()</code></pre>
     <tr><td>Education: diploma</td><td class="num">-0.09</td><td class="num frag" data-frag="a">-0.01</td></tr>
     <tr><td>Largest of any level</td><td class="num">0.92</td><td class="num frag" data-frag="b">0.03</td></tr>
   </table>
-  <aside class="notes"><p>Read the first column: which covariates fail the 0.1 limit before matching? Then ask what the second column must show for the matching to pass. Press 1 for the four rows, press 2 for the row that decides: the largest of all.</p><p>This table is LO2's evidence. Insist on the SMD, not p-values: a matched sample is smaller, so p-values rise even when balance did not improve.</p></aside>
+  <aside class="notes"><p>Read the first column against the 0.1 limit: months, wage and sex fail. Ask for a guess: after matching, does any of these four still fail? Press 1. Before press 2, ask for a guess at the worst of all the levels, the regions included: that row decides.</p><p>This table is LO2's evidence. Insist on the SMD, not p-values: a matched sample is smaller, so p-values rise even when balance did not improve.</p></aside>
 </section>
 
 <section class="slide" id="matched-estimate" data-lo="LO2">
@@ -398,11 +398,11 @@ ok = abs(logit[best] - logit[ti]) &lt;= 0.2 * logit.std()</code></pre>
   <div class="kicker">Who trains, or who finds work</div>
   <h2>Two routes to the average effect, and one that uses both</h2>
   <div class="cols cols-2">
-    <div class="card c-coral flat"><h4>Model who trains, then weight</h4><p class="small mb0">15.1 points untrimmed; the truth is 10.2.</p></div>
-    <div class="card c-teal flat"><h4>Model who finds work</h4><p class="small mb0 frag" data-frag="a">Fit employment on the covariates in each arm; predict every seeker trained and untrained; average the difference: an <dfn>outcome model</dfn>, or g-computation. 9.9 points.</p></div>
+    <div class="card c-navy flat"><h4>Model who trains, then weight</h4><p class="small mb0">15.1 points untrimmed; the truth is 10.2.</p></div>
+    <div class="card c-navy flat"><h4>Model who finds work</h4><p class="small mb0 frag" data-frag="a">Fit employment on the covariates in each arm; predict every seeker trained and untrained; average the difference: an <dfn>outcome model</dfn>, or g-computation. 9.9 points.</p></div>
   </div>
   <p class="small mt frag" data-frag="b"><dfn data-term="augmented inverse probability weighting|augmented weighting|AIPW">Augmented inverse probability weighting</dfn> (AIPW) adds to the outcome model's prediction a weighted average of its own errors (Robins, Rotnitzky and Zhao 1994).</p>
-  <aside class="notes"><p>The first card is the last session. Ask: how could a model of employment, not of training, give the same average effect? Press 1: predict both potential outcomes for everyone. Press 2: the method that uses both models.</p><p>The regression is used here to predict both potential outcomes, not to read a coefficient. The 9.9 is from Lab 2.4.</p></aside>
+  <aside class="notes"><p>The first card is the last session. The session slide named the second route: an outcome model in each arm, both potential outcomes predicted for everyone. Ask: no weights this time; will it land closer to 10.2 than 15.1 did? Press 1. Press 2: the method that uses both models.</p><p>The regression is used here to predict both potential outcomes, not to read a coefficient. The 9.9 is from Lab 2.4.</p></aside>
 </section>
 
 <section class="slide" id="aipw-formula" data-lo="LO2">
@@ -413,11 +413,11 @@ ok = abs(logit[best] - logit[ti]) &lt;= 0.2 * logit.std()</code></pre>
        - (1 - t) * (y - mu0) / (1 - ps))
 est = psi.mean()                      # 9.4 points
 se = psi.std(ddof=1) / np.sqrt(len(psi))   # 95% interval 6.3 to 12.5</code></pre>
-  <ul class="bullets small mt">
+  <div class="mt"><ul class="bullets small">
     <li class="frag">Outcome model right: its errors average to zero, whatever the weights</li>
     <li class="frag">Propensity model right: the weighted errors repair the outcome model's bias</li>
     <li class="frag">Right when either model is right: the estimate is <dfn data-term="doubly robust|double robustness">doubly robust</dfn></li>
-  </ul>
+  </ul></div>
   <div class="callout recap mt-s"><b>Recap.</b> The <dfn>standard error</dfn> is how far an estimate typically moves from sample to sample.</div>
   <aside class="notes"><p>Read the code: mu1 and mu0 are the outcome model's two predictions, the other lines its weighted errors. Ask: suppose the outcome model is right and the scores are wrong; what do the two correction lines average to? Press 1. Then the other way round; press 2. Press 3 names the property.</p><p>The standard error comes straight from psi: no bootstrap needed. The interval is wide because the untrimmed weights are still in the correction term.</p></aside>
 </section>
@@ -467,10 +467,10 @@ se = psi.std(ddof=1) / np.sqrt(len(psi))   # 95% interval 6.3 to 12.5</code></pr
   <div class="kicker">For the director</div>
   <h2>Two sentences a director can repeat</h2>
   <div class="card c-navy flat frag"><p class="mb0">"Across the 2024 and 2025 intakes, taking the training track raised the chance of finding a job within 12 months by about 9 percentage points (95% interval 6 to 13). This holds if age, sex, education, months unemployed, prior wage and region capture why seekers took the training."</p></div>
-  <ul class="bullets small mt frag">
+  <div class="mt frag"><ul class="bullets small">
     <li>The estimand, the number with its interval, one assumption</li>
     <li>No method names; the memo carries them</li>
-  </ul>
+  </ul></div>
   <aside class="notes"><p>Give the room two minutes to write their own two sentences before any press. Press 1 shows one version, press 2 what it holds. Read two participants' sentences aloud. Common faults: "caused a 9% increase" (percent against points), or no assumption at all.</p><p>Then ask what the sentence still leaves out: four seekers in ten have no comparable counterpart, so for them the 9 points rest on the outcome model, not on data. A third sentence names that group, or the report gives the trimmed estimate for the seekers with counterparts.</p></aside>
 </section>
 

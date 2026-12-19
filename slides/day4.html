@@ -87,7 +87,7 @@
     <div class="stat"><div class="big frag" data-frag="b">60</div><div class="lbl">the only score it answers for</div></div>
   </div>
   <div class="callout warn mt frag" data-frag="c"><b>What goes wrong.</b> Reading the effect at 60 as the effect of moving the line to 55. Seekers at 55 differ, and so may their effect.</div>
-  <aside class="notes"><p>The window is the chosen bandwidth. Ask: compared with all seekers, are those near the line more often women, and unemployed for longer? Press 1. Press 2: one score only. Before press 3 ask: the director wants to lower the line to 55; can she use the 5.3 points?</p><p>This is the answer to request R3: the design says what the offer does at 60; whether to move the line is a policy judgement that also needs the effect further from it. The figures come from Lab 4.1.</p></aside>
+  <aside class="notes"><p>The window is the chosen bandwidth. Ask: compared with all seekers, are those near the line more often women, and unemployed for longer? Press 1. Press 2: one score only. Then say: the director wants to lower the line to 55. Before press 3 ask for a reason why the effect there could be larger, or smaller, than 5.3 points.</p><p>This is the answer to request R3: the design says what the offer does at 60; whether to move the line is a policy judgement that also needs the effect further from it. The figures come from Lab 4.1.</p></aside>
 </section>
 
 <section class="slide" id="rd-in-code" data-lo="LO4">
@@ -114,7 +114,7 @@ sharp.coef, sharp.ci, sharp.bws                  # estimate, intervals, bandwidt
     </div>
     <div class="callout tip why"><b>Why.</b> Only about 58 in 100 seekers changed their training because of the offer; the employment jump spread over them is 5.3 / 0.58, about 9 points each.</div>
   </div>
-  <aside class="notes"><p>Answer: B. Follow up: why compliers? Because those who would train or not train regardless of the offer contribute nothing to the jump.</p></aside>
+  <aside class="notes"><p>Answer: B. Follow up: if the offer had moved 90 in 100 seekers into training, with the same jump in employment, what would the fuzzy estimate be? 5.3 / 0.90, about 5.9: the stronger the first stage, the closer the two estimates.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-4-1" data-auto="lab" data-lab="4.1">
@@ -205,11 +205,11 @@ sharp.coef, sharp.ci, sharp.bws                  # estimate, intervals, bandwidt
     <tr><th>Sample</th><th class="num">Sharp estimate</th><th>Robust 95% interval</th></tr>
     <tr><td>All seekers</td><td class="num">5.3</td><td>0.9 to 8.9</td></tr>
     <tr><td><dfn>Donut</dfn>: without seekers within 1.5 points of 60</td><td class="num frag" data-frag="a">7.1</td><td class="frag" data-frag="a">-2.5 to 16.4</td></tr>
-    <tr><td>Truth for the offer at the line</td><td class="num">6.2</td><td></td></tr>
+    <tr class="frag" data-frag="b"><td>Truth for the offer at the line</td><td class="num">6.2</td><td></td></tr>
   </table>
   <p class="small mt frag" data-frag="b">The lifted seekers are gone, and their downward pull with them; the price is a far wider interval.</p>
   <div class="callout tip mt frag" data-frag="c"><b>Verdict.</b> The offer helps, by an amount the data cannot pin down; ask the programme team how scores near 60 were set.</div>
-  <aside class="notes"><p>The lifted seekers sit just above 60. Ask: without them, will the estimate rise or fall, and what happens to the interval? Press 1, then press 2 for the reading. Ask for a verdict in one sentence; press 3.</p><p>The donut lands 0.9 above the truth where the full sample landed 0.9 below it: it is not closer, it has lost the bias from the lifted seekers and gained noise. It must reach the line from 1.5 points away, which costs precision. Real reports should show both and say which assumption each needs.</p></aside>
+  <aside class="notes"><p>The lifted seekers sit just above 60 and pull the estimate down. Ask: without them, how far will 5.3 rise, and what will it cost? Press 1, then press 2 for the truth and the reading. Ask for a verdict in one sentence; press 3.</p><p>The donut lands 0.9 above the truth where the full sample landed 0.9 below it: it is not closer, it has lost the bias from the lifted seekers and gained noise. It must reach the line from 1.5 points away, which costs precision. Real reports should show both and say which assumption each needs.</p></aside>
 </section>
 
 <section class="slide" id="check-density" data-lo="LO4">
@@ -292,7 +292,7 @@ sharp.coef, sharp.ci, sharp.bws                  # estimate, intervals, bandwidt
     <pre class="code s" data-file="Lab 4.3"><code class="language-python">f = abs(t) / np.sqrt(dof)          # t = 11.1, dof = 30,044
 rv = (np.sqrt(f**4 + 4 * f**2) - f**2) / 2
 # rv = 0.062</code></pre>
-    <p class="small mb0">The <dfn>robustness value</dfn>: a confounder must explain 6.2% of the remaining variation in both training and employment (Cinelli and Hazlett 2020).</p>
+    <p class="small mt-s mb0">The <dfn>robustness value</dfn>: a confounder must explain 6.2% of the remaining variation in both training and employment (Cinelli and Hazlett 2020).</p>
     </div>
     <table class="t small">
       <tr><th class="frag" data-frag="b">Benchmark: months unemployed</th><th class="num frag" data-frag="b"><dfn>Partial R2</dfn></th></tr>

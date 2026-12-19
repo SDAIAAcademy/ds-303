@@ -1,5 +1,15 @@
 # Changes
 
+## 2027.4.0 (2026-12-20)
+
+Source: the 15 Dec 2026 teaching standard (pace, terms, reveals).
+
+- Day 1 opens with a course map (`course-map`) and the five ideas the course assumes (`course-assumes`).
+- Terms: 76 technical terms are each defined once with `<dfn>` on the slide that first needs them; one-line recaps bring back assumed statistics (logistic regression, log odds, standard deviation, confidence interval and bootstrap, standard error, p-value). `course.json` lists the terms.
+- Reveals: content slides show their points step by step, with the answer last. Headings, kickers and labels no longer give an answer before the room is asked; kickers name the idea, not the lab step. Speaker notes follow the presses.
+- Wording is tightened so that each teaching day stays within 1,900 to 2,600 words. Slide ids, checkpoint keys, measured numbers and practice questions are unchanged.
+- Lab 2.1: one comment line reworded (the responsible-use rule is the course's own); no code changed.
+
 ## 2027.3.1 (2026-12-15)
 
 Source: a cold solve of the new sensitivity practice questions.

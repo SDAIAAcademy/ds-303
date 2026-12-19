@@ -45,12 +45,12 @@
   <div class="kicker">Format</div>
   <h2>Twelve minutes: eight to present, four for the panel</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>1 · The question and the estimand</h4><p class="small mb0">Who asked, for whom, compared with what. One slide.</p></div>
-    <div class="card c-cyan"><h4>2 · The design</h4><p class="small mb0">The graph or the rollout, the two strategies, the key assumption, the diagnostics.</p></div>
-    <div class="card c-coral"><h4>3 · The answer and how wrong it could be</h4><p class="small mb0">Both estimates with intervals, the sensitivity bound, the limits.</p></div>
+    <div class="card c-teal frag"><h4>1 · The question and the estimand</h4><p class="small mb0">Who asked, for whom, compared with what. One slide.</p></div>
+    <div class="card c-cyan frag"><h4>2 · The design</h4><p class="small mb0">The graph or the rollout, the two strategies, the key assumption, the diagnostics.</p></div>
+    <div class="card c-coral frag"><h4>3 · The answer and how wrong it could be</h4><p class="small mb0">Both estimates with intervals, the sensitivity bound, the limits.</p></div>
   </div>
-  <div class="callout note mt"><b>Peer feedback.</b> After each defence, everyone writes one strength, one question and one suggestion.</div>
-  <aside class="notes"><p>Stop the presenter at eight minutes; what was not said is not scored. The four minutes of questions are the defence.</p></aside>
+  <div class="callout note mt frag"><b>Peer feedback.</b> After each defence, everyone writes one strength, one question and one suggestion.</div>
+  <aside class="notes"><p>Four presses: the three parts of the talk, then what the room does. Stop the presenter at eight minutes; what was not said is not scored. The four minutes of questions are the defence.</p></aside>
 </section>
 
 <section class="slide" id="panel-questions" data-label="The panel's questions">
@@ -59,13 +59,13 @@
   <div class="cols cols-2">
     <div class="card c-navy"><h4>The live change</h4><p class="small mb0">The panel breaks one assumption: drops a covariate, moves the base year, shrinks the donor pool or halves the bandwidth. The participant first predicts the direction and rough size of the change, then reruns and shows it.</p></div>
     <ul class="bullets small">
-      <li>"Which column did you leave out of the adjustment set, and why?"</li>
-      <li>"Your leads are not zero in one year. What does that do to your estimate?"</li>
-      <li>"How strong would a hidden confounder have to be to erase this?"</li>
-      <li>"Whom does your estimate not speak for?"</li>
+      <li class="frag">"Which column did you leave out of the adjustment set, and why?"</li>
+      <li class="frag">"Your leads are not zero in one year. What does that do to your estimate?"</li>
+      <li class="frag">"How strong would a hidden confounder have to be to erase this?"</li>
+      <li class="frag">"Whom does your estimate not speak for?"</li>
     </ul>
   </div>
-  <aside class="notes"><p>Use the same kind of change for everyone on the same brief so defences are comparable. C1: move the base period one year earlier or drop two donor regions. C2: add rated_service to the adjustment set (the estimate should fall) or drop months unemployed. C3: start the "after" period three months later. A good prediction gives a direction and a reason; the size can be rough.</p></aside>
+  <aside class="notes"><p>Read the card first, then four presses, one question each; leave ten seconds after each for participants to find their own answer.</p><p>Use the same kind of change for everyone on the same brief so defences are comparable. C1: move the base period one year earlier or drop two donor regions. C2: add rated_service to the adjustment set (the estimate should fall) or drop months unemployed. C3: start the "after" period three months later. A good prediction gives a direction and a reason; the size can be rough.</p></aside>
 </section>
 
 <section class="slide order" id="running-order" data-label="Running order">
@@ -107,22 +107,22 @@
   <div class="kicker">Trainer review</div>
   <h2>What the defences showed</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Strongest patterns</h4><p class="small mb0">What several analyses got right.</p></div>
-    <div class="card c-coral"><h4>Common gaps</h4><p class="small mb0">What most analyses would fix next.</p></div>
-    <div class="card c-purple"><h4>One surprise</h4><p class="small mb0">Something nobody expected.</p></div>
+    <div class="card c-teal frag"><h4>Strongest patterns</h4><p class="small mb0">What several analyses got right.</p></div>
+    <div class="card c-coral frag"><h4>Common gaps</h4><p class="small mb0">What most analyses would fix next.</p></div>
+    <div class="card c-purple frag"><h4>One surprise</h4><p class="small mb0">Something nobody expected.</p></div>
   </div>
-  <aside class="notes"><p>Fill these in from your scoring notes during the last break. Name analyses for strengths; keep gaps anonymous. Gaps worth looking for: an estimand without a population, a post-treatment column in the adjustment set, two-way fixed effects on a staggered rollout, a sensitivity bound with no benchmark, effects reported only on average.</p></aside>
+  <aside class="notes"><p>Three presses, one card each. Fill these in from your scoring notes during the last break. Name analyses for strengths; keep gaps anonymous. Gaps worth looking for: an estimand without a population, a post-treatment column in the adjustment set, two-way fixed effects on a staggered rollout, a sensitivity bound with no benchmark, effects reported only on average.</p></aside>
 </section>
 
 <section class="slide" id="what-next" data-label="After the course">
   <div class="kicker">After the course</div>
   <h2>Keep going</h2>
   <ul class="bullets">
-    <li><b>Follow-up task:</b> write a design memo for one causal question from your own work, with its data rules, and review it with your manager (<code>labs/followup/README.md</code>).</li>
-    <li><b>Your analysis stays yours:</b> keep it rerunnable and add the strategy you named as the next check.</li>
-    <li><b>When effects differ by group, spill over or fade:</b> DS-406 Measuring the Impact of Data and AI Programmes.</li>
+    <li class="frag"><b>Follow-up task:</b> write a design memo for one causal question from your own work, with its data rules, and review it with your manager (<code>labs/followup/README.md</code>).</li>
+    <li class="frag"><b>Your analysis stays yours:</b> keep it rerunnable and add the strategy you named as the next check.</li>
+    <li class="frag"><b>When effects differ by group, spill over or fade:</b> DS-406 Measuring the Impact of Data and AI Programmes.</li>
   </ul>
-  <aside class="notes"><p>The follow-up task is tracked; tell participants when it is due and where to submit it.</p></aside>
+  <aside class="notes"><p>Three presses. The follow-up task is tracked; tell participants when it is due and where to submit it.</p></aside>
 </section>
 
 <section class="slide dark" id="thanks" data-label="Thank you">

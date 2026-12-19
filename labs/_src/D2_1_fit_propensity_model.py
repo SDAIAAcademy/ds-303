@@ -150,7 +150,7 @@ print(f"\nseekers with a prior wage above 15,000 riyals: {high.sum():,}, of whom
 # %% [markdown]
 # ## 5 · By sex and region (5')
 #
-# The catalog's responsible-use rule: report whom overlap leaves out.
+# The responsible-use rule of this course: report whom overlap leaves out.
 #
 # ✏️ **Exercise** · Return a table with, for each sex and for each region, the share of seekers outside the band.
 

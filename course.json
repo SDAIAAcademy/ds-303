@@ -3,7 +3,7 @@
   "engine": "1",
   "id": "ds-303",
   "code": "DS-303",
-  "version": "2027.3.1",
+  "version": "2027.4.0",
   "lang": "en",
   "title": {
     "en": "Causal Inference from Observational Data",
@@ -863,6 +863,7 @@
       ]
     }
   ],
+  "terms": ["confounder", "randomisation|randomised|randomise", "bias|biased|unbiased", "regression", "covariate", "adjust|adjusting|adjusted|adjusts|adjustment", "potential outcome", "average treatment effect|ATE", "effect on the treated|ATT", "effect on the untreated|ATU", "estimand", "intention to treat|ITT", "estimator", "causal graph|directed acyclic graph|DAG", "collider", "mediator", "instrument", "backdoor path|backdoor", "descendant", "d-separate|d-separates|d-separated|d-separation", "backdoor criterion", "adjustment set", "bad control", "sensitivity analysis|sensitivity analyses", "selection on observables", "overlap", "propensity score", "logistic regression", "balance|balanced|balances|balancing", "log odds|logit", "matching|matched|match", "caliper", "standard deviation|SD", "standardised mean difference|SMD", "95% interval|confidence interval", "bootstrap", "inverse probability weighting|inverse probability weights|IPW", "effective sample size", "trimming|trimmed|trim", "outcome model", "augmented inverse probability weighting|augmented weighting|AIPW", "doubly robust|double robustness", "standard error", "difference-in-differences", "parallel trends", "two-way fixed effects|two way fixed effect|TWFE", "clustered standard error|clustered errors", "cohort", "group-time effect", "lead", "lag", "event study|event studies", "anticipation", "staggered adoption|staggered", "forbidden comparison", "placebo", "donor pool", "synthetic control", "pre-period fit", "p-value", "regression discontinuity|RD", "sharp", "first stage", "fuzzy", "complier", "bandwidth", "density test", "donut", "benchmark", "discordant pair", "gamma", "Rosenbaum bound", "robustness value", "partial R2", "falsification test", "triple difference"],
   "sources": [
     {
       "group": "Books and guides",
