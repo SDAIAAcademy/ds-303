@@ -24,86 +24,86 @@
 
 <section class="slide section" id="s1" data-auto="section" data-session="1"></section>
 
-<section class="slide" id="compare-changes" data-lo="LO3">
-  <div class="kicker">Difference-in-differences</div>
-  <h2>Compare changes, not levels, and a fixed difference between regions drops out</h2>
+<section class="slide" id="compare-changes" data-lo="LO3" data-label="First adopters">
+  <div class="kicker">The first adopters of the subsidy</div>
+  <h2>The first adopters place 5.11 points more after 2021. Is that the subsidy?</h2>
   <div class="cols cols-2">
     <table class="t">
-      <tr><th>Mean placement, %</th><th class="num">2018 to 2020</th><th class="num">2021 to 2026</th><th class="num">Change</th></tr>
-      <tr><td>First adopters (R01, R02)</td><td class="num">34.32</td><td class="num">42.90</td><td class="num">8.58</td></tr>
-      <tr><td>Never treated (R11, R12, R13)</td><td class="num">33.42</td><td class="num">37.79</td><td class="num">4.37</td></tr>
-      <tr class="hl"><td>Difference</td><td class="num">0.90</td><td class="num">5.11</td><td class="num">4.21</td></tr>
+      <tr><th>Mean placement, %</th><th class="num">2018 to 2020</th><th class="num">2021 to 2026</th><th class="num frag" data-frag="a">Change</th></tr>
+      <tr><td>First adopters (R01, R02)</td><td class="num">34.32</td><td class="num">42.90</td><td class="num frag" data-frag="a">8.58</td></tr>
+      <tr><td>Never treated (R11, R12, R13)</td><td class="num">33.42</td><td class="num">37.79</td><td class="num frag" data-frag="a">4.37</td></tr>
+      <tr class="frag" data-frag="b"><td>Difference</td><td class="num">0.90</td><td class="num">5.11</td><td class="num">4.21</td></tr>
     </table>
     <ul class="bullets small">
-      <li>The first adopters placed more already before 2021</li>
-      <li>Both groups rose after 2020: the national recovery</li>
-      <li>The difference of the changes is the estimate: 4.21 percentage points</li>
+      <li class="frag" data-frag="a">Both groups rose after 2020: the national recovery</li>
+      <li class="frag" data-frag="b">The first adopters placed more already before 2021</li>
+      <li class="frag" data-frag="b">The difference of the changes is the estimate: 4.21 percentage points</li>
     </ul>
   </div>
-  <div class="callout note mt"><b>In plain words.</b> Subtract each group's before from its after, then subtract the two changes. Fixed gaps and shared shocks cancel.</div>
-  <aside class="notes"><p>Group means from Lab 3.1's solution run over the years shown. Walk the table: the level difference before (0.9) is removed by differencing; the common rise (4.4 points) is removed by the control group. What is left is the effect, if the two groups would otherwise have risen alike.</p></aside>
+  <div class="callout note mt frag" data-frag="c">This is <dfn data-term="difference-in-differences">difference-in-differences</dfn>: subtract each group's before from its after, then subtract the two changes. Fixed gaps and shared shocks cancel.</div>
+  <aside class="notes"><p>Four means are on the screen. Ask: what else, apart from the subsidy, is inside those 5.11 points? Let the room use the 2018 to 2020 column.</p><p>Press 1: the change in each group; even regions without the subsidy rose by 4.4 points. Press 2: the gap before (0.9) goes too, and 4.21 is left. Press 3: the name, and what cancels. What is left is the effect if the two groups would otherwise have risen alike.</p><p>Group means from Lab 3.1's solution run over the years shown.</p></aside>
 </section>
 
 <section class="slide" id="parallel-trends" data-lo="LO3">
   <div class="kicker">The assumption</div>
-  <h2>Parallel trends: without the subsidy, both groups would have changed alike</h2>
+  <h2><dfn>Parallel trends</dfn>: without the subsidy, both groups would have changed alike</h2>
   <div class="cols cols-2">
-    <div class="card c-teal flat"><h4>What it allows</h4><p class="small mb0">Any fixed difference in levels between regions; any shock that hits all regions alike, such as the 2020 dip.</p></div>
-    <div class="card c-coral flat"><h4>What breaks it</h4><p class="small mb0">A region chosen because its placement was falling; a local boom; employers who wait for an announced subsidy.</p></div>
+    <div class="card c-teal flat"><h4>What it allows</h4><p class="small mb0 frag">Any fixed difference in levels between regions; any shock that hits all regions alike, such as the 2020 dip.</p></div>
+    <div class="card c-coral flat"><h4>What breaks it</h4><p class="small mb0 frag">A region chosen because its placement was falling; a boom or a rule change in one group only.</p></div>
   </div>
-  <p class="small mt">It is about the years after adoption, which nobody observes untreated. The years before give evidence, never proof.</p>
-  <aside class="notes"><p>Ask how the case organisation, a public employment agency, chose the first adopters. If it chose regions whose placement was dropping, the trends would not be parallel and the estimate would include a rebound. That is a question for the programme team, not for the data.</p></aside>
+  <p class="small mt frag">It is about the years after adoption, which nobody observes untreated. The years before give evidence, never proof.</p>
+  <aside class="notes"><p>Before press 1 ask what may differ between the two groups without harm; before press 2 ask for something that would break the assumption. Press 3: why the data cannot settle it.</p><p>Then ask how the case organisation, a public employment agency, chose the first adopters. If it chose regions whose placement was dropping, the estimate would include a rebound. That is a question for the programme team, not for the data.</p></aside>
 </section>
 
 <section class="slide" id="did-regression" data-lo="LO3">
-  <div class="kicker">Lab 3.1, task 4</div>
-  <h2>The regression gives the same 4.21, and its standard error needs care</h2>
+  <div class="kicker">The same estimate in code</div>
+  <h2>The comparison can be written as one regression</h2>
   <pre class="code" data-file="Lab 3.1"><code class="language-python">fit = smf.ols("placement_rate ~ treated:post + C(region) + C(year)", d) \
          .fit(cov_type="cluster", cov_kwds={"groups": d["region"]})
 fit.params["treated:post"]   # 4.21, clustered standard error 0.12</code></pre>
-  <p class="small mt">This is a two-way fixed-effects regression: one term per region, one per year. The term treated:post is 1 for a first adopter from 2021 on.</p>
-  <div class="callout warn mt"><b>What goes wrong.</b> Five regions are five clusters. The usual clustered standard error is unreliable with so few; report it with that caveat, or use a wild cluster bootstrap or randomisation inference.</div>
-  <aside class="notes"><p>Clustering by region is required because the years of one region share shocks. With five clusters the formula understates uncertainty. The capstone rubric's "estimation and diagnostics" looks for this sentence.</p></aside>
+  <p class="small mt frag"><dfn data-term="two-way fixed effects|two way fixed effect|TWFE">Two-way fixed effects</dfn>: one term per region, one per year. The term treated:post is 1 for a first adopter from 2021 on.</p>
+  <p class="small frag">A <dfn data-term="clustered standard error|clustered errors">clustered standard error</dfn> allows for the years of one region moving together.</p>
+  <div class="callout warn mt frag"><b>What goes wrong.</b> Five regions are five clusters, too few for the usual formula. Report the error with that caveat, or use a wild cluster bootstrap or randomisation inference.</div>
+  <aside class="notes"><p>Ask: which two terms of the formula take out the fixed gaps and the shared shocks? Press 1 reads the formula. Press 2: why the errors are clustered. Before press 3 ask: the error says 0.12; how many regions is that based on, and would you trust it?</p><p>With five clusters the formula understates uncertainty. The capstone rubric's "estimation and diagnostics" looks for this sentence.</p></aside>
 </section>
 
-<section class="slide" id="pre-trends-first" data-lo="LO3">
-  <div class="kicker">Lab 3.1, task 5</div>
-  <h2>The gap was flat before 2021 and grew every year after</h2>
+<section class="slide" id="pre-trends-first" data-lo="LO3" data-label="Year by year">
+  <div class="kicker">First adopters minus never treated, points</div>
+  <h2>How did the gap between the two groups move, year by year?</h2>
   <div class="bars">
-    <div class="row"><span>2018</span><div class="bar c-navy" style="--w:11%"></div><span class="val">0.83</span></div>
-    <div class="row"><span>2019</span><div class="bar c-navy" style="--w:18%"></div><span class="val">1.32</span></div>
-    <div class="row"><span>2020</span><div class="bar c-navy" style="--w:7%"></div><span class="val">0.55</span></div>
-    <div class="row"><span>2021</span><div class="bar c-teal" style="--w:35%"></div><span class="val">2.57</span></div>
-    <div class="row"><span>2023</span><div class="bar c-teal" style="--w:63%"></div><span class="val">4.68</span></div>
-    <div class="row"><span>2026</span><div class="bar c-teal" style="--w:100%"></div><span class="val">7.38</span></div>
+    <div class="row"><span>2018</span><div class="bar c-navy frag" data-frag="a" style="--w:11%"></div><span class="val frag" data-frag="a">0.83</span></div>
+    <div class="row"><span>2019</span><div class="bar c-navy frag" data-frag="a" style="--w:18%"></div><span class="val frag" data-frag="a">1.32</span></div>
+    <div class="row"><span>2020</span><div class="bar c-navy frag" data-frag="a" style="--w:7%"></div><span class="val frag" data-frag="a">0.55</span></div>
+    <div class="row"><span>2021</span><div class="bar c-teal frag" data-frag="b" style="--w:35%"></div><span class="val frag" data-frag="b">2.57</span></div>
+    <div class="row"><span>2023</span><div class="bar c-teal frag" data-frag="b" style="--w:63%"></div><span class="val frag" data-frag="b">4.68</span></div>
+    <div class="row"><span>2026</span><div class="bar c-teal frag" data-frag="b" style="--w:100%"></div><span class="val frag" data-frag="b">7.38</span></div>
   </div>
-  <p class="small mt">Gap in placement, first adopters minus never treated, points. Slope before adoption: -0.14 a year. The estimate (4.21) against the truth for these regions (4.10).</p>
-  <aside class="notes"><p>One number averages a growing effect. Ask what the director should be told: the average over six years, or the path? The path, which is the event study of the next session.</p><p>Stretch result: women 5.58 points, men 3.10; the generator made the effect 1.3 and 0.8 times the average.</p></aside>
+  <p class="small mt frag" data-frag="c">Slope before adoption: -0.14 a year. The estimate (4.21) is close to the truth for these regions (4.10).</p>
+  <aside class="notes"><p>Ask: if the trends were parallel, what should the gap do from 2018 to 2020? Press 1: small and without a direction. Then: what will it do from 2021? Press 2: it grows every year. Press 3: the slope before, and the truth.</p><p>Ask what the director should be told: the average over six years, or the path? Leave it open; the next slide answers.</p></aside>
 </section>
 
 <section class="slide" id="did-by-year-worked" data-lo="LO3" data-label="Worked: year by year">
-  <div class="kicker">Lab 3.1, worked</div>
-  <h2>The 4.21 averages six yearly gaps, each above the gap before 2021</h2>
+  <div class="kicker">The 4.21, worked</div>
+  <h2>One estimate, rebuilt from six yearly gaps</h2>
   <div class="cols cols-2">
     <table class="t small">
       <tr><th>Year</th><th class="num">Gap</th><th class="num">Gap minus 0.90</th></tr>
       <tr><td>2018 to 2020, mean</td><td class="num">0.90</td><td class="num"></td></tr>
-      <tr><td>2021</td><td class="num">2.57</td><td class="num">1.67</td></tr>
-      <tr><td>2022</td><td class="num">3.64</td><td class="num">2.74</td></tr>
-      <tr><td>2023</td><td class="num">4.68</td><td class="num">3.78</td></tr>
-      <tr><td>2024</td><td class="num">5.89</td><td class="num">4.99</td></tr>
-      <tr><td>2025</td><td class="num">6.52</td><td class="num">5.62</td></tr>
-      <tr><td>2026</td><td class="num">7.38</td><td class="num">6.48</td></tr>
+      <tr><td>2021</td><td class="num">2.57</td><td class="num frag" data-frag="a">1.67</td></tr>
+      <tr><td>2022</td><td class="num">3.64</td><td class="num frag" data-frag="a">2.74</td></tr>
+      <tr><td>2023</td><td class="num">4.68</td><td class="num frag" data-frag="a">3.78</td></tr>
+      <tr><td>2024</td><td class="num">5.89</td><td class="num frag" data-frag="a">4.99</td></tr>
+      <tr><td>2025</td><td class="num">6.52</td><td class="num frag" data-frag="a">5.62</td></tr>
+      <tr><td>2026</td><td class="num">7.38</td><td class="num frag" data-frag="a">6.48</td></tr>
     </table>
     <ol class="bullets small">
       <li>Before 2021 the gap was 0.83, 1.32 and 0.55: a mean of 2.70 / 3 = 0.90.</li>
-      <li>Subtract 0.90 from each later gap: that removes the fixed difference between the groups.</li>
-      <li>The six results run from 1.67 in 2021 to 6.48 in 2026.</li>
-      <li>Their mean is 25.28 / 6 = 4.21, the estimate of the last two slides.</li>
+      <li class="frag" data-frag="a">Subtract 0.90 from each later gap: that removes the fixed difference between the groups.</li>
+      <li class="frag" data-frag="b">The mean of the six results is 25.28 / 6 = 4.21, the estimate.</li>
     </ol>
   </div>
-  <div class="callout note mt-s"><b>In plain words.</b> One estimate hides an effect that grew almost fourfold; a director needs the path too.</div>
-  <aside class="notes"><p>The yearly gaps are printed by the solution run of Lab 3.1, task 5 (first adopters minus never treated, by year). The rest is arithmetic: 0.83 + 1.32 + 0.55 = 2.70; the six differences add up to 25.28; 25.28 / 6 = 4.213, which matches the 4.21 the lab computes from period means and from the regression. With the same years in every region, the difference of period means and the mean of yearly differences are the same number. 6.48 / 1.67 = 3.9. The path is what the event study of session 2 estimates, cohort by cohort.</p></aside>
+  <div class="callout note mt-s frag" data-frag="c"><b>In plain words.</b> One estimate hides an effect that grew almost fourfold, from 1.67 to 6.48; a director needs the path too.</div>
+  <aside class="notes"><p>Ask for the 2021 value before press 1 fills the column. Press 2: the mean gives back the estimate. Before press 3, return to the question of the last slide: the average or the path?</p><p>The yearly gaps are printed by the solution run of Lab 3.1, task 5. The rest is arithmetic: 0.83 + 1.32 + 0.55 = 2.70; the six differences add up to 25.28; 25.28 / 6 = 4.213, which matches the 4.21 from period means and from the regression. With the same years in every region, the two ways give the same number. 6.48 / 1.67 = 3.9. Session 2 estimates the path, cohort by cohort.</p></aside>
 </section>
 
 <section class="slide" id="did-by-sex" data-lo="LO3">
@@ -111,11 +111,11 @@ fit.params["treated:post"]   # 4.21, clustered standard error 0.12</code></pre>
   <h2>Report the effect for women and men, not only the total</h2>
   <div class="cols cols-3">
     <div class="stat"><div class="big">4.21</div><div class="lbl">all job seekers, points</div></div>
-    <div class="stat"><div class="big">5.58</div><div class="lbl">women, points</div></div>
-    <div class="stat"><div class="big">3.10</div><div class="lbl">men, points</div></div>
+    <div class="stat"><div class="big frag" data-frag="a">5.58</div><div class="lbl">women, points</div></div>
+    <div class="stat"><div class="big frag" data-frag="a">3.10</div><div class="lbl">men, points</div></div>
   </div>
-  <p class="small mt">Lab 3.1 stretch, first adopters against the never treated. A subsidy that helps women more is a finding the programme team needs, and an average hides it.</p>
-  <aside class="notes"><p>The catalog asks for effects by sex and region in every analysis. With five regions, by-region estimates are single-region comparisons: say so rather than over-read them.</p></aside>
+  <p class="small mt frag" data-frag="b">First adopters against the never treated. A subsidy that helps women more is a finding the programme team needs, and an average hides it.</p>
+  <aside class="notes"><p>Ask: the total is 4.21; will women and men be on the same side of it? Take a vote, then press 1. Press 2: why it belongs in the report.</p><p>The habit of this course: show effects by sex and, where the data allow, by region. With five regions, by-region estimates are single-region comparisons: say so rather than over-read them. The figures come from the stretch of Lab 3.1.</p></aside>
 </section>
 
 <section class="slide" id="check-did" data-lo="LO3">
@@ -125,7 +125,7 @@ fit.params["treated:post"]   # 4.21, clustered standard error 0.12</code></pre>
     <p class="lead">The first adopters placed 0.9 points more than the never-treated regions before 2021, and placement rose everywhere after 2020. Which of these does difference-in-differences remove?</p>
     <div class="opts">
       <div class="opt" data-why="Thinks differencing removes trends that differ between groups; it removes only common ones">A faster underlying trend in the first adopters</div>
-      <div class="opt" data-why="Believes the method removes anticipation, which in fact distorts the base year">A dip in the first adopters' placement the year before adoption</div>
+      <div class="opt" data-why="Believes the method removes reactions before the start, which in fact distort the base year">A dip in the first adopters' placement the year before adoption</div>
       <div class="opt" data-why="Thinks differencing removes noise, which clustering and many groups address">Year-to-year noise in each region</div>
       <div class="opt" data-ok>Both the fixed 0.9-point gap and the common rise after 2020</div>
     </div>
@@ -144,94 +144,95 @@ fit.params["treated:post"]   # 4.21, clustered standard error 0.12</code></pre>
 
 <section class="slide" id="group-time" data-lo="LO3">
   <div class="kicker">Building blocks</div>
-  <h2>One effect for each cohort and each year, each against the never-treated</h2>
+  <h2>One effect for each cohort and each year, against the never-treated regions</h2>
+  <p class="small">A cohort is the regions that adopted in the same year. Each cell is a <dfn>group-time effect</dfn>, in points.</p>
   <table class="t small">
     <tr><th>Cohort</th><th class="num">2020</th><th class="num">2021</th><th class="num">2022</th><th class="num">2023</th><th class="num">2024</th><th class="num">2026</th></tr>
     <tr><td>2021</td><td class="num">-0.78</td><td class="num">2.02</td><td class="num">3.09</td><td class="num">4.14</td><td class="num">5.34</td><td class="num">6.84</td></tr>
     <tr><td>2022</td><td class="num">-0.46</td><td class="num">-0.04</td><td class="num">1.71</td><td class="num">2.47</td><td class="num">3.70</td><td class="num">5.43</td></tr>
     <tr><td>2023</td><td class="num">-0.09</td><td class="num">0.09</td><td class="num">-0.07</td><td class="num">1.48</td><td class="num">2.49</td><td class="num">4.68</td></tr>
-    <tr class="hl"><td>2024</td><td class="num">0.06</td><td class="num">0.45</td><td class="num">0.04</td><td class="num">-1.76</td><td class="num">2.84</td><td class="num">4.58</td></tr>
+    <tr><td>2024</td><td class="num">0.06</td><td class="num">0.45</td><td class="num">0.04</td><td class="num">-1.76</td><td class="num">2.84</td><td class="num">4.58</td></tr>
   </table>
-  <p class="small mt">Before adoption each cell compares a year with the one before it (a lead); after, with the year before adoption. Callaway and Sant'Anna (2021) build their estimator from these cells.</p>
-  <p class="small">A cohort is the regions that adopted in the same year. A cell after adoption is a lag.</p>
-  <aside class="notes"><p>From Lab 3.2. The course's U.att_gt is a minimal version without covariates; did for R is the full package. Point at the highlighted row before the next slide.</p></aside>
+  <p class="small mt frag">Before adoption, a cell compares a year with the one before it: a <dfn>lead</dfn>. It should be near zero.</p>
+  <p class="small frag">After adoption, it compares a year with the year before adoption: a <dfn>lag</dfn>.</p>
+  <aside class="notes"><p>Read one row together: the 2022 cohort turns from about zero to 1.71 in 2022. Press 1 explains the cells before adoption. Ask the room to find the lead furthest from zero in the table and keep it in mind. Press 2 explains the cells after adoption.</p><p>From Lab 3.2. Callaway and Sant'Anna (2021) build their estimator from these cells. The course's U.att_gt is a minimal version without covariates; did for R is the full package.</p></aside>
 </section>
 
 <section class="slide" id="event-study-plot" data-lo="LO3">
-  <div class="kicker">Lab 3.2, task 2</div>
-  <h2>The event study: flat before adoption, except the year just before</h2>
+  <div class="kicker">The whole rollout in one picture</div>
+  <h2>An <dfn data-term="event study|event studies">event study</dfn> averages the group-time effects by years since adoption</h2>
   <figure class="figure">
-    <img src="../assets/event_study.png" width="900" alt="Event-study estimates with 95% intervals by years since adoption: leads from minus 5 to minus 2 near zero, minus 1 at minus 0.54 with an interval below zero, then effects rising from 1.9 in the adoption year to 6.8 five years later, close to the true values marked with crosses.">
-    <figcaption>Group-time effects averaged by event time, intervals from resampling regions within cohorts; crosses mark the truth.</figcaption>
+    <img src="../assets/event_study.png" width="860" alt="Event-study estimates with 95% intervals by years since adoption: leads from minus 5 to minus 2 near zero, minus 1 at minus 0.54 with an interval below zero, then effects rising from 1.9 in the adoption year to 6.8 five years later, close to the true values marked with crosses.">
+    <figcaption>Intervals from resampling regions within cohorts. Event time 0 is the adoption year, -1 the year before.</figcaption>
   </figure>
-  <p class="small">Event time counts years from adoption: 0 is the adoption year, -1 the year before.</p>
-  <aside class="notes"><p>Leads -5 to -2 are within about 0.35 of zero. Lead -1 is -0.54 with an interval of -0.80 to -0.28, and it comes from one cohort. Lead -3 (0.29, 0.11 to 0.52) also misses zero: with two or three regions per cohort these intervals are too narrow (the notes of the two-way fixed effects slide give the size), so read small leads by size, not by whether the bar crosses zero. The lags trace the growing effect and sit near the truth.</p></aside>
+  <p class="small mb0 frag">Before adoption: near zero, except -0.54 in the last year. After: from 1.9 up to 6.8.</p>
+  <aside class="notes"><p>Ask the room to read the plot in two halves: what happens before the dashed line, and what after? Then one press.</p><p>Leads -5 to -2 are within about 0.35 of zero. Lead -1 is -0.54 with an interval of -0.80 to -0.28, and the next slide shows where it comes from. Lead -3 (0.29, 0.11 to 0.52) also misses zero: with two or three regions per cohort these intervals are too narrow, so read small leads by size, not by whether the bar crosses zero. The lags trace the growing effect and sit near the truth.</p></aside>
 </section>
 
 <section class="slide" id="event-time-by-cohort" data-lo="LO3" data-label="Worked: cohorts to event time">
-  <div class="kicker">Lab 3.2, worked</div>
-  <h2>Each point of the event study averages the cohorts, weighted by their regions</h2>
+  <div class="kicker">Two points of the plot, worked</div>
+  <h2>Each point averages the cohorts, weighted by their regions</h2>
   <div class="cols cols-2">
     <table class="t small">
       <tr><th>Cohort</th><th class="num">Regions</th><th class="num">Year before adoption</th><th class="num">Adoption year</th></tr>
       <tr><td>2021</td><td class="num">2</td><td class="num">-0.78</td><td class="num">2.02</td></tr>
       <tr><td>2022</td><td class="num">3</td><td class="num">-0.04</td><td class="num">1.71</td></tr>
       <tr><td>2023</td><td class="num">3</td><td class="num">-0.07</td><td class="num">1.48</td></tr>
-      <tr class="hl"><td>2024</td><td class="num">2</td><td class="num">-1.76</td><td class="num">2.84</td></tr>
+      <tr><td>2024</td><td class="num">2</td><td class="num">-1.76</td><td class="num">2.84</td></tr>
       <tr><td>Event study</td><td class="num">10</td><td class="num">-0.54</td><td class="num">1.93</td></tr>
     </table>
     <ol class="bullets small">
-      <li>Event time -1: (2 × -0.78 + 3 × -0.04 + 3 × -0.07 + 2 × -1.76) / 10 = -0.54.</li>
-      <li>Without the 2024 cohort: -1.89 / 8 = -0.24. Two regions make most of the dip.</li>
-      <li>Event time 0: 19.29 / 10 = 1.93; the 2024 cell starts from its dip year.</li>
-      <li>Event time 5 is the 2021 cohort alone: two regions.</li>
+      <li class="frag">Event time -1: (2 × -0.78 + 3 × -0.04 + 3 × -0.07 + 2 × -1.76) / 10 = -0.54.</li>
+      <li class="frag">Without the 2024 cohort: -1.89 / 8 = -0.24. Two regions make most of the dip.</li>
+      <li class="frag">Event time 0: 19.29 / 10 = 1.93; the 2024 cell starts from its dip year.</li>
+      <li class="frag">Event time 5 is the 2021 cohort alone: two regions.</li>
     </ol>
   </div>
-  <aside class="notes"><p>The cells are printed by the solution run of Lab 3.2: the group-time table (task 1), the event-study estimates (task 2: -0.54 at -1, 1.93 at 0, 6.84 at 5) and the leads by cohort (task 3). The course's estimator weights each cell by the cohort's number of regions (U.aggregate). By hand: -1.56 - 0.12 - 0.21 - 3.52 = -5.41; without the 2024 cohort, -1.89 over 8 regions; 4.04 + 5.13 + 4.44 + 5.68 = 19.29. Event time 5 equals the 2021 cohort's 2026 cell, 6.84. The 2024 cell at event time 0, 2.84, is measured from the dip year, so it is too high. Read the cohort table under every event-study plot: a pooled lead can hide one cohort's dip, and a late lag can rest on one cohort. The next slide asks why the 2024 cohort dipped.</p></aside>
+  <aside class="notes"><p>Press 1 rebuilds the -0.54. Before press 2 ask: what would be left of the dip without the 2024 cohort? Press 3 does the adoption year. Before press 4 ask: which cohorts have been treated for five years by 2026?</p><p>The cells are printed by the solution run of Lab 3.2. The course's estimator weights each cell by the cohort's number of regions (U.aggregate). By hand: -1.56 - 0.12 - 0.21 - 3.52 = -5.41; without the 2024 cohort, -1.89 over 8 regions; 4.04 + 5.13 + 4.44 + 5.68 = 19.29. Event time 5 equals the 2021 cohort's 2026 cell, 6.84. The 2024 cell at event time 0, 2.84, is measured from the dip year, so it is too high. Read the cohort table under every event-study plot: a pooled lead can hide one cohort's dip, and a late lag can rest on one cohort. The next slide asks why the 2024 cohort dipped.</p></aside>
 </section>
 
-<section class="slide" id="anticipation" data-lo="LO3">
-  <div class="kicker">Lab 3.2, tasks 3 and 4</div>
-  <h2>Employers waited for the announced subsidy: the 2024 cohort dipped in 2023</h2>
+<section class="slide" id="anticipation" data-lo="LO3" data-label="The 2024 cohort">
+  <div class="kicker">One lead out of line</div>
+  <h2>Why did placement dip in the 2024 regions a year before the subsidy?</h2>
+  <p class="small">Their lead in 2023 is <b>-1.76 points</b>; every other lead is within 0.8 of zero.</p>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>The 2024 regions' lead in 2023: <b>-1.76 points</b>; every other lead within 0.8 of zero</li>
-      <li>The subsidy was announced a year ahead; hiring waited</li>
-      <li>A dip in the base year inflates every later difference</li>
-      <li>Fix: allow one year of anticipation, so each cohort's base is two years before adoption</li>
+      <li class="frag" data-frag="a">The subsidy was announced a year ahead, and employers waited to hire</li>
+      <li class="frag" data-frag="a">This is <dfn data-term="anticipation">anticipation</dfn>: people react to an expected policy before it starts</li>
+      <li class="frag" data-frag="b">A dip in the base year inflates every later difference</li>
+      <li class="frag" data-frag="c">Fix: allow one year of anticipation, so each cohort's base is two years before adoption</li>
     </ul>
     <table class="t small">
-      <tr><th>Anticipation allowed</th><th class="num">Overall effect</th></tr>
-      <tr><td>None</td><td class="num">3.73</td></tr>
-      <tr class="hl"><td>One year</td><td class="num">3.26</td></tr>
-      <tr><td>Truth</td><td class="num">3.45</td></tr>
+      <tr><th class="frag" data-frag="b">Anticipation allowed</th><th class="num frag" data-frag="b">Overall effect</th></tr>
+      <tr><td class="frag" data-frag="b">None</td><td class="num frag" data-frag="b">3.73</td></tr>
+      <tr><td class="frag" data-frag="c">One year</td><td class="num frag" data-frag="c">3.26</td></tr>
+      <tr><td class="frag" data-frag="c">Truth</td><td class="num frag" data-frag="c">3.45</td></tr>
     </table>
   </div>
-  <div class="callout note mt"><b>In plain words.</b> Anticipation means people react to an expected policy before it starts.</div>
-  <aside class="notes"><p>This is a planted problem with a true story behind it: an announcement changes behaviour before the policy starts. The data show it; the reason comes from someone who knows the programme. Ask the room what else could produce a dip the year before (a region chosen because it was struggling).</p></aside>
+  <aside class="notes"><p>Ask the heading, and collect stories; a region chosen because it was struggling would also dip. Press 1 gives the one the programme team tells, and its name. Then ask: 2023 is the base year of this cohort, so what does a dip there do to every later difference? Press 2. Ask for a fix; press 3.</p><p>This is a planted problem with a true story behind it. The data show the dip; the reason comes from someone who knows the programme.</p></aside>
 </section>
 
 <section class="slide" id="leads-limits" data-lo="LO3">
   <div class="kicker">Reading leads</div>
-  <h2>Flat leads support parallel trends; they never prove them</h2>
+  <h2>What do flat leads show, and what can they not show?</h2>
   <div class="cols cols-2">
-    <div class="card c-teal flat"><h4>They show</h4><p class="small mb0">Before adoption, adopters and never-treated regions moved together, within the precision 13 regions allow.</p></div>
-    <div class="card c-coral flat"><h4>They cannot show</h4><p class="small mb0">That the trends stayed parallel after adoption; and wide intervals can hide a drift that matters.</p></div>
+    <div class="card c-teal flat"><h4>They show</h4><p class="small mb0 frag">Before adoption, adopters and never-treated regions moved together, within the precision 13 regions allow.</p></div>
+    <div class="card c-coral flat"><h4>They cannot show</h4><p class="small mb0 frag">That the trends stayed parallel after adoption; and wide intervals can hide a drift that matters.</p></div>
   </div>
-  <p class="small mt">Methods exist that bound how far post-period trends may depart from the pre-period ones; the synthesis by Roth and colleagues (2023) is the place to start.</p>
-  <aside class="notes"><p>Do not go into the bounding methods; the habit to teach: report the leads with intervals, and say what a drift of their size would do to the estimate.</p></aside>
+  <p class="small mt frag">Some methods bound how far the trends may depart after adoption; Roth and colleagues (2023) is the place to start.</p>
+  <aside class="notes"><p>Ask each half of the heading before its press; task 5 of the lab asks for the same two sentences. Press 3 is a pointer: do not go into the bounding methods.</p><p>The habit to teach: report the leads with intervals, and say what a drift of their size would do to the estimate.</p></aside>
 </section>
 
 <section class="slide" id="twfe-leads-trap" data-lo="LO3">
   <div class="kicker">A common shortcut</div>
-  <h2>Lead and lag dummies in a fixed-effects regression can mislead under staggered adoption</h2>
+  <h2>Leads and lags read from one regression can mislead</h2>
+  <p class="small">The shortcut: two-way fixed effects with one indicator for each year since adoption. Here adoption is <dfn data-term="staggered adoption|staggered">staggered</dfn>: regions start in different years, 2021 to 2024.</p>
   <ul class="bullets">
-    <li>Each coefficient mixes effects of other cohorts and other event times</li>
-    <li>With effects that grow, the leads can look non-zero, or flat, for the wrong reason</li>
-    <li>Build the event study from group-time effects (as in the lab) or an interacted regression (Sun and Abraham 2021)</li>
+    <li class="frag">Each coefficient mixes effects of other cohorts and other event times</li>
+    <li class="frag">With effects that grow, the leads can look non-zero, or flat, for the wrong reason</li>
+    <li class="frag">Build the event study from group-time effects, as in the lab, or from an interacted regression (Sun and Abraham 2021)</li>
   </ul>
-  <div class="callout note mt"><b>Term.</b> Staggered adoption: regions start the treatment in different years, here from 2021 to 2024.</div>
-  <aside class="notes"><p>Source: Sun and Abraham (2021), Journal of Econometrics, in the course sources. Do not derive it; the point is which tool to reach for.</p></aside>
+  <aside class="notes"><p>Ask: why might one regression go wrong when the regions start in different years? Presses 1 and 2 give the reason and the symptom; press 3 says what to do instead.</p><p>Source: Sun and Abraham (2021), Journal of Econometrics, in the course sources. Do not derive it; the point is which tool to reach for.</p></aside>
 </section>
 
 <section class="slide" id="check-leads" data-lo="LO3">
@@ -269,26 +270,26 @@ fit.params["treated:post"]   # 4.21, clustered standard error 0.12</code></pre>
     <tr><td>2024</td><td>R09, R10</td><td class="num">3</td></tr>
     <tr><td>never</td><td>R11, R12, R13</td><td class="num">0</td></tr>
   </table>
-  <p class="small mt">The effect grows by about one point a year after adoption. That growth is what misleads the usual regression.</p>
-  <aside class="notes"><p>The regions are fictional. Read the table as the design: early adopters are long-treated by 2026, which makes them tempting, and wrong, controls for late adopters.</p></aside>
+  <p class="small mt frag">After adoption, the effect grows by about one point a year.</p>
+  <aside class="notes"><p>Read the table as the design. Ask: which rows would you use as controls for the 2023 cohort? Write the answers down without judging them; three slides on, the room sees what happens. One press: the fact that decides it.</p><p>Early adopters have been treated for long by 2026, which makes them tempting controls. The regions are fictional.</p></aside>
 </section>
 
-<section class="slide" id="twfe-vs-staggered" data-lo="LO3">
-  <div class="kicker">Lab 3.3, tasks 1 to 3</div>
-  <h2>Two-way fixed effects misses by a point; the group-time estimator by 0.2</h2>
+<section class="slide" id="twfe-vs-staggered" data-lo="LO3" data-label="Three numbers">
+  <div class="kicker">The overall effect of the subsidy, in points</div>
+  <h2>Where does the usual regression land?</h2>
   <div class="cols cols-3">
-    <div class="stat"><div class="big">2.49</div><div class="lbl">two-way fixed effects, points</div></div>
-    <div class="stat"><div class="big">3.26</div><div class="lbl">group-time, one year of anticipation</div></div>
     <div class="stat"><div class="big">3.45</div><div class="lbl">truth</div></div>
+    <div class="stat"><div class="big">3.26</div><div class="lbl">group-time effects, one year of anticipation</div></div>
+    <div class="stat"><div class="big frag" data-frag="a">2.49</div><div class="lbl">two-way fixed effects</div></div>
   </div>
-  <p class="small mt">Interval: resample regions within each adoption cohort, so every draw keeps all three never-treated regions: 3.07 to 3.41. Not-yet-treated comparison (stretch): 3.23.</p>
-  <p class="small">With two or three regions per cohort, that interval is too narrow: the truth sits just outside it.</p>
-  <aside class="notes"><p>Both numbers are LO3's evidence ("two-way fixed-effects and staggered estimates with an explanation of the gap"). The fixed-effects standard error was 0.38 with 13 clusters; it looks precise and is centred on the wrong value. Why within cohorts: a plain resample of 13 regions draws none of the three never-treated regions about once in 30 draws ((10/13)^13 = 0.033), and then there is no control at all. Why too narrow: a bootstrap within a stratum of two or three regions understates its spread; rerunning the generator 200 times with fresh noise gives this estimator a standard deviation of 0.14 points, against 0.09 from the bootstrap. Not-yet-treated regions adopt later and serve as controls only before their own start.</p></aside>
+  <p class="small mt frag" data-frag="b">Interval of the 3.26: resample regions within each cohort, so every draw keeps all three never-treated regions: 3.07 to 3.41.</p>
+  <p class="small frag" data-frag="c">With two or three regions per cohort, that interval is too narrow: the truth sits just outside it.</p>
+  <aside class="notes"><p>The first two numbers are from session 2. Ask for a vote: will two-way fixed effects on all 13 regions land above, near or below the truth? Press 1: a full point below. Do not explain yet; a later slide does.</p><p>Press 2 gives the interval of the group-time estimate. Before press 3 ask: does it cover the truth, and why not?</p><p>Both estimates are LO3's evidence ("two-way fixed-effects and staggered estimates with an explanation of the gap"). The fixed-effects standard error was 0.38 with 13 clusters; it looks precise and is centred on the wrong value. Why within cohorts: a plain resample of 13 regions draws none of the three never-treated regions about once in 30 draws ((10/13)^13 = 0.033), and then there is no control at all. Why too narrow: rerunning the generator 200 times with fresh noise gives this estimator a standard deviation of 0.14 points, against 0.09 from the bootstrap. The stretch also uses regions that adopt later as controls before their own start: 3.23.</p></aside>
 </section>
 
 <section class="slide" id="overall-from-cohorts" data-lo="LO3" data-label="Worked: the overall effect">
-  <div class="kicker">Lab 3.3, worked</div>
-  <h2>The overall 3.26 weights each cohort by its regions and its years since adoption</h2>
+  <div class="kicker">The 3.26, worked</div>
+  <h2>The overall effect weights each cohort by its regions and its years since adoption</h2>
   <div class="cols cols-2">
     <table class="t small">
       <tr><th>Cohort</th><th class="num">Regions</th><th class="num">Years</th><th class="num">Cells</th><th class="num">Effect</th></tr>
@@ -298,46 +299,46 @@ fit.params["treated:post"]   # 4.21, clustered standard error 0.12</code></pre>
       <tr><td>2024</td><td class="num">2</td><td class="num">3</td><td class="num">6</td><td class="num">1.97</td></tr>
     </table>
     <ol class="bullets small">
-      <li>Each region-year after adoption is one cell: 12 + 15 + 12 + 6 = 45.</li>
-      <li>Overall: (12 × 3.79 + 15 × 3.57 + 12 × 2.98 + 6 × 1.97) / 45 = 3.26.</li>
-      <li>The 2021 cohort's six years, with their larger late effects, fill 12 cells; the 2024 cohort fills 6.</li>
-      <li>So a new region's first year brings about 1.9 points (Lab 3.2), not 3.26.</li>
+      <li class="frag" data-frag="a">Each region-year after adoption is one cell: 12 + 15 + 12 + 6 = 45.</li>
+      <li class="frag" data-frag="b">Overall: (12 × 3.79 + 15 × 3.57 + 12 × 2.98 + 6 × 1.97) / 45 = 3.26.</li>
+      <li class="frag" data-frag="b">The 2021 cohort's larger late effects fill 12 cells; the 2024 cohort fills 6.</li>
+      <li class="frag" data-frag="c">So a new region's first year brings about 1.9 points, not 3.26.</li>
     </ol>
   </div>
-  <aside class="notes"><p>The cohort effects are printed by the solution run of Lab 3.3, task 2 (group-time, one year of anticipation, each the mean of the cohort's cells after adoption), with the overall 3.26. The course's estimator weights each cell by its cohort's regions (U.aggregate), so the overall equals the cohort effects weighted by regions times years: 45.48 + 53.55 + 35.76 + 11.82 = 146.61, and 146.61 / 45 = 3.258. The 1.9 is the adoption-year point of Lab 3.2's event study (1.93, no anticipation). Other weightings exist; Callaway and Sant'Anna also report effects by cohort and by event time, and the report should say which summary it gives. For request R2: regions that adopt next year should expect the event study's early years first, not the overall average.</p></aside>
+  <aside class="notes"><p>Press 1 counts the cells; press 2 does the average. Before press 3 ask: the director extends the subsidy to a new region next year; should she expect 3.26 points in the first year? The answer is the adoption-year point of the event study (1.93).</p><p>The cohort effects are printed by the solution run of Lab 3.3, task 2, with the overall 3.26. By hand: 45.48 + 53.55 + 35.76 + 11.82 = 146.61, and 146.61 / 45 = 3.258. Other weightings exist; Callaway and Sant'Anna also report effects by cohort and by event time, and the report should say which summary it gives. For request R2: regions that adopt next year should expect the event study's early years first, not the overall average.</p></aside>
 </section>
 
-<section class="slide" id="forbidden-comparisons" data-lo="LO3">
-  <div class="kicker">Lab 3.3, task 4</div>
-  <h2>Using early adopters as controls erases the late adopters' effect</h2>
+<section class="slide" id="forbidden-comparisons" data-lo="LO3" data-label="Two controls">
+  <div class="kicker">One cohort, two controls</div>
+  <h2>The 2023 cohort, compared with two sets of regions</h2>
   <table class="t">
     <tr><th>2023 cohort compared with</th><th class="num">Estimate</th></tr>
-    <tr><td>Never-treated regions</td><td class="num">2.98</td></tr>
-    <tr class="hl"><td>2021 cohort, already treated</td><td class="num">0.00</td></tr>
     <tr><td>Truth for the 2023 cohort</td><td class="num">3.08</td></tr>
+    <tr><td>Never-treated regions</td><td class="num frag" data-frag="a">2.98</td></tr>
+    <tr><td>2021 cohort</td><td class="num frag" data-frag="b">0.00</td></tr>
   </table>
-  <p class="small mt">Over the years compared, the 2021 cohort's own effect kept growing by about a point a year. As a control, that growth is subtracted from the 2023 cohort.</p>
-  <div class="callout note mt"><b>Term.</b> A forbidden comparison uses an already-treated region as the control. The estimators on the next slide avoid it.</div>
-  <aside class="notes"><p>Two-way fixed effects averages every two-by-two comparison in the panel, including these (Goodman-Bacon 2021; de Chaisemartin and D'Haultfœuille 2020). With an effect that is the same every year these comparisons are harmless; with a growing one they pull the estimate down, and can flip its sign.</p></aside>
+  <p class="small mt frag" data-frag="c">Over the years compared, the 2021 cohort's own effect kept growing by about a point a year. As a control, that growth is subtracted from the 2023 cohort.</p>
+  <div class="callout note mt frag" data-frag="d">A <dfn>forbidden comparison</dfn> uses an already-treated region as the control. Two-way fixed effects averages some of them in.</div>
+  <aside class="notes"><p>Bring back the controls the room chose for this cohort. Press 1: the never-treated regions come close. Ask for a guess for the 2021 cohort; press 2: the effect has vanished. Ask why; press 3. Press 4 names it and explains the 2.49.</p><p>Two-way fixed effects averages every two-by-two comparison in the panel, including these (Goodman-Bacon 2021; de Chaisemartin and D'Haultfœuille 2020). With an effect that is the same every year these comparisons are harmless; with a growing one they pull the estimate down, and can flip its sign.</p></aside>
 </section>
 
 <section class="slide" id="staggered-tools" data-lo="LO3">
   <div class="kicker">Tools</div>
   <h2>Several estimators avoid the forbidden comparisons</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Group-time effects</h4><p class="small mb0">Callaway and Sant'Anna: did for R; the course's U.att_gt in Python.</p></div>
-    <div class="card c-cyan"><h4>Interacted regression</h4><p class="small mb0">Sun and Abraham: one term per cohort and event time, averaged afterwards.</p></div>
-    <div class="card c-purple"><h4>Switching estimators</h4><p class="small mb0">de Chaisemartin and D'Haultfœuille, for treatments that switch on and off.</p></div>
+    <div class="card c-teal frag"><h4>Group-time effects</h4><p class="small mb0">Callaway and Sant'Anna: did for R; the course's U.att_gt in Python.</p></div>
+    <div class="card c-cyan frag"><h4>Interacted regression</h4><p class="small mb0">Sun and Abraham: one term per cohort and event time, averaged afterwards.</p></div>
+    <div class="card c-purple frag"><h4>Switching estimators</h4><p class="small mb0">de Chaisemartin and D'Haultfœuille, for treatments that switch on and off.</p></div>
   </div>
   <p class="small mt">Recommended estimators change as the literature settles: check the current guidance before a report.</p>
-  <aside class="notes"><p>Staggered-adoption estimators are still an active research area: check for newer methods before each run. All three agree with each other when effects are homogeneous; they differ in which controls and weights they use.</p></aside>
+  <aside class="notes"><p>Three presses, one family each; a minute in all. Staggered-adoption estimators are still an active research area: check for newer methods before each run. All three agree with each other when the effect is the same for every cohort and year; they differ in which controls and weights they use.</p></aside>
 </section>
 
 <section class="slide" id="explain-gap" data-lo="LO3">
-  <div class="kicker">Lab 3.3, task 5</div>
+  <div class="kicker">For the director</div>
   <h2>Three sentences that explain the gap</h2>
-  <div class="card c-navy flat"><p class="mb0">"The usual regression gives 2.5 points because part of it compares regions that adopted later with regions that had adopted earlier, whose placement was still rising as their effect grew. The group-time estimator compares each cohort only with regions that never had the subsidy and gives 3.3 points. Both still assume that, without the subsidy, adopting regions would have moved in parallel with the never-treated ones."</p></div>
-  <aside class="notes"><p>The third sentence matters most: switching estimators does not remove the shared assumption. Read one participant's version aloud and check it names the comparison, the growth and the assumption.</p></aside>
+  <div class="card c-navy flat frag"><p class="mb0">"The usual regression gives 2.5 points because part of it compares regions that adopted later with regions that had adopted earlier, whose placement was still rising as their effect grew. The group-time estimator compares each cohort only with regions that never had the subsidy and gives 3.3 points. Both still assume that, without the subsidy, adopting regions would have moved in parallel with the never-treated ones."</p></div>
+  <aside class="notes"><p>Give the room two minutes to write its own three sentences, then one press. Read one participant's version aloud and check it names the comparison, the growth and the assumption.</p><p>The third sentence matters most: switching estimators does not remove the shared assumption.</p></aside>
 </section>
 
 <section class="slide" id="check-staggered" data-lo="LO3">
@@ -364,85 +365,86 @@ fit.params["treated:post"]   # 4.21, clustered standard error 0.12</code></pre>
 
 <section class="slide section" id="s4" data-auto="section" data-session="4"></section>
 
-<section class="slide" id="one-treated-region" data-lo="LO4">
-  <div class="kicker">Synthetic control</div>
-  <h2>With one treated region, build its comparison from a mix of the others</h2>
+<section class="slide" id="one-treated-region" data-lo="LO4" data-label="Region R11">
+  <div class="kicker">The graduate apprenticeship</div>
+  <h2>Region R11 started alone. What can it be compared with?</h2>
   <div class="flow">
-    <div class="step c-teal"><b>1 · Donors</b>the 12 regions without the apprenticeship</div>
+    <div class="step c-teal frag" data-frag="a"><b>1 · Donors</b>the 12 regions without the apprenticeship</div>
     <div class="arrow frag" data-frag="b">→</div><div class="step c-cyan frag" data-frag="b"><b>2 · Weights</b>non-negative, adding to 1, fitted on 20 quarters before 2023</div>
     <div class="arrow frag" data-frag="c">→</div><div class="step c-purple frag" data-frag="c"><b>3 · Gap</b>R11 minus its synthetic after 2023</div>
-    <div class="arrow frag" data-frag="d">→</div><div class="step c-coral frag" data-frag="d"><b>4 · Placebos</b>the same for every donor</div>
+    <div class="arrow frag" data-frag="d">→</div><div class="step c-coral frag" data-frag="d"><b>4 · <dfn data-term="placebo">Placebos</dfn></b>pretend each donor started too, and repeat</div>
   </div>
-  <p class="small mt">The donor pool is the untreated regions the mix may use. It must exclude regions with a similar programme or a shock of their own.</p>
-  <div class="callout tip mt frag" data-frag="d"><b>Takeaway.</b> No extrapolation: the synthetic region is inside the range of real ones (Abadie, Diamond and Hainmueller 2010).</div>
-  <aside class="notes"><p>Press once per step. The donor pool must exclude regions with a similar programme or a shock of their own after 2023; here none had the apprenticeship, and the wage subsidy targets a different population (long-term unemployed, not new graduates).</p></aside>
+  <p class="small mt frag" data-frag="a">The <dfn>donor pool</dfn> is the untreated regions the mix may use. It must exclude regions with a similar programme or a shock of their own.</p>
+  <div class="callout tip mt frag" data-frag="b">The weighted mix is R11's <dfn>synthetic control</dfn>. It stays inside the range of real regions (Abadie, Diamond and Hainmueller 2010).</div>
+  <aside class="notes"><p>Most say: the average of the other twelve. Ask: what could be wrong with that average? It ran about 3 points below R11 already before 2023. Press 1: the candidates, and which must stay out. Press 2: a weighted mix that tracks R11's past, and its name. Press 3: the estimate. Press 4: how to judge it.</p><p>Here no donor had the apprenticeship, and the wage subsidy targets a different population (long-term unemployed, not new graduates).</p></aside>
 </section>
 
 <section class="slide" id="synthetic-fit" data-lo="LO4">
-  <div class="kicker">Lab 3.4, tasks 1 and 2</div>
-  <h2>Synthetic R11 tracks the real region within 0.26 points for five years</h2>
+  <div class="kicker">The real region and its mix</div>
+  <h2>Does synthetic R11 follow the real region before 2023?</h2>
   <figure class="figure">
-    <img src="../assets/synthetic_control.png" width="1200" alt="Left: region R11's graduate employment and its synthetic control overlap closely until 2023 and then separate, while the plain average of the donors runs about 3 points lower throughout the pre-period. Right: the gap is near zero before 2023 and rises to about 3 points within four quarters.">
-    <figcaption>Weights: R07 0.29, R12 0.26, R13 0.19, R10 0.10, others below 0.08. Mean gap after 2023: 2.89 points.</figcaption>
+    <img src="../assets/synthetic_control.png" width="1100" alt="Left: region R11's graduate employment and its synthetic control overlap closely until 2023 and then separate, while the plain average of the donors runs about 3 points lower throughout the pre-period. Right: the gap is near zero before 2023 and rises to about 3 points within four quarters.">
   </figure>
-  <p class="small">Pre-period fit is how closely the synthetic tracks the real region before 2023. A close fit makes the later gap believable.</p>
-  <aside class="notes"><p>Pre-period RMSPE 0.26 points. The weights differ from the generator's true mix (R09, R12, R05): several mixes track the same past. Do not read weights as a finding about which regions are alike.</p></aside>
+  <p class="small frag"><dfn>Pre-period fit</dfn>: the synthetic stays within about 0.26 points of R11 for five years. A close fit makes the later gap believable.</p>
+  <p class="small mb0 frag">Mean gap after 2023: 2.89 points. Weights: R07 0.29, R12 0.26, R13 0.19, R10 0.10, others below 0.08.</p>
+  <aside class="notes"><p>Let the room answer from the left panel: compare the dashed line with the solid one, then the dotted one. Press 1 puts a number on the fit. Ask them to read the average gap after 2023 off the right panel; press 2.</p><p>Pre-period root mean squared error: 0.26 points. The weights differ from the generator's true mix (R09, R12, R05): several mixes track the same past. Do not read weights as a finding about which regions are alike.</p></aside>
 </section>
 
-<section class="slide" id="placebos" data-lo="LO4">
-  <div class="kicker">Lab 3.4, tasks 3 and 4</div>
-  <h2>Region R11's post-to-pre error ratio is four times the next region's</h2>
+<section class="slide" id="placebos" data-lo="LO4" data-label="Every region">
+  <div class="kicker">The same method on every region</div>
+  <h2>Is a gap like R11's unusual?</h2>
+  <p class="small">Error ratio: the misfit after 2023 divided by the misfit before.</p>
   <div class="bars">
-    <div class="row"><span>R11</span><div class="bar c-coral" style="--w:100%"></div><span class="val">11.65</span></div>
-    <div class="row"><span>R10</span><div class="bar c-navy" style="--w:22%"></div><span class="val">2.58</span></div>
-    <div class="row"><span>R03</span><div class="bar c-navy" style="--w:18%"></div><span class="val">2.07</span></div>
-    <div class="row"><span>R01</span><div class="bar c-navy" style="--w:17%"></div><span class="val">1.99</span></div>
-    <div class="row"><span>R13 (lowest)</span><div class="bar c-navy" style="--w:6%"></div><span class="val">0.73</span></div>
+    <div class="row"><span>R10</span><div class="bar c-navy frag" data-frag="a" style="--w:22%"></div><span class="val frag" data-frag="a">2.58</span></div>
+    <div class="row"><span>R03</span><div class="bar c-navy frag" data-frag="a" style="--w:18%"></div><span class="val frag" data-frag="a">2.07</span></div>
+    <div class="row"><span>R01</span><div class="bar c-navy frag" data-frag="a" style="--w:17%"></div><span class="val frag" data-frag="a">1.99</span></div>
+    <div class="row"><span>R13</span><div class="bar c-navy frag" data-frag="a" style="--w:6%"></div><span class="val frag" data-frag="a">0.73</span></div>
+    <div class="row"><span>R11</span><div class="bar c-coral frag" data-frag="b" style="--w:100%"></div><span class="val frag" data-frag="b">11.65</span></div>
   </div>
-  <p class="small mt">Rank 1 of 13: p = 1/13 = 0.077, the smallest this design can give.</p>
-  <div class="callout note mt"><b>In plain words.</b> A placebo pretends a donor region got the programme and runs the same method on it. The ratio divides the misfit after 2023 by the misfit before.</div>
-  <aside class="notes"><p>The ratio divides the post-period misfit by the pre-period one, so a region that was hard to fit does not look like an effect. With 13 regions the test cannot reach 5%: that is a property of the design, and the report says so.</p></aside>
+  <div class="callout recap mt frag" data-frag="c"><b>Recap.</b> A <dfn>p-value</dfn> is how often a result this extreme would arise with no effect. Rank 1 of 13: p = 1/13 = 0.077.</div>
+  <aside class="notes"><p>Press 1 shows the three largest donor ratios and the smallest. Where nothing happened, the misfit after is up to 2.6 times the misfit before. Ask: how large must R11's ratio be to convince you? Press 2. Then: if the programme did nothing, how often would R11 come first of 13 by chance? Press 3.</p><p>The ratio divides by the misfit before, so a region that was hard to fit does not look like an effect.</p></aside>
 </section>
 
 <section class="slide" id="rank-test-worked" data-lo="LO4" data-label="Worked: the rank test">
-  <div class="kicker">Lab 3.4, worked</div>
-  <h2>The placebo p-value is a count of regions, so the design sets its floor</h2>
+  <div class="kicker">The rank test, worked</div>
+  <h2>The placebo p-value is a count of regions</h2>
   <ol class="bullets small">
-    <li>Before 2023, synthetic R11 misses the real region by 0.26 points.</li>
-    <li>After 2023 the ratio is 11.65, so the misfit is about 11.65 × 0.26 = 3.0 points.</li>
-    <li>The 12 donors get the same test; their ratios run from 0.73 to 2.58.</li>
-    <li>With no effect, R11's ratio is one draw among 13: any rank is equally likely.</li>
-    <li>p = 1 / 13 = 0.077. Had R11 ranked third, p = 3 / 13 = 0.23.</li>
-    <li>Reaching 0.05 needs rank 1 among at least 20 regions.</li>
+    <li class="frag" data-frag="a">Before 2023, synthetic R11 misses the real region by 0.26 points.</li>
+    <li class="frag" data-frag="a">After 2023 the ratio is 11.65, so the misfit is about 11.65 × 0.26 = 3.0 points.</li>
+    <li class="frag" data-frag="b">The 12 donors get the same test; their ratios run from 0.73 to 2.58.</li>
+    <li class="frag" data-frag="b">With no effect, R11's ratio is one draw among 13: any rank is equally likely.</li>
+    <li class="frag" data-frag="c">p = 1 / 13 = 0.077. Had R11 ranked third, p = 3 / 13 = 0.23.</li>
+    <li class="frag" data-frag="d">Reaching 0.05 needs rank 1 among at least 20 regions.</li>
   </ol>
-  <div class="callout warn mt-s"><b>With 13 regions, 0.077 is the strongest result the design allows.</b></div>
-  <aside class="notes"><p>Inputs from the solution run of Lab 3.4: the pre-period RMSPE (0.26, task 2), the thirteen ratios (task 3: R11 11.65, R10 2.58 down to R13 0.73) and the rank (task 4: 1 of 13, p = 0.077). The post-period misfit, 11.65 × 0.26 = 3.03, is arithmetic from those two printed figures; it is above the mean gap of 2.89 because a root mean square is never below the mean of the same gaps, and these gaps grow over the first year. The two what-ifs (rank 3, 20 regions) are arithmetic, not lab results. Abadie (2021) describes this permutation logic.</p></aside>
+  <div class="callout warn mt-s frag" data-frag="d"><b>With 13 regions, 0.077 is the strongest result the design allows.</b></div>
+  <aside class="notes"><p>Press 1 turns the ratio back into points. Press 2: the same test for the donors, and the logic. Before press 3 ask: what would p be if R11 had ranked third? Before press 4 ask: how many regions would we need to reach 0.05?</p><p>Inputs from the solution run of Lab 3.4: the pre-period error (0.26, task 2), the thirteen ratios (task 3) and the rank (task 4). The misfit after, 11.65 × 0.26 = 3.03, is above the mean gap of 2.89 because a root mean square is never below the mean of the same gaps, and these gaps grow over the first year. The two what-ifs (rank 3, 20 regions) are arithmetic, not lab results. Abadie (2021) describes this permutation logic. That 13 regions cannot reach 5% is a property of the design, and the report says so.</p></aside>
 </section>
 
 <section class="slide" id="scm-truth" data-lo="LO4">
-  <div class="kicker">Lab 3.4, task 5 and stretch</div>
-  <h2>The gap is 2.89 points; the truth is 2.72, and a false start shows nothing</h2>
+  <div class="kicker">Two more checks</div>
+  <h2>How far is the gap from the truth, and what does a false start show?</h2>
   <div class="cols cols-3">
     <div class="stat"><div class="big">2.89</div><div class="lbl">mean gap after 2023, points</div></div>
-    <div class="stat"><div class="big">2.72</div><div class="lbl">true mean effect</div></div>
-    <div class="stat"><div class="big">+0.16</div><div class="lbl">gap in 2021 and 2022 with a false start in 2021</div></div>
+    <div class="stat"><div class="big frag" data-frag="a">2.72</div><div class="lbl">true mean effect</div></div>
+    <div class="stat"><div class="big frag" data-frag="b">+0.16</div><div class="lbl">gap in 2021 and 2022 with a false start in 2021</div></div>
   </div>
-  <p class="small mt">The in-time placebo fits on 2018 to 2020 only and pretends the programme began in 2021. A large gap there would mean the method finds effects where none exist.</p>
-  <aside class="notes"><p>Two diagnostics for LO4: placebos in space (other regions) and in time (a false start). Together with the pre-period fit they are the standard checks (Abadie 2021).</p></aside>
+  <p class="small mt">The false start, or in-time placebo, fits on 2018 to 2020 only and pretends the programme began in 2021.</p>
+  <p class="small frag" data-frag="b">A large gap there would mean the method finds effects where none exist.</p>
+  <aside class="notes"><p>Press 1: the truth, 0.17 below the estimate. Then ask: nothing happened in 2021, so what should the false start show? Press 2.</p><p>Two diagnostics for LO4: placebos in space (other regions) and in time (a false start). Together with the pre-period fit they are the standard checks (Abadie 2021).</p></aside>
 </section>
 
 <section class="slide" id="scm-when" data-lo="LO4">
   <div class="kicker">When to use it</div>
-  <h2>Synthetic control needs a long, well-fitted past and an untouched donor pool</h2>
+  <h2>What must be true before you choose synthetic control?</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>Many periods before the change (here 20 quarters)</li>
-      <li>Donors free of the programme and of large shocks of their own</li>
-      <li>A treated unit inside the range of the donors, not an outlier</li>
+      <li class="frag" data-frag="a">Many periods before the change (here 20 quarters)</li>
+      <li class="frag" data-frag="b">Donors free of the programme and of large shocks of their own</li>
+      <li class="frag" data-frag="c">A treated unit inside the range of the donors, not an outlier</li>
     </ul>
-    <div class="card c-coral flat"><h4>What goes wrong</h4><p class="small mb0">A treated region with the highest graduate employment of all cannot be matched by any mix: the pre-fit fails and the gap means nothing.</p></div>
+    <div class="card c-coral flat frag" data-frag="d"><h4>What goes wrong</h4><p class="small mb0">A treated region with the highest graduate employment of all cannot be matched by any mix: the pre-period fit fails and the gap means nothing.</p></div>
   </div>
-  <aside class="notes"><p>Here the plain donor average happens to run nearly parallel to R11, so a difference-in-differences would land close too. Synthetic control earns its place when no simple average runs parallel, and its placebos give inference with a single treated unit.</p></aside>
+  <aside class="notes"><p>Collect conditions from the room, then press as they come up: the past, the donors, the range, and what happens without the third. Four presses.</p><p>Here the plain donor average happens to run nearly parallel to R11, so a difference-in-differences would land close too. Synthetic control earns its place when no simple average runs parallel, and its placebos give inference with a single treated unit.</p></aside>
 </section>
 
 <section class="slide" id="check-scm" data-lo="LO4">
@@ -469,16 +471,16 @@ fit.params["treated:post"]   # 4.21, clustered standard error 0.12</code></pre>
   <div class="kicker">Day 3 · wrap-up</div>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Read the leads</h4><p class="small mb0">Cohort by cohort, with intervals. A dip before adoption is a story to find out, not noise.</p></div>
-    <div class="card c-coral"><h4>Never-treated controls</h4><p class="small mb0">With staggered adoption and growing effects, early adopters are not controls for late ones.</p></div>
-    <div class="card c-purple"><h4>One region, many placebos</h4><p class="small mb0">Fit the past, run every donor, and state that 13 regions allow p = 0.077 at best.</p></div>
+    <div class="card c-teal frag"><h4>Read the leads</h4><p class="small mb0">Cohort by cohort, with intervals. A dip before adoption is a story to find out, not noise.</p></div>
+    <div class="card c-coral frag"><h4>Never-treated controls</h4><p class="small mb0">With staggered adoption and growing effects, early adopters are not controls for late ones.</p></div>
+    <div class="card c-purple frag"><h4>One region, many placebos</h4><p class="small mb0">Fit the past, run every donor, and state that 13 regions allow p = 0.077 at best.</p></div>
   </div>
-  <aside class="notes"><p>Ask: which design would you trust most for the director's R2 (extending the subsidy to the three regions without it)? The staggered estimate, transported, with the assumption that the effect travels.</p></aside>
+  <aside class="notes"><p>Ask: which of today's estimates would you use for the director's R2 (extending the subsidy to the three regions without it)? The staggered estimate, with the assumption that the effect travels. Then three presses, one card each.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Next">
   <div class="kicker">Next</div>
   <h2>Day 4: Thresholds and credibility</h2>
-  <p class="lead">Tomorrow the need score line of 60, the checks a discontinuity must pass, how strong a hidden confounder must be, and the design memo that starts your capstone.</p>
+  <p class="lead">Tomorrow the need score line of 60, the checks it must pass, how strong a hidden confounder must be, and the design memo that starts your capstone.</p>
   <aside class="notes"><p>Ask participants to think of a causal question from their own work tonight: Lab 4.4 offers it as a capstone option if the data and the data rules allow.</p></aside>
 </section>
