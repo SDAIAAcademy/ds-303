@@ -85,7 +85,7 @@
     <div class="arrow frag" data-frag="e">→</div><div class="step c-coral frag" data-frag="e"><b>5 · Summary</b>a difference in shares, in points</div>
   </div>
   <div class="callout tip mt frag" data-frag="e"><b>Takeaway.</b> The kind of effect (ATE, ATT, ATU, an effect at a cut-off) follows from the population.</div>
-  <aside class="notes"><p>Read request R1 aloud: "Did training raise employment for those who took it?" The first part is on the screen: the trained seekers of the 2024 and 2025 intakes. Ask: what else must the sentence fix before anyone could compute a number?</p><p>Four presses, one part each, with R1 as the example: training against no training; employed, yes or no; within 12 months of registration; a difference in the share employed. The takeaway comes with the last one. An estimand is chosen before any method.</p></aside>
+  <aside class="notes"><p>Read request R1 aloud: "Did training raise employment for those who took it?" The first part is on the screen: the trained seekers of the 2024 and 2025 intakes. The agenda already named a contrast, an outcome and a time. Ask: for this request, what exactly is each one, and what is still missing before anyone could compute a number?</p><p>Four presses, one part each, with R1 as the example: training against no training; employed, yes or no; within 12 months of registration; a difference in the share employed. The takeaway comes with the last one. An estimand is chosen before any method.</p></aside>
 </section>
 
 <section class="slide" id="three-requests" data-lo="LO5">
@@ -115,7 +115,7 @@
     <div class="card c-navy flat frag" data-frag="d"><h4>This week</h4><p class="small mb0">Day 1 does steps 1 to 3. Days 2 to 4 add estimators and their checks. Day 4 ends with step 5 and a design memo that holds all five.</p></div>
   </div>
   <div class="callout warn mt frag"><b>What goes wrong.</b> Starting from "which method should I use?" lets the method choose the question.</div>
-  <aside class="notes"><p>Ask: where in five steps does the choice of method come? Press 1 shows the question and the estimand; press 2 the assumption; press 3 the estimator, only fourth; press 4 the last step and the plan of the week; press 5 the usual mistake.</p><p>The design memo of Lab 4.4 and the capstone holds these five parts. Tell the room now so they recognise it on Day 4.</p></aside>
+  <aside class="notes"><p>The agenda said that the estimand comes before the method. Ask: which of the five steps is the method, and what is left to do once it has given a number? Press 1 shows the question and the estimand; press 2 the assumption; press 3 the estimator, only fourth; press 4 the last step, how far the answer depends on the assumption, and the plan of the week; press 5 the usual mistake.</p><p>The design memo of Lab 4.4 and the capstone holds these five parts. Tell the room now so they recognise it on Day 4.</p></aside>
 </section>
 
 <section class="slide" id="check-estimand" data-lo="LO5">
@@ -200,10 +200,10 @@
     <li class="frag">The six covariates point to both: confounders</li>
     <li class="frag">Interviews carry part of the effect: a <dfn>mediator</dfn></li>
     <li class="frag">The survey reply is caused by both: a collider</li>
-    <li class="frag">Distance and the offer reach employment only through training: each is an <dfn>instrument</dfn></li>
+    <li class="frag">Distance changes training, shares no cause with employment and reaches it only through training: an <dfn>instrument</dfn>. So is the offer, among seekers alike on the covariates</li>
   </ul>
   </div>
-  <aside class="notes"><p>Point to one box at a time and ask: where do its arrows go, and what does that make it? Then press for the role. Four presses: the yellow box, interviews, the survey reply, distance and the offer. The second and last roles have names the room may not know; take a description, then press for the name.</p><p>The file is data/dags.json. In Lab 1.2 participants draft the full graph themselves from the unit's note, then compare it with the file.</p></aside>
+  <aside class="notes"><p>Point to one box at a time and ask: where do its arrows go, and what does that make it? Then press for the role. Four presses: the yellow box, interviews, the survey reply, distance and the offer. The second and last roles have names the room may not know; take a description, then press for the name.</p><p>On the last press, read the three conditions for distance. The offer needs the extra words: it comes from the need score, which five of the covariates cause, so it shares causes with employment until those covariates are adjusted for. The need score passes only on the same terms; session 3 files it under its other role, a collider of the covariates.</p><p>The file is data/dags.json. In Lab 1.2 participants draft the full graph themselves from the unit's note, then compare it with the file.</p></aside>
 </section>
 
 <section class="slide" id="seventy-paths" data-lo="LO1">
@@ -242,7 +242,7 @@
     <li><code>trained → survey_responded ← employed_12m</code> <span class="frag">Two arrowheads meet at the reply, a collider: blocked. Adjusting for the reply opens it.</span></li>
     <li><code>trained ← age → need_score ← education → employed_12m</code> <span class="frag">A backdoor path, blocked at the need score, a collider on 46 paths.</span></li>
   </ol>
-  <aside class="notes"><p>The four paths are on the screen. For the first three, ask the two questions of the heading, then whether the path is open; press for the answer. The fourth is one of the 46 paths of the last slide: have someone point to the two arrowheads that meet, then press. Four presses.</p><p>The paths are printed by the solution run of Lab 1.2, which also prints how often each collider blocks a path (need score 46, interviews 9, survey reply 1; a path can have more than one collider, so these add up to more than the 49 blocked paths). The lab asks the same two questions of all 70 paths; by hand, ask them of every path that a variable you plan to adjust for sits on. Path 2 has a twin, the direct arrow from training to employment.</p></aside>
+  <aside class="notes"><p>The four paths are on the screen. The first three are the three shapes again, now as whole paths from training to employment: take them quickly. Ask the new question, where the first arrow points and so which kind of path it is, then have someone recall whether it is open; press for the answer. The fourth is one of the 46 paths of the last slide: have someone point to the two arrowheads that meet, then press. Four presses.</p><p>The paths are printed by the solution run of Lab 1.2, which also prints how often each collider blocks a path (need score 46, interviews 9, survey reply 1; a path can have more than one collider, so these add up to more than the 49 blocked paths). The lab asks the same two questions of all 70 paths; by hand, ask them of every path that a variable you plan to adjust for sits on. Path 2 has a twin, the direct arrow from training to employment.</p></aside>
 </section>
 
 <section class="slide" id="graphs-in-code" data-lo="LO1">
@@ -349,7 +349,7 @@ def kind(path):
     <div class="card c-navy flat"><h4>Collider of covariates: need_score</h4><p class="small mb0 frag" data-frag="d">Predicts training strongly, but its only road to employment is through the offer.</p></div>
   </div>
   <p class="small mt frag" data-frag="e">A <dfn>bad control</dfn> is a variable whose adjustment adds bias: the first two are.</p>
-  <aside class="notes"><p>For each card, ask: what would adding it to set B do to the estimate? Press for the answer; four presses. Press 5 sums up and gives the name.</p><p>The first two are the planted traps of Lab 1.3; the other two are harmless here but costly. Each exclusion needs a sentence in the lab: that is the evidence of LO1 ("each exclusion justified").</p></aside>
+  <aside class="notes"><p>For each card, ask: what would adding it to set B do to the estimate? Press for the answer; four presses. Press 5 sums up and gives the name.</p><p>The first two are the planted traps of Lab 1.3; the other two are harmless here but costly. With set B adjusted, the offer and the need score act like distance: they move training and nothing else. Each exclusion needs a sentence in the lab: that is the evidence of LO1 ("each exclusion justified").</p></aside>
 </section>
 
 <section class="slide" id="other-graphs-traps" data-lo="LO1">

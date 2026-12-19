@@ -9,6 +9,7 @@ Source: the 15 Dec 2026 teaching standard (pace, terms, reveals).
 - Reveals: content slides show their points step by step, with the answer last. Headings, kickers and labels no longer give an answer before the room is asked; kickers name the idea, not the lab step. Speaker notes follow the presses.
 - Wording is tightened so that each teaching day stays within 1,900 to 2,600 words. Slide ids, checkpoint keys, measured numbers and practice questions are unchanged.
 - Lab 2.1: one comment line reworded (the responsible-use rule is the course's own); no code changed.
+- Accuracy: `training-graph` defines an instrument in full (it changes training, shares no cause with employment and reaches it only through training) and says when the offer is one; `ps-model-choices` no longer lists the need score as an instrument. `placebos` names the in-space placebo and says which donors are shown.
 
 ## 2027.3.1 (2026-12-15)
 

@@ -26,7 +26,7 @@
 
 <section class="slide" id="compare-changes" data-lo="LO3" data-label="First adopters">
   <div class="kicker">The first adopters of the subsidy</div>
-  <h2>The first adopters place 5.11 points more after 2021. Is that the subsidy?</h2>
+  <h2>The first adopters place 5.11 points more from 2021. Is that the subsidy?</h2>
   <div class="cols cols-2">
     <table class="t">
       <tr><th>Mean placement, %</th><th class="num">2018 to 2020</th><th class="num">2021 to 2026</th><th class="num frag" data-frag="a">Change</th></tr>
@@ -41,7 +41,7 @@
     </ul>
   </div>
   <div class="callout note mt frag" data-frag="c">This is <dfn data-term="difference-in-differences">difference-in-differences</dfn>: subtract each group's before from its after, then subtract the two changes. Fixed gaps and shared shocks cancel.</div>
-  <aside class="notes"><p>Four means are on the screen. Ask: what else, apart from the subsidy, is inside those 5.11 points? Let the room use the 2018 to 2020 column.</p><p>Press 1: the change in each group; even regions without the subsidy rose by 4.4 points. Press 2: the gap before (0.9) goes too, and 4.21 is left. Press 3: the name, and what cancels. What is left is the effect if the two groups would otherwise have risen alike.</p><p>Group means from Lab 3.1's solution run over the years shown.</p></aside>
+  <aside class="notes"><p>Four means are on the screen. Ask: what else, apart from the subsidy, is inside those 5.11 points? The agenda named fixed differences, so push for a number: how much of it was there in 2018 to 2020?</p><p>Press 1: the change in each group; even regions without the subsidy rose by 4.4 points. Press 2: the gap before (0.9) goes too, and 4.21 is left. Press 3: the name, and what cancels. What is left is the effect if the two groups would otherwise have risen alike.</p><p>Group means from Lab 3.1's solution run over the years shown.</p></aside>
 </section>
 
 <section class="slide" id="parallel-trends" data-lo="LO3">
@@ -188,7 +188,7 @@ fit.params["treated:post"]   # 4.21, clustered standard error 0.12</code></pre>
       <li class="frag">Event time 5 is the 2021 cohort alone: two regions.</li>
     </ol>
   </div>
-  <aside class="notes"><p>Press 1 rebuilds the -0.54. Before press 2 ask: what would be left of the dip without the 2024 cohort? Press 3 does the adoption year. Before press 4 ask: which cohorts have been treated for five years by 2026?</p><p>The cells are printed by the solution run of Lab 3.2. The course's estimator weights each cell by the cohort's number of regions (U.aggregate). By hand: -1.56 - 0.12 - 0.21 - 3.52 = -5.41; without the 2024 cohort, -1.89 over 8 regions; 4.04 + 5.13 + 4.44 + 5.68 = 19.29. Event time 5 equals the 2021 cohort's 2026 cell, 6.84. The 2024 cell at event time 0, 2.84, is measured from the dip year, so it is too high. Read the cohort table under every event-study plot: a pooled lead can hide one cohort's dip, and a late lag can rest on one cohort. The next slide asks why the 2024 cohort dipped.</p></aside>
+  <aside class="notes"><p>Press 1 rebuilds the -0.54. Before press 2 ask: what would be left of the dip without the 2024 cohort? Press 3 does the adoption year. Before press 4 ask: which cohorts have a year that is five years after their adoption year, by 2026? Only one: 2021 + 5 = 2026, while the 2022 cohort reaches four.</p><p>The cells are printed by the solution run of Lab 3.2. The course's estimator weights each cell by the cohort's number of regions (U.aggregate). By hand: -1.56 - 0.12 - 0.21 - 3.52 = -5.41; without the 2024 cohort, -1.89 over 8 regions; 4.04 + 5.13 + 4.44 + 5.68 = 19.29. Event time 5 equals the 2021 cohort's 2026 cell, 6.84. The 2024 cell at event time 0, 2.84, is measured from the dip year, so it is too high. Read the cohort table under every event-study plot: a pooled lead can hide one cohort's dip, and a late lag can rest on one cohort. The next slide asks why the 2024 cohort dipped.</p></aside>
 </section>
 
 <section class="slide" id="anticipation" data-lo="LO3" data-label="The 2024 cohort">
@@ -232,7 +232,7 @@ fit.params["treated:post"]   # 4.21, clustered standard error 0.12</code></pre>
     <li class="frag">With effects that grow, the leads can look non-zero, or flat, for the wrong reason</li>
     <li class="frag">Build the event study from group-time effects, as in the lab, or from an interacted regression (Sun and Abraham 2021)</li>
   </ul>
-  <aside class="notes"><p>Ask: why might one regression go wrong when the regions start in different years? Presses 1 and 2 give the reason and the symptom; press 3 says what to do instead.</p><p>Source: Sun and Abraham (2021), Journal of Econometrics, in the course sources. Do not derive it; the point is which tool to reach for.</p></aside>
+  <aside class="notes"><p>The agenda said that this regression compares new adopters with old ones. Ask: if the old adopters' effect is still growing, what could that do to a lead, which should be near zero? Press 1 gives the mechanism, press 2 the symptom; press 3 says what to do instead.</p><p>Source: Sun and Abraham (2021), Journal of Econometrics, in the course sources. Do not derive it; the point is which tool to reach for.</p></aside>
 </section>
 
 <section class="slide" id="check-leads" data-lo="LO3">
@@ -393,7 +393,7 @@ fit.params["treated:post"]   # 4.21, clustered standard error 0.12</code></pre>
 <section class="slide" id="placebos" data-lo="LO4" data-label="Every region">
   <div class="kicker">The same method on every region</div>
   <h2>Is a gap like R11's unusual?</h2>
-  <p class="small">Error ratio: the misfit after 2023 divided by the misfit before.</p>
+  <p class="small">Each donor is treated as if it had started in 2023 too: an <b>in-space placebo</b>. Error ratio: the misfit after 2023 divided by the misfit before. Shown: the three largest donor ratios, the smallest, and R11's.</p>
   <div class="bars">
     <div class="row"><span>R10</span><div class="bar c-navy frag" data-frag="a" style="--w:22%"></div><span class="val frag" data-frag="a">2.58</span></div>
     <div class="row"><span>R03</span><div class="bar c-navy frag" data-frag="a" style="--w:18%"></div><span class="val frag" data-frag="a">2.07</span></div>

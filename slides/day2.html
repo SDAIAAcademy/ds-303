@@ -127,7 +127,7 @@ ps = fit.predict(rec)</code></pre>
   <h2>A propensity model is chosen for balance, not for accuracy</h2>
   <div class="cols cols-2">
     <div class="card c-teal flat"><h4>In</h4><p class="small mb0 frag" data-frag="a">The covariates of the adjustment set, with enough flexibility (squares, indicators) to balance them.</p></div>
-    <div class="card c-coral flat"><h4>Out</h4><p class="small mb0 frag" data-frag="b">Instruments (distance, need score, offer), mediators, colliders and anything measured after training.</p></div>
+    <div class="card c-coral flat"><h4>Out</h4><p class="small mb0 frag" data-frag="b">Instruments (distance, the offer), the need score, mediators, colliders and anything measured after training.</p></div>
   </div>
   <p class="small mt frag" data-frag="c">Adding distance to a centre, a pure instrument, pushes the share outside the band from 39.6% to 42.3% and removes no bias.</p>
   <aside class="notes"><p>Ask for one variable for each card, with the reason, then press 1 and press 2. Before press 3: distance predicts training well, so what would adding it do to overlap? The figure is from the stretch of Lab 2.1.</p><p>Machine-learning propensity models (boosting, forests) are fine when judged by balance; double machine learning fits them on separate folds (cross-fitting). The trap is choosing them by how well they predict.</p></aside>
@@ -340,7 +340,7 @@ ok = abs(logit[best] - logit[ti]) &lt;= 0.2 * logit.std()</code></pre>
     <tr><td>Weighted estimate, points</td><td class="num">15.1</td><td class="num frag" data-frag="c">11.0</td></tr>
     <tr><td>Truth, points</td><td class="num">10.2</td><td class="num frag" data-frag="d">11.1, for the seekers kept</td></tr>
   </table>
-  <aside class="notes"><p>Ask what the largest weight can be once the band is applied (1 / 0.05 = 20); press 1. Ask whether balance will hold; press 2. Press 3 the estimate. Before press 4, ask: which truth should it be set against? Not 10.2: trimming changed the question, so the truth is the one for the seekers kept.</p><p>The lab computes that truth from each synthetic seeker's true effect (U.true_effects). Real data never have that column: in real work the trimmed estimate is reported for the trimmed population, described in words. Source for the band: Crump and colleagues (2009).</p></aside>
+  <aside class="notes"><p>Ask what the largest weight can be once the band is applied (1 / 0.05 = 20); press 1. Ask whether balance will hold; press 2. Press 3 the estimate. Before press 4, recall the session slide: trimming changes whom the estimate describes. Ask: is the truth for the seekers kept still 10.2, or higher, or lower? Press 4: higher, 11.1, so the trimmed estimate is set against that.</p><p>The lab computes that truth from each synthetic seeker's true effect (U.true_effects). Real data never have that column: in real work the trimmed estimate is reported for the trimmed population, described in words. Source for the band: Crump and colleagues (2009).</p></aside>
 </section>
 
 <section class="slide" id="who-trimming-drops" data-lo="LO2">
@@ -443,12 +443,12 @@ se = psi.std(ddof=1) / np.sqrt(len(psi))   # 95% interval 6.3 to 12.5</code></pr
   <table class="t">
     <tr><th>Estimator</th><th>Target</th><th class="num">Estimate</th><th class="num">Truth</th><th class="num">Error</th></tr>
     <tr><td>Naive difference</td><td>ATE</td><td class="num">-4.2</td><td class="num">10.2</td><td class="num frag" data-frag="a">14.4</td></tr>
-    <tr><td>Matching</td><td>ATT</td><td class="num">11.7</td><td class="num frag" data-frag="b">11.0</td><td class="num frag" data-frag="b">0.7</td></tr>
+    <tr><td>Matching</td><td class="frag" data-frag="b">ATT</td><td class="num">11.7</td><td class="num frag" data-frag="b">11.0</td><td class="num frag" data-frag="b">0.7</td></tr>
     <tr><td>Inverse probability weights</td><td>ATE</td><td class="num">15.1</td><td class="num">10.2</td><td class="num frag" data-frag="a">4.9</td></tr>
     <tr><td>Outcome model</td><td>ATE</td><td class="num">9.9</td><td class="num">10.2</td><td class="num frag" data-frag="a">0.3</td></tr>
     <tr><td>Augmented weighting</td><td>ATE</td><td class="num">9.4</td><td class="num">10.2</td><td class="num frag" data-frag="a">0.8</td></tr>
   </table>
-  <aside class="notes"><p>Press 1 fills the errors of the four ATE rows. Ask: what truth does matching belong against, and where does that place it? Press 2: the ATT, 11.0, so an error of 0.7 and second place, not 1.5.</p><p>Points of employment probability. The outcome model wins here because the generator's outcome is a logistic model close to the one fitted; with a wrong outcome model it would not. The ranking is one dataset, not a law.</p></aside>
+  <aside class="notes"><p>Press 1 fills the errors of the four ATE rows; the matching row shows only its estimate. Ask: whose effect does matching estimate, so is 10.2 the right truth for it, and where does it rank? Press 2: the effect on the trained, truth 11.0, so an error of 0.7 and second place, not 1.5.</p><p>Points of employment probability. The outcome model wins here because the generator's outcome is a logistic model close to the one fitted; with a wrong outcome model it would not. The ranking is one dataset, not a law.</p></aside>
 </section>
 
 <section class="slide" id="break-a-model" data-lo="LO2">
