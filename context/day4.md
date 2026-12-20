@@ -1,7 +1,7 @@
 ---
 course: "Causal Inference from Observational Data"
 code: "DS-303"
-version: "2027.3.1"
+version: "2027.4.0"
 deck: "day4"
 day: 4
 language: "en"
@@ -55,47 +55,55 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 Course map: Day 4 of 4, session 1 of 4
 
-#### [day4#the-line] Seekers at 59.9 and 60.1 differ in the offer and in almost nothing else
+#### [day4#the-line] Seekers at 59.9 and 60.1: what differs between them?
 
-*Regression discontinuity*
+*The line of 60*
 
 - A public employment agency (the case organisation) offers the training track at a need score of **60 or more**
 - Just either side of the line, seekers are alike on average, measured or not
-- A jump in employment at the line is the effect of the offer, for seekers at the line
+- So a jump in employment at the line is the effect of the offer, for seekers at the line: a regression discontinuity
 - The assumption: nothing else changes at 60, and nobody chose their side
 
-- **Request R3.** "Does offering the training help the seekers who sit right at the line?" This is the design that answers it.
+- **Request R3.** "Does offering the training help the seekers who sit right at the line?"
 
-#### [day4#rd-picture] Training jumps at 60; employment jumps less
+#### [day4#rd-picture] What happens at 60?
 
-*Lab 4.1, task 1*
+*Plot before you estimate*
 
 Figure: One-point bins, 60,000 seekers. Grey below the line, teal above.
 
-#### [day4#sharp-and-fuzzy] Sharp answers for the offer; fuzzy divides by the jump in training
+Training jumps from about one in ten to two thirds; employment steps up by a few points.
 
-*Lab 4.1, tasks 2 and 3*
+#### [day4#sharp-and-fuzzy] Two effects at one line: of the offer, and of the training
 
-| Design | Effect of | Estimate | Robust 95% interval | Truth |
+*Points of employment within 12 months*
+
+| Design | Effect of | Estimate | 95% interval | Truth |
 | --- | --- | --- | --- | --- |
 | Sharp | the offer | 5.3 | 0.9 to 8.9 | 6.2 |
 | First stage | the offer on training | 58.1 |  | 56.3 |
-| Fuzzy | training, for compliers | 9.1 | 1.8 to 14.1 | 11.1 |
+| Fuzzy | training, for those whose training followed the offer, the compliers | 9.1 | 1.8 to 14.1 | 11.1 |
 
-Points of employment within 12 months. rdrobust: local linear fits, triangular kernel, MSE-optimal bandwidth (10.6 score points), bias-corrected robust intervals (Calonico, Cattaneo and Titiunik 2014).
+Fuzzy divides the first jump by the second: 5.3 / 0.581 = 9.1.
 
-#### [day4#bandwidths] Halving the bandwidth keeps the estimate and widens the interval by about 40%
+rdrobust fits a line on each side of 60; seekers nearest the line count most (Calonico, Cattaneo and Titiunik 2014).
 
-*Lab 4.1, task 4*
+#### [day4#bandwidths] What changes if we look only half as far from the line?
+
+*How near is near?*
+
+The bandwidth is how far from the line a seeker may be and still count.
 
 | Bandwidth (score points) | Seekers | Sharp | Interval | Fuzzy | Interval |
 | --- | --- | --- | --- | --- | --- |
 | Chosen, 10.6 | 15,611 | 5.3 | 0.4 to 10.4 | 9.1 | 0.9 to 17.9 |
 | Half, 5.3 | 7,324 | 5.3 | -1.3 to 12.8 | 9.3 | -1.9 to 22.5 |
 
-A narrower window compares seekers closer to the line: less bias, more noise. A stable estimate across bandwidths is the diagnostic; an interval that crosses zero at half the bandwidth is reported, not hidden.
+Closer to the line: less bias, more noise. The estimate holds and the interval widens by about 40%.
 
-#### [day4#whom-rd-speaks-for] A discontinuity estimate speaks for seekers near the line, and they are not typical
+A stable estimate is the diagnostic. An interval that crosses zero at half the bandwidth is reported, not hidden.
+
+#### [day4#whom-rd-speaks-for] Whom does the estimate at the line speak for?
 
 *Responsible use*
 
@@ -117,7 +125,7 @@ fuzzy = rdrobust(y, score, c=60, fuzzy=trained)  # effect of training
 sharp.coef, sharp.ci, sharp.bws                  # estimate, intervals, bandwidths
 ```
 
-rdrobust exists for Python, R and Stata (rdpackages.github.io); rddensity tests the density in session 2. Global high-order polynomials are discouraged; use local fits.
+rdrobust exists for Python, R and Stata (rdpackages.github.io). Use fits near the line; one high-order curve through all scores is discouraged.
 
 #### [day4#check-rd] Why is the fuzzy estimate larger?
 
@@ -161,13 +169,13 @@ Course map: Day 4 of 4, session 2 of 4
 
 *What a discontinuity must pass*
 
-- **Density.** No bunching of the score just above (or below) the line: nobody chose their side.
+- **Density.** No bunching of seekers just above (or below) the line: nobody chose their side. A density test looks for it.
 - **Covariates.** No jump in characteristics the offer cannot change: the two sides are alike.
 - **Placebo lines.** No jump in the outcome where no rule applies.
 
-#### [day4#bunching] Seekers pile up just above 60
+#### [day4#bunching] Was the line of 60 respected?
 
-*Lab 4.2, tasks 1 and 2*
+*The first check*
 
 Figure: Seekers per half point of the score.
 
@@ -176,7 +184,7 @@ Figure: Seekers per half point of the score.
 
 #### [day4#density-worked] The density test puts a number on the step in the histogram
 
-*Lab 4.2, worked*
+*The density test, worked*
 
 | Half points from | Seekers |
 | --- | --- |
@@ -186,43 +194,44 @@ Figure: Seekers per half point of the score.
 
 1. rddensity estimates the density at 60 from each side: 0.0098 below, 0.0172 above.
 2. As counts: 0.0098 × 60,000 = 588 a score point, about 294 a half point, like the bins below.
-3. Above, it is 0.0172 / 0.0098 = 1.76 times as high.
-4. If nobody sorted, the two would meet; the test gives p = 2 × 10⁻⁹.
-5. The stretch counts about 532 extra seekers just above 60.
+3. Above, it is 0.0172 / 0.0098 = 1.76 times as high. If nobody sorted, the two would meet: p = 2 × 10⁻⁹.
+4. The stretch of the lab counts about 532 extra seekers just above 60.
 
 > **What the test cannot say:** why the scores moved.
 
-#### [day4#covariate-jumps] Seekers just above the line have been unemployed two months longer
+#### [day4#covariate-jumps] Are the seekers on the two sides alike?
 
-*Lab 4.2, task 3*
+*The second check*
 
-| Covariate | Jump at 60 | Robust p-value |
+| Covariate | Jump at 60 | p-value |
 | --- | --- | --- |
 | Age (years) | 0.09 | 0.73 |
 | Women (share) | -0.03 | 0.11 |
-| Months unemployed | 2.20 | below 0.001 |
 | Prior wage (SAR thousand) | 0.23 | 0.25 |
+| Months unemployed | 2.20 | below 0.001 |
 
 Just below the line 58% had 12 or more months of unemployment; just above, 80%. Caseworkers lifted long-unemployed seekers over the line.
 
-#### [day4#placebo-lines] No jump where no rule applies
+#### [day4#placebo-lines] Placebo lines at 50 and at 70
 
-*Lab 4.2, task 4*
+*The third check*
 
-- **-1.5** points at a placebo line of 50 (p = 0.36), seekers below 60 only
-- **6.7** points at a placebo line of 70 (p = 0.13), seekers above 60 only
+- **-1.5** points at 50, seekers below 60 only (p = 0.36)
+- **6.7** points at 70, seekers above 60 only (p = 0.13: few seekers score that high)
 
 Each placebo uses only one side of the real line, so the real jump cannot leak in through the bandwidth.
 
-#### [day4#donut] Leaving out seekers near the line removes the downward pull and widens the interval
+#### [day4#donut] What if we leave out the seekers nearest the line?
 
-*Lab 4.2, task 5*
+*After a failed check*
 
-| Sample | Sharp estimate | Robust 95% interval |
+| Sample | Sharp estimate | 95% interval |
 | --- | --- | --- |
 | All seekers | 5.3 | 0.9 to 8.9 |
 | Donut: without seekers within 1.5 points of 60 | 7.1 | -2.5 to 16.4 |
 | Truth for the offer at the line | 6.2 |  |
+
+The lifted seekers are gone, and their downward pull with them; the price is a far wider interval.
 
 > **Verdict.** The offer helps, by an amount the data cannot pin down; ask the programme team how scores near 60 were set.
 
@@ -266,17 +275,21 @@ Course map: Day 4 of 4, session 3 of 4
 
 #### [day4#how-wrong] Every estimate from selection on observables ends with: how wrong could it be?
 
-*Sensitivity*
-
-- No test in the data can rule out an unmeasured confounder
-- A sensitivity analysis asks how strong one would have to be to overturn the finding
-- Benchmarks make that strength concrete: "as strong as months unemployed"
+*A missing column*
 
 - **The supplied estimate.** An earlier analyst matched 3,315 pairs of the 2025 intake without an education column: the education records sat with another agency and no data-sharing agreement existed.
 
-#### [day4#rosenbaum] The matched estimate survives hidden bias up to a gamma of 1.3
+- No test in the data can rule out an unmeasured confounder
+- A sensitivity analysis asks how strong one would have to be to overturn the finding
+- A benchmark makes that strength concrete: "as strong as months unemployed"
 
-*Lab 4.3, task 2*
+#### [day4#rosenbaum] How much hidden bias can the matched estimate survive?
+
+*8.3 points from 3,315 matched pairs*
+
+- Discordant pairs are those where only one of the two found work: 916 favour the trained seeker, 641 the control
+- Gamma: how many times one seeker of a pair may have the other's odds of training, for a hidden reason
+- The Rosenbaum bound is the largest p-value possible at that gamma
 
 | Gamma | Largest p-value |
 | --- | --- |
@@ -285,13 +298,9 @@ Course map: Day 4 of 4, session 3 of 4
 | 1.3 | 0.035 |
 | 1.32 | 0.065 |
 
-- Estimate: 8.3 points from 3,315 pairs
-- 916 discordant pairs favour the trained seeker, 641 the control
-- Gamma: how many times one seeker of a pair may have the other's odds of training
+#### [day4#rosenbaum-worked] Where does the bound at a gamma of 1.32 come from?
 
-#### [day4#rosenbaum-worked] At a gamma of 1.32, hidden bias could give the trained 886 of 1,557 wins
-
-*Lab 4.3, worked*
+*One gamma, worked*
 
 1. Only discordant pairs count: 916 where only the trained seeker found work, 641 where only the control did.
 2. With no hidden bias, each is a coin toss: expect 1,557 × 0.5 = 778.5, give or take 19.7.
@@ -300,9 +309,9 @@ Course map: Day 4 of 4, session 3 of 4
 5. Then expect up to 1,557 × 0.569 = 886, give or take 19.5.
 6. 916 is only 1.5 standard deviations above, and the bound on p is 0.065.
 
-#### [day4#robustness-value] A confounder must explain 6.2% of both training and employment to erase the effect
+#### [day4#robustness-value] How strong must a confounder be to erase a regression estimate?
 
-*Lab 4.3, tasks 3 and 4*
+*The regression version: 10.3 points (SE 0.9)*
 
 ```python
 # file: Lab 4.3
@@ -311,27 +320,27 @@ rv = (np.sqrt(f**4 + 4 * f**2) - f**2) / 2
 # rv = 0.062
 ```
 
+The robustness value: a confounder must explain 6.2% of the remaining variation in both training and employment (Cinelli and Hazlett 2020).
+
 | Benchmark: months unemployed | Partial R2 |
 | --- | --- |
-| with employment | 2.1% |
-| with training | 13.9% |
+| share of remaining variation in employment | 2.1% |
+| share of remaining variation in training | 13.9% |
 | could move the estimate | 10.3 → 0.9 |
 
-Regression version: 10.3 points (SE 0.9). Robustness value from Cinelli and Hazlett (2020); sensemakr does the formal benchmarking.
+#### [day4#education-arrives] Education arrives. Was the worry justified?
 
-#### [day4#education-arrives] When education arrived, it was far too weak to matter
-
-*Lab 4.3 stretch*
+*The agreement is signed*
 
 - **1.2%** education's partial R2 with employment
-- **0.1%** with training (the RV is 6.2%)
+- **0.1%** with training (the robustness value is 6.2%)
 - **10.3 → 10.0** estimate without and with education
 
-The truth for trained seekers of the 2025 intake is 11.0 points. The worry was right in direction and wrong in size, which is what the sensitivity analysis lets you say before the data arrive.
+The truth for trained seekers of the 2025 intake is 11.0 points. Education is a confounder, but far too weak to matter; the sensitivity analysis lets you say what it would take before the data arrive.
 
 #### [day4#sensitivity-paragraph] The sensitivity paragraph says what it would take, in plain words
 
-*Lab 4.3, task 5*
+*For the report*
 
 - "The analyst's matched estimate is 8.3 percentage points. It would stop being statistically significant if an unmeasured trait could give one seeker of a pair 1.32 times the other's odds of being trained. In the regression version, a confounder would have to explain 6% of the remaining variation in both training and employment to bring the effect to zero; a hidden confounder as strong as months unemployed could move it by at most 9.3 points."
 
@@ -343,7 +352,7 @@ The truth for trained seekers of the 2025 intake is 11.0 points. The worry was r
 | --- | --- | --- |
 | Matched pairs | Rosenbaum bounds (gamma) | course functions; rbounds and sensitivitymw for R |
 | Regression | Robustness value, partial R2 bounds | sensemakr for R; the course's U.robustness_value |
-| Risk ratio | E-value | VanderWeele and Ding (2017) |
+| Risk ratio | E-value: the same question as a risk ratio | VanderWeele and Ding (2017) |
 | Difference-in-differences | How large a trend departure would erase it | course capstone brief C1 |
 
 #### [day4#check-sensitivity] What does a gamma of 1.3 tell the director?
@@ -386,7 +395,7 @@ Course map: Day 4 of 4, session 4 of 4
 
 #### [day4#design-menu] The design follows the question, the data and the access rules
 
-*Choosing a design*
+*The week on one page*
 
 | If the treatment was assigned by | Consider | Key assumption |
 | --- | --- | --- |
@@ -395,9 +404,9 @@ Course map: Day 4 of 4, session 4 of 4
 | One unit changing alone | Synthetic control | A donor mix tracks the past; no donor shock |
 | A score and a line | Regression discontinuity, sharp or fuzzy | No sorting at the line |
 
-#### [day4#stipend-question] The stipend: women in three regions from July 2025, and only aggregates allowed
+#### [day4#stipend-question] The stipend: women in three regions from July 2025. What may we use?
 
-*Lab 4.4, task 1*
+*A new question from the director*
 
 | Source | Access |
 | --- | --- |
@@ -418,25 +427,25 @@ Course map: Day 4 of 4, session 4 of 4
 4. At least two alternatives, each rejected or kept as a check
 
 5. Key assumption, in one sentence
-6. Falsification tests, with their results
+6. Falsification tests, which should find nothing, with their results
 7. Data rules that apply
 8. Whom the estimate speaks for
 
-#### [day4#alternatives] Defend the choice against the alternatives the data rule out
+#### [day4#alternatives] Five candidate strategies for the stipend
 
-*Lab 4.4, task 2*
+*Fields 3 and 4 of the memo*
 
-| Alternative | Verdict |
+| Strategy | Verdict |
 | --- | --- |
 | Difference-in-differences, women in three regions against women in ten | chosen: one start date, 30 months before, aggregates suffice |
 | Matching or weighting on individuals | rejected: needs person-level data the limits refuse |
 | Regression discontinuity | rejected: no score, no line |
 | Synthetic control per region | kept as a check |
-| Triple difference with men | kept as a check |
+| Triple difference: subtract the same change among men | kept as a check |
 
 #### [day4#alternatives-worked] Test every alternative against the inventory with the same three questions
 
-*Lab 4.4, worked*
+*The verdicts, worked*
 
 1. Ask: what does it need, what is granted, and what would change the verdict?
 2. Matching needs person-level records, refused until an agreement is signed. Even then, take-up is not the question: every registered woman was eligible.
@@ -445,18 +454,20 @@ Course map: Day 4 of 4, session 4 of 4
 5. Triple difference: men in the same regions, if the stipend missed them. Kept as a check.
 6. The 2024 household survey ends before the stipend: it cannot measure the outcome.
 
-#### [day4#falsification] A false start finds nothing, which is what a credible design must do
+#### [day4#falsification] Two tests that should find nothing
 
-*Lab 4.4, task 3*
+*Field 6 of the memo*
 
 - **-0.02** points: placebo start in July 2024, pre-stipend months only (SE 0.12)
 - **-0.19** points: men in the same regions, real start (SE 0.06)
 
-The placebo date supports parallel trends before the stipend. Men, who received nothing, show -0.19 with an interval that excludes zero, yet the generator planted no shock: with three stipend regions, an error of 0.06 is too small.
+The placebo date supports parallel trends before the stipend.
+
+Men received nothing, yet the interval excludes zero. The generator planted no shock: with three stipend regions, an error of 0.06 is too small.
 
 #### [day4#capstone-briefs] Choose your capstone brief today
 
-*Lab 4.4, task 5*
+*The capstone*
 
 - **C1 · Subsidy and women's placement.** Staggered estimator and a synthetic control; effects by sex and cohort.
 - **C2 · Caseworker follow-up calls.** Matching, weighting, sensitivity; one column is a trap.

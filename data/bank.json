@@ -6,7 +6,7 @@
     "code": "DS-303",
     "title": "Causal Inference from Observational Data",
     "lang": "en",
-    "version": "2027.3.1"
+    "version": "2027.4.0"
   },
   "questions": [
     {
@@ -52,7 +52,7 @@
       "correct": [
         2
       ],
-      "explanation": "Both arrows point into the survey response, so it is a collider. Selecting on it conditions on it, which opens the path.",
+      "explanation": "Both arrows point into the survey response, so it is a collider. Selecting on it is a way of adjusting for it, which opens the path.",
       "misconceptions": [
         "Treats every middle variable as a confounder whose adjustment closes the path",
         "Thinks a path through a variable caused by the treatment carries the effect",
@@ -323,7 +323,7 @@
       "explanation": "Differencing over time removes the fixed gap; differencing against the control removes the common change. A trend or a dip that only one group has stays in the estimate.",
       "misconceptions": [
         "Thinks differencing removes trends that differ between groups; it removes only common ones",
-        "Believes the method removes anticipation, which in fact distorts the base year",
+        "Believes the method removes reactions before the start, which in fact distort the base year",
         "Thinks differencing removes noise, which clustering and many groups address",
         ""
       ],

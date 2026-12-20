@@ -1,7 +1,7 @@
 ---
 course: "Causal Inference from Observational Data"
 code: "DS-303"
-version: "2027.3.1"
+version: "2027.4.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -62,15 +62,17 @@ Course map: Day 2 of 4, session 1 of 4
 - **No unmeasured confounding**: set B blocks every backdoor path
 - **Overlap**: every kind of seeker could have been trained or not
 - **Consistency**: "trained" means the same programme for everyone
-- The first cannot be tested; the second can, and is today's first check
+- The data can check only the second: it is today's first check
 
 - **At the agency.** Day 1's graph says the six covariates of set B are enough. Day 4 asks what happens if the graph missed something.
 
-#### [day2#propensity-score] One number, the chance of training given the covariates, balances them all
+#### [day2#propensity-score] The propensity score is the chance of training given the covariates
 
 *Rosenbaum and Rubin, 1983*
 
-- **The balancing property.** Seekers with the same propensity score have the same distribution of covariates, trained or not.
+> **Recap.** Logistic regression models the chance of a yes-or-no outcome.
+
+- **Same score, same mix.** Among seekers with equal scores, the trained and the untrained have the same mix of covariates: balance.
 - **What it does not do.** Balance a covariate that is not in the model.
 
 ```python
@@ -83,25 +85,31 @@ fit = smf.logit(PS_FORMULA, rec).fit()
 ps = fit.predict(rec)
 ```
 
-#### [day2#trained-score-higher] Trained seekers had three times the score of the untrained
+#### [day2#trained-score-higher] How far apart are the scores of the two groups?
 
-*Lab 2.1, 60,000 seekers*
+*60,000 scores*
 
 - **0.32** mean score of the 7,567 trained
 - **0.10** mean score of the 52,433 untrained
-- **-0.24** log odds of training per 1,000 riyals of prior wage
+- **-0.24** change in the log odds of training per 1,000 riyals of prior wage
 
-Months unemployed raise the score (+0.11 per month on the log-odds scale before the square term); prior wages lower it.
+> **Recap.** The log odds, or logit, of a chance is the logarithm of yes over no. Each month unemployed adds about 0.11 to it, before the square term.
 
-#### [day2#overlap-plot] Many untrained seekers sit where almost no trained seeker does
+#### [day2#overlap-plot] Where does one group have almost no counterparts?
 
-*Lab 2.1, task 3*
+*Both groups on one axis*
 
-Figure: From the solution run of Lab 2.1 on the 60,000 seekers.
+Figure: The 60,000 seekers of Lab 2.1.
 
-#### [day2#who-lacks-overlap] Four seekers in ten fall outside the 0.05 to 0.95 band
+At the left edge: many untrained seekers, almost no trained ones.
 
-*Lab 2.1, tasks 4 and 5*
+#### [day2#who-lacks-overlap] Who has a score outside 0.05 to 0.95?
+
+*Outside the overlap*
+
+- Four in ten: 23,727 below 0.05, of whom 614 trained; 23 above 0.95
+- Above 15,000 riyals of prior wage: 2,716 seekers, 27 trained
+- By region, from 35.7% (R07) to 44.3% (R12)
 
 |  | Outside | Inside |
 | --- | --- | --- |
@@ -110,15 +118,11 @@ Figure: From the solution run of Lab 2.1 on the 60,000 seekers.
 | Share of men outside | 45.0% |  |
 | Share of women outside | 32.9% |  |
 
-- 23,727 below 0.05, of whom 614 trained; 23 above 0.95
-- Above 15,000 riyals of prior wage: 2,716 seekers, 27 trained
-- By region from 35.7% (R07) to 44.3% (R12)
-
-> **What goes wrong.** An average effect "for the intake" quietly extrapolates to recently employed, better-paid men the training almost never reached.
+> **What goes wrong.** An average effect "for the intake" quietly extends to recently employed, better-paid men the training almost never reached.
 
 #### [day2#score-tails-worked] Count the counterparts in each tail before you choose the estimand
 
-*Lab 2.1, worked*
+*The two tails, worked*
 
 | Score band | Seekers | Trained | Untrained |
 | --- | --- | --- | --- |
@@ -127,8 +131,8 @@ Figure: From the solution run of Lab 2.1 on the 60,000 seekers.
 
 1. Half the trained score above 0.25; half the untrained below 0.06.
 2. Below 0.05, each trained seeker has about 38 untrained like them: 23,113 / 614.
-3. For the average effect, those 614 stand for all 23,727, each with a weight above 1 / 0.05 = 20.
-4. Above 0.95, 20 trained seekers share 3 controls, so matching must reuse them.
+3. For the average effect, those 614 stand for all 23,727: each counts more than 1 / 0.05 = 20 times.
+4. Above 0.95, 20 trained seekers share 3 untrained ones, who must be used again and again.
 
 > **The estimand decides which tail hurts.** The effect on the trained needs controls only where the trained are.
 
@@ -137,9 +141,9 @@ Figure: From the solution run of Lab 2.1 on the 60,000 seekers.
 *What goes into the model*
 
 - **In.** The covariates of the adjustment set, with enough flexibility (squares, indicators) to balance them.
-- **Out.** Instruments (distance, need score, offer), mediators, colliders and anything measured after training.
+- **Out.** Instruments (distance, the offer), the need score, mediators, colliders and anything measured after training.
 
-Adding distance to a centre, a pure instrument, pushes the share outside the band from 39.6% to 42.3% (Lab 2.1 stretch) and buys no bias reduction.
+Adding distance to a centre, a pure instrument, pushes the share outside the band from 39.6% to 42.3% and removes no bias.
 
 #### [day2#check-overlap] What does a score near zero mean for the estimate?
 
@@ -179,21 +183,21 @@ Fit a logistic propensity model for the training track on the Day 1 adjustment s
 
 Course map: Day 2 of 4, session 2 of 4
 
-#### [day2#matching-idea] Give each trained seeker an untrained twin with the same score
+#### [day2#matching-idea] Matching gives each trained seeker an untrained twin with the same score
 
-*Matching*
+*Like with like*
 
 1. **1 · Score** logit of the propensity score
-2. **2 · Nearest** closest untrained seeker
+2. **2 · Nearest** closest untrained seeker, the control
 3. **3 · Caliper** drop pairs further than 0.2 SD
 4. **4 · Balance** check every covariate
-5. **5 · Estimate** mean difference in pairs
+5. **5 · Estimate** mean difference in pairs: the ATT
 
-> **Takeaway.** Matching answers for the trained: it estimates the ATT, request R1.
+> **Recap.** The standard deviation (SD) is the typical distance of values from their mean.
 
 #### [day2#nearest-in-code] Sorting once finds 7,567 nearest neighbours without a loop
 
-*Lab 2.2, task 1*
+*Nearest neighbours*
 
 ```python
 # file: Lab 2.2
@@ -205,11 +209,13 @@ best = np.where(abs(logit[left] - logit[ti]) <= abs(logit[right] - logit[ti]),
 ok = abs(logit[best] - logit[ti]) <= 0.2 * logit.std()
 ```
 
-Every trained seeker found a control within the caliper; 5,338 distinct controls serve 7,567 pairs, and one control serves 22.
+Every trained seeker found a control within the caliper. A control may serve again (matching **with replacement**): 5,338 serve 7,567 pairs, and one serves 22.
 
-#### [day2#balance-table] After matching, no covariate differs by more than 0.03 standard deviations
+#### [day2#balance-table] Did matching make the two groups alike?
 
-*Lab 2.2, task 2*
+*Before and after matching*
+
+Standardised mean difference (SMD): the difference in means over the pooled standard deviation; below 0.1 counts as balanced (Austin 2009).
 
 | Covariate | SMD before | SMD after |
 | --- | --- | --- |
@@ -219,21 +225,21 @@ Every trained seeker found a control within the caliper; 5,338 distinct controls
 | Education: diploma | -0.09 | -0.01 |
 | Largest of any level | 0.92 | 0.03 |
 
-Standardised mean difference: difference in means over the pooled standard deviation; below 0.1 counts as balanced (Austin 2009).
+#### [day2#matched-estimate] How close does the matched estimate come to the truth?
 
-#### [day2#matched-estimate] The matched effect on the trained is 11.7 points; the truth is 11.0
+*The effect on the trained*
 
-*Lab 2.2, tasks 3 and 4*
+> **Recap.** A 95% interval is the range of effects the data are compatible with. The bootstrap builds one by re-estimating on resampled rows.
 
 - **11.7** matched ATT, points
 - **10.1 to 13.4** bootstrap 95% interval
 - **11.0** true ATT
 
-The bootstrap held the propensity model fixed, so the interval is a little too narrow. Matching without replacement (stretch): 6,285 pairs, 11.1 points.
+The bootstrap held the propensity model fixed, so the interval is a little too narrow.
 
-#### [day2#reused-controls-worked] Five controls carry 88 pairs, so a few seekers weigh heavily
+#### [day2#reused-controls-worked] What does it cost to use a control many times?
 
-*Lab 2.2, worked*
+*The five busiest controls, worked*
 
 | Control | Months unemployed | Score | Pairs |
 | --- | --- | --- | --- |
@@ -245,19 +251,18 @@ The bootstrap held the propensity model fixed, so the interval is a little too n
 
 1. 7,567 pairs use 5,338 controls; 4,165 controls serve one pair each.
 2. So 3,402 pairs share 1,173 controls, about 3 each.
-3. The five above serve 22 + 21 + 16 + 15 + 14 = 88 pairs.
-4. If one of them is unusual, 22 pairs move together. The bootstrap, 10.1 to 13.4, carries that risk.
+3. The five here serve 22 + 21 + 16 + 15 + 14 = 88 pairs.
+4. If one of them is unusual, up to 22 pairs move together. The bootstrap, 10.1 to 13.4, carries that risk.
 5. Without reuse: 6,285 pairs and 11.1 points, but 1,282 trained seekers lose their match.
 
-#### [day2#balance-is-not-proof] Balance on measured covariates says nothing about unmeasured ones
+#### [day2#balance-is-not-proof] What does a perfect balance table leave open?
 
-*The limit of a balance table*
+*After a good table*
 
-- A perfect balance table is compatible with a large hidden confounder
-- Balance checks the propensity model, not the graph
-- The graph of Day 1 is the argument for set B; Day 4 tests how much it matters
+- A large hidden confounder: balance on measured covariates says nothing about the others
+- The graph: balance checks the propensity model, not the choice of set B
 
-- **Report both.** The balance table shows the comparison is fair on what was measured. The sensitivity analysis says how unfair it would have to be on the rest.
+- **Report both.** The balance table shows the comparison is fair on what was measured. The sensitivity analysis (Day 4) says how unfair it would have to be on the rest.
 
 #### [day2#check-matching] What does the matched estimate describe?
 
@@ -299,7 +304,7 @@ Course map: Day 2 of 4, session 3 of 4
 
 #### [day2#weights-rebuild] Weights make each group stand in for the whole intake
 
-*Inverse probability weighting*
+*Some seekers count more than once*
 
 | Seeker | Score | Weight |
 | --- | --- | --- |
@@ -308,25 +313,24 @@ Course map: Day 2 of 4, session 3 of 4
 | Untrained | 0.20 | 1 / 0.80 = 1.25 |
 | Untrained | 0.80 | 1 / 0.20 = 5 |
 
-- A rare kind of trainee counts for many
-- Weighted, both groups have the intake's covariate mix
-- The Hájek estimate: each group's weighted mean over its own weights
+- A rare kind of trainee counts for many, so both groups get the intake's mix of covariates
+- This is inverse probability weighting (IPW): each group's weighted mean, over the sum of its own weights (the Hájek estimate)
 - Target: the average effect over everyone (ATE)
 
-#### [day2#weights-explode] One trained seeker stands for 1,993, and the estimate misses by five points
+#### [day2#weights-explode] What happens when some scores are close to zero?
 
-*Lab 2.3, tasks 1 to 3*
+*The whole intake, weighted*
 
 - **1,993** largest weight
-- **370** effective size of 7,567 trained
+- **370** effective sample size: how many equally weighted seekers the 7,567 trained are worth
 - **0.50** weighted SMD of prior wage
 - **15.1** weighted ATE, points (truth 10.2)
 
 > **What goes wrong.** Poor overlap turns into a handful of enormous weights; balance fails and the estimate follows a few seekers.
 
-#### [day2#weight-spread-worked] Half the trained weigh 4 or less, and a few weigh hundreds
+#### [day2#weight-spread-worked] Read the spread of the weights, not only the largest
 
-*Lab 2.3, worked*
+*The trained seekers' weights, worked*
 
 | Weights of the 7,567 trained | Value |
 | --- | --- |
@@ -336,27 +340,29 @@ Course map: Day 2 of 4, session 3 of 4
 | Mean | 9.4 |
 | Largest | 1,993 |
 
-1. A trained seeker's weight is 1 / score: the median, 4.0, means a score of 0.25.
+1. A weight is 1 / score: the median, 4.0, means a score of 0.25.
 2. The largest, 1,993, means a score of about 0.0005.
 3. The mean is over twice the median: the tail pulls it up.
 4. Each group's weights should add up to about the intake, 60,000. The untrained reach 60,025; the trained 71,472, 19% too many.
-5. After trimming: largest weight 20, Kish's size 4,189 instead of 370.
 
-#### [day2#trimming] Trimming to 0.05 to 0.95 restores balance and changes the question
+#### [day2#trimming] What changes if we keep only scores from 0.05 to 0.95?
 
-*Lab 2.3, task 4*
+*Inside the band*
+
+Dropping the seekers outside the band is called trimming.
 
 |  | All seekers | Trimmed |
 | --- | --- | --- |
 | Seekers kept | 60,000 | 36,250 (60.4%) |
 | Largest weight | 1,993 | 20 |
+| Effective size of the trained | 370 | 4,189 |
 | Largest weighted \|SMD\| | 0.50 | 0.03 |
 | Weighted estimate, points | 15.1 | 11.0 |
-| Truth for that group, points | 10.2 | 11.1 |
+| Truth, points | 10.2 | 11.1, for the seekers kept |
 
 #### [day2#who-trimming-drops] Trimming drops men and the better paid more often
 
-*Lab 2.3, task 5*
+*The population of the answer*
 
 | Item | Value |
 | --- | --- |
@@ -365,17 +371,19 @@ Course map: Day 2 of 4, session 3 of 4
 | Region R12 dropped | 44.3% |
 | Region R07 dropped | 35.7% |
 
-Women are 37% of the dropped and 50% of the kept. The trimmed effect describes a poorer, longer-unemployed and more female population than the intake.
+Women are 37% of the dropped and 50% of the kept. Mean prior wage: 9.3 thousand riyals dropped, 3.1 kept. Mean months unemployed: 6.8 dropped, 14.0 kept.
+
+The trimmed effect describes a poorer, longer-unemployed and more female population than the intake.
 
 #### [day2#weights-for-att] Change the weights and you change the population the answer is about
 
 *Weights for each estimand*
 
-| Estimand | Trained weight | Untrained weight | Lab 2.3 estimate | Truth |
+| Estimand | Trained weight | Untrained weight | Estimate | Truth |
 | --- | --- | --- | --- | --- |
-| ATE, all seekers | 1 / ps | 1 / (1 - ps) | 15.1 | 10.2 |
-| ATE, trimmed seekers | 1 / ps | 1 / (1 - ps) | 11.0 | 11.1 |
-| ATT | 1 | ps / (1 - ps) | 12.8 | 11.0 |
+| ATE, all seekers | 1 / score | 1 / (1 - score) | 15.1 | 10.2 |
+| ATE, trimmed seekers | 1 / score | 1 / (1 - score) | 11.0 | 11.1 |
+| ATT | 1 | score / (1 - score) | 12.8 | 11.0 |
 
 The ATT weights never divide by a tiny score for the trained, so the extreme weights disappear.
 
@@ -417,18 +425,18 @@ Estimate the average effect of training with inverse probability weights, check 
 
 Course map: Day 2 of 4, session 4 of 4
 
-#### [day2#two-models] An outcome model predicts both potential outcomes; weights correct its mistakes
+#### [day2#two-models] Two routes to the average effect, and one that uses both
 
-*Two routes to one effect*
+*Who trains, or who finds work*
 
-- **Outcome model (g-computation).** Fit employment on the covariates in each arm; predict every seeker trained and untrained; average the difference. 9.9 points.
-- **Treatment model (weighting).** Model who trains; reweight. 15.1 points untrimmed.
+- **Model who trains, then weight.** 15.1 points untrimmed; the truth is 10.2.
+- **Model who finds work.** Fit employment on the covariates in each arm; predict every seeker trained and untrained; average the difference: an outcome model, or g-computation. 9.9 points.
 
-Augmented weighting (AIPW) adds to the outcome model's prediction a weighted average of its own residuals (Robins, Rotnitzky and Zhao 1994).
+Augmented inverse probability weighting (AIPW) adds to the outcome model's prediction a weighted average of its own errors (Robins, Rotnitzky and Zhao 1994).
 
-#### [day2#aipw-formula] AIPW is right when either model is right
+#### [day2#aipw-formula] What if one of the two models is wrong?
 
-*Lab 2.4, task 2*
+*Prediction plus correction*
 
 ```python
 # file: Lab 2.4
@@ -439,15 +447,18 @@ est = psi.mean()                      # 9.4 points
 se = psi.std(ddof=1) / np.sqrt(len(psi))   # 95% interval 6.3 to 12.5
 ```
 
-- Outcome model right: the residuals average to zero, whatever the weights
-- Propensity model right: the weighted residuals repair the outcome model's bias
+- Outcome model right: its errors average to zero, whatever the weights
+- Propensity model right: the weighted errors repair the outcome model's bias
+- Right when either model is right: the estimate is doubly robust
 
-#### [day2#aipw-worked] The correction moves the estimate by half a point; the weights widen the interval
+> **Recap.** The standard error is how far an estimate typically moves from sample to sample.
 
-*Lab 2.4, worked*
+#### [day2#aipw-worked] From the outcome model to an estimate with an interval
 
-1. The outcome model alone gives 9.9 points.
-2. AIPW adds the weighted mean of that model's errors: 9.4 - 9.9, about -0.5 points.
+*One estimate, worked*
+
+1. The outcome model alone gives 9.9 points; AIPW gives 9.4.
+2. So the weighted mean of that model's errors is 9.4 - 9.9, about -0.5 points.
 3. The spread of the per-seeker values psi gives the standard error: 1.6 points.
 4. The interval is 9.4 ± 1.96 × 1.6 = 9.4 ± 3.1, so 6.3 to 12.5.
 5. A bootstrap that refits both models gives 6.1 to 11.9, about as wide.
@@ -457,30 +468,30 @@ se = psi.std(ddof=1) / np.sqrt(len(psi))   # 95% interval 6.3 to 12.5
 
 #### [day2#ranking] Five estimates, each set against the truth of its own estimand
 
-*Lab 2.4, task 3*
+*Two days of estimates*
 
 | Estimator | Target | Estimate | Truth | Error |
 | --- | --- | --- | --- | --- |
-| Outcome model | ATE | 9.9 | 10.2 | 0.3 |
-| Matching | ATT | 11.7 | 11.0 | 0.7 |
-| Augmented weighting | ATE | 9.4 | 10.2 | 0.8 |
-| Inverse probability weights | ATE | 15.1 | 10.2 | 4.9 |
 | Naive difference | ATE | -4.2 | 10.2 | 14.4 |
+| Matching | ATT | 11.7 | 11.0 | 0.7 |
+| Inverse probability weights | ATE | 15.1 | 10.2 | 4.9 |
+| Outcome model | ATE | 9.9 | 10.2 | 0.3 |
+| Augmented weighting | ATE | 9.4 | 10.2 | 0.8 |
 
-#### [day2#break-a-model] Break one model and AIPW holds, as long as overlap does
+#### [day2#break-a-model] Break one model on purpose. Does AIPW hold?
 
-*Lab 2.4, task 4*
+*True effect: 10.2 points*
 
 | Weak model (sex and region only) | Single-model estimate | AIPW |
 | --- | --- | --- |
 | Weak propensity model | IPW: -3.8 | 9.9 |
 | Weak outcome model | outcome model: -3.8 | 18.2 |
 
-> **What goes wrong.** With the outcome model broken, AIPW leans on the weights, and the extreme weights of Lab 2.3 throw it 8 points off. Double robustness does not repair poor overlap.
+> **What goes wrong.** With the outcome model broken, AIPW leans on the weights, and the extreme ones throw it 8 points off. Double robustness does not repair poor overlap.
 
 #### [day2#for-the-director] Two sentences a director can repeat
 
-*Lab 2.4, task 5*
+*For the director*
 
 - "Across the 2024 and 2025 intakes, taking the training track raised the chance of finding a job within 12 months by about 9 percentage points (95% interval 6 to 13). This holds if age, sex, education, months unemployed, prior wage and region capture why seekers took the training."
 
@@ -521,7 +532,7 @@ Estimate the training effect with augmented inverse probability weighting, break
 - **Balance, not accuracy.** Judge the propensity model by the SMD table. Print the largest weight and the effective sample size.
 - **One right model.** AIPW needs one of two, and overlap. None of them fixes a confounder outside the file.
 
-#### [day2#next] Day 3: Panels and timing
+#### [day2#next] Day 3: Regions over time
 
 *Next*
 

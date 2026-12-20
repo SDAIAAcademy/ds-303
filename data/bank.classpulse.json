@@ -63,9 +63,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343810000,
-      "updatedAt": 1797343810000,
-      "slide": 10
+      "createdAt": 1797729488000,
+      "updatedAt": 1797729488000,
+      "slide": 12
     },
     {
       "id": "check-collider-q1",
@@ -89,7 +89,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Both arrows point into the survey response, so it is a collider. Selecting on it conditions on it, which opens the path.",
+      "explanation": "Both arrows point into the survey response, so it is a collider. Selecting on it is a way of adjusting for it, which opens the path.",
       "misconceptions": [
         "Treats every middle variable as a confounder whose adjustment closes the path",
         "Thinks a path through a variable caused by the treatment carries the effect",
@@ -99,9 +99,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343810000,
-      "updatedAt": 1797343810000,
-      "slide": 20
+      "createdAt": 1797729488000,
+      "updatedAt": 1797729488000,
+      "slide": 22
     },
     {
       "id": "check-adjustment-q1",
@@ -135,9 +135,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343810000,
-      "updatedAt": 1797343810000,
-      "slide": 29
+      "createdAt": 1797729488000,
+      "updatedAt": 1797729488000,
+      "slide": 31
     },
     {
       "id": "check-naive-q1",
@@ -171,9 +171,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343810000,
-      "updatedAt": 1797343810000,
-      "slide": 38
+      "createdAt": 1797729488000,
+      "updatedAt": 1797729488000,
+      "slide": 40
     },
     {
       "id": "review-day1-q1",
@@ -207,8 +207,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343810000,
-      "updatedAt": 1797343810000,
+      "createdAt": 1797729488000,
+      "updatedAt": 1797729488000,
       "slide": 3
     },
     {
@@ -243,8 +243,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343810000,
-      "updatedAt": 1797343810000,
+      "createdAt": 1797729488000,
+      "updatedAt": 1797729488000,
       "slide": 12
     },
     {
@@ -279,8 +279,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343810000,
-      "updatedAt": 1797343810000,
+      "createdAt": 1797729488000,
+      "updatedAt": 1797729488000,
       "slide": 21
     },
     {
@@ -315,8 +315,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343810000,
-      "updatedAt": 1797343810000,
+      "createdAt": 1797729488000,
+      "updatedAt": 1797729488000,
       "slide": 30
     },
     {
@@ -351,8 +351,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343810000,
-      "updatedAt": 1797343810000,
+      "createdAt": 1797729488000,
+      "updatedAt": 1797729488000,
       "slide": 39
     },
     {
@@ -387,8 +387,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343810000,
-      "updatedAt": 1797343810000,
+      "createdAt": 1797729488000,
+      "updatedAt": 1797729488000,
       "slide": 3
     },
     {
@@ -416,15 +416,15 @@
       "explanation": "Differencing over time removes the fixed gap; differencing against the control removes the common change. A trend or a dip that only one group has stays in the estimate.",
       "misconceptions": [
         "Thinks differencing removes trends that differ between groups; it removes only common ones",
-        "Believes the method removes anticipation, which in fact distorts the base year",
+        "Believes the method removes reactions before the start, which in fact distort the base year",
         "Thinks differencing removes noise, which clustering and many groups address",
         ""
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343810000,
-      "updatedAt": 1797343810000,
+      "createdAt": 1797729488000,
+      "updatedAt": 1797729488000,
       "slide": 11
     },
     {
@@ -459,8 +459,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343810000,
-      "updatedAt": 1797343810000,
+      "createdAt": 1797729488000,
+      "updatedAt": 1797729488000,
       "slide": 20
     },
     {
@@ -495,8 +495,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343810000,
-      "updatedAt": 1797343810000,
+      "createdAt": 1797729488000,
+      "updatedAt": 1797729488000,
       "slide": 29
     },
     {
@@ -531,8 +531,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343810000,
-      "updatedAt": 1797343810000,
+      "createdAt": 1797729488000,
+      "updatedAt": 1797729488000,
       "slide": 38
     },
     {
@@ -567,8 +567,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343810000,
-      "updatedAt": 1797343810000,
+      "createdAt": 1797729488000,
+      "updatedAt": 1797729488000,
       "slide": 3
     },
     {
@@ -603,8 +603,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343810000,
-      "updatedAt": 1797343810000,
+      "createdAt": 1797729488000,
+      "updatedAt": 1797729488000,
       "slide": 11
     },
     {
@@ -639,8 +639,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343810000,
-      "updatedAt": 1797343810000,
+      "createdAt": 1797729488000,
+      "updatedAt": 1797729488000,
       "slide": 20
     },
     {
@@ -675,8 +675,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343810000,
-      "updatedAt": 1797343810000,
+      "createdAt": 1797729488000,
+      "updatedAt": 1797729488000,
       "slide": 30
     },
     {
@@ -711,8 +711,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343810000,
-      "updatedAt": 1797343810000,
+      "createdAt": 1797729488000,
+      "updatedAt": 1797729488000,
       "slide": 40
     },
     {
@@ -747,9 +747,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343810000,
-      "updatedAt": 1797343810000,
-      "slide": 8
+      "createdAt": 1797729488000,
+      "updatedAt": 1797729488000,
+      "slide": 10
     },
     {
       "id": "q-graph-01",
@@ -783,9 +783,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343810000,
-      "updatedAt": 1797343810000,
-      "slide": 14
+      "createdAt": 1797729488000,
+      "updatedAt": 1797729488000,
+      "slide": 16
     },
     {
       "id": "q-naive-01",
@@ -819,9 +819,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343810000,
-      "updatedAt": 1797343810000,
-      "slide": 35
+      "createdAt": 1797729488000,
+      "updatedAt": 1797729488000,
+      "slide": 37
     },
     {
       "id": "q-propensity-01",
@@ -855,8 +855,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343810000,
-      "updatedAt": 1797343810000,
+      "createdAt": 1797729488000,
+      "updatedAt": 1797729488000,
       "slide": 11
     },
     {
@@ -891,8 +891,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343810000,
-      "updatedAt": 1797343810000,
+      "createdAt": 1797729488000,
+      "updatedAt": 1797729488000,
       "slide": 17
     },
     {
@@ -927,8 +927,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343810000,
-      "updatedAt": 1797343810000,
+      "createdAt": 1797729488000,
+      "updatedAt": 1797729488000,
       "slide": 25
     },
     {
@@ -963,8 +963,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343810000,
-      "updatedAt": 1797343810000,
+      "createdAt": 1797729488000,
+      "updatedAt": 1797729488000,
       "slide": 37
     },
     {
@@ -999,8 +999,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343810000,
-      "updatedAt": 1797343810000,
+      "createdAt": 1797729488000,
+      "updatedAt": 1797729488000,
       "slide": 7
     },
     {
@@ -1035,8 +1035,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343810000,
-      "updatedAt": 1797343810000,
+      "createdAt": 1797729488000,
+      "updatedAt": 1797729488000,
       "slide": 33
     },
     {
@@ -1071,8 +1071,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343810000,
-      "updatedAt": 1797343810000,
+      "createdAt": 1797729488000,
+      "updatedAt": 1797729488000,
       "slide": 34
     },
     {
@@ -1107,8 +1107,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343810000,
-      "updatedAt": 1797343810000,
+      "createdAt": 1797729488000,
+      "updatedAt": 1797729488000,
       "slide": 24
     },
     {
@@ -1143,8 +1143,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343810000,
-      "updatedAt": 1797343810000,
+      "createdAt": 1797729488000,
+      "updatedAt": 1797729488000,
       "slide": 28
     },
     {
@@ -1179,8 +1179,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343810000,
-      "updatedAt": 1797343810000,
+      "createdAt": 1797729488000,
+      "updatedAt": 1797729488000,
       "slide": 36
     },
     {
@@ -1215,8 +1215,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343810000,
-      "updatedAt": 1797343810000,
+      "createdAt": 1797729488000,
+      "updatedAt": 1797729488000,
       "slide": 35
     },
     {
@@ -1251,9 +1251,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343810000,
-      "updatedAt": 1797343810000,
-      "slide": 6
+      "createdAt": 1797729488000,
+      "updatedAt": 1797729488000,
+      "slide": 8
     },
     {
       "id": "q-graph-21",
@@ -1287,9 +1287,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343810000,
-      "updatedAt": 1797343810000,
-      "slide": 14
+      "createdAt": 1797729488000,
+      "updatedAt": 1797729488000,
+      "slide": 16
     },
     {
       "id": "q-adjust-21",
@@ -1323,9 +1323,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343810000,
-      "updatedAt": 1797343810000,
-      "slide": 26
+      "createdAt": 1797729488000,
+      "updatedAt": 1797729488000,
+      "slide": 28
     },
     {
       "id": "q-adjust-22",
@@ -1360,9 +1360,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343810000,
-      "updatedAt": 1797343810000,
-      "slide": 25
+      "createdAt": 1797729488000,
+      "updatedAt": 1797729488000,
+      "slide": 27
     },
     {
       "id": "q-naive-21",
@@ -1396,9 +1396,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343810000,
-      "updatedAt": 1797343810000,
-      "slide": 36
+      "createdAt": 1797729488000,
+      "updatedAt": 1797729488000,
+      "slide": 38
     },
     {
       "id": "q-propensity-21",
@@ -1432,8 +1432,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343810000,
-      "updatedAt": 1797343810000,
+      "createdAt": 1797729488000,
+      "updatedAt": 1797729488000,
       "slide": 9
     },
     {
@@ -1468,8 +1468,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343810000,
-      "updatedAt": 1797343810000,
+      "createdAt": 1797729488000,
+      "updatedAt": 1797729488000,
       "slide": 17
     },
     {
@@ -1504,8 +1504,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343810000,
-      "updatedAt": 1797343810000,
+      "createdAt": 1797729488000,
+      "updatedAt": 1797729488000,
       "slide": 25
     },
     {
@@ -1540,8 +1540,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343810000,
-      "updatedAt": 1797343810000,
+      "createdAt": 1797729488000,
+      "updatedAt": 1797729488000,
       "slide": 34
     },
     {
@@ -1576,8 +1576,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343810000,
-      "updatedAt": 1797343810000,
+      "createdAt": 1797729488000,
+      "updatedAt": 1797729488000,
       "slide": 5
     },
     {
@@ -1612,8 +1612,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343810000,
-      "updatedAt": 1797343810000,
+      "createdAt": 1797729488000,
+      "updatedAt": 1797729488000,
       "slide": 8
     },
     {
@@ -1648,8 +1648,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343810000,
-      "updatedAt": 1797343810000,
+      "createdAt": 1797729488000,
+      "updatedAt": 1797729488000,
       "slide": 17
     },
     {
@@ -1684,8 +1684,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343810000,
-      "updatedAt": 1797343810000,
+      "createdAt": 1797729488000,
+      "updatedAt": 1797729488000,
       "slide": 24
     },
     {
@@ -1720,8 +1720,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343810000,
-      "updatedAt": 1797343810000,
+      "createdAt": 1797729488000,
+      "updatedAt": 1797729488000,
       "slide": 34
     },
     {
@@ -1756,8 +1756,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343810000,
-      "updatedAt": 1797343810000,
+      "createdAt": 1797729488000,
+      "updatedAt": 1797729488000,
       "slide": 7
     },
     {
@@ -1792,8 +1792,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343810000,
-      "updatedAt": 1797343810000,
+      "createdAt": 1797729488000,
+      "updatedAt": 1797729488000,
       "slide": 9
     },
     {
@@ -1828,8 +1828,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343810000,
-      "updatedAt": 1797343810000,
+      "createdAt": 1797729488000,
+      "updatedAt": 1797729488000,
       "slide": 15
     },
     {
@@ -1864,8 +1864,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343810000,
-      "updatedAt": 1797343810000,
+      "createdAt": 1797729488000,
+      "updatedAt": 1797729488000,
       "slide": 26
     },
     {
@@ -1900,8 +1900,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343810000,
-      "updatedAt": 1797343810000,
+      "createdAt": 1797729488000,
+      "updatedAt": 1797729488000,
       "slide": 25
     },
     {
@@ -1936,8 +1936,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343810000,
-      "updatedAt": 1797343810000,
+      "createdAt": 1797729488000,
+      "updatedAt": 1797729488000,
       "slide": 26
     },
     {
@@ -1972,8 +1972,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343810000,
-      "updatedAt": 1797343810000,
+      "createdAt": 1797729488000,
+      "updatedAt": 1797729488000,
       "slide": 33
     },
     {
@@ -2009,8 +2009,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343810000,
-      "updatedAt": 1797343810000,
+      "createdAt": 1797729488000,
+      "updatedAt": 1797729488000,
       "slide": 38
     }
   ]

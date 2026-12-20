@@ -1,7 +1,7 @@
 ---
 course: "Causal Inference from Observational Data"
 code: "DS-303"
-version: "2027.3.1"
+version: "2027.4.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -48,6 +48,22 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - **Session 3 · What to adjust for**: The backdoor criterion picks an adjustment set; colliders, mediators and other bad controls stay out
 - **Session 4 · Why naive comparisons fail**: Simulated data with a known effect show how confounding and collider bias move an estimate, and why randomisation does not
 
+#### [day1#course-map] The course at a glance
+
+*Causal Inference from Observational Data*
+
+#### [day1#course-assumes] What this course assumes
+
+*Before we start*
+
+- A confounder affects both who gets a programme and the outcome, so a plain comparison mixes it with the effect.
+- Randomisation lets chance decide who gets a programme, so no confounder can.
+- Bias is how far a method lands from the truth on average; more rows do not shrink it.
+- Regression relates an outcome to several measured traits, its covariates, at once.
+- To adjust for a covariate is to compare people who are alike on it.
+
+More depth: DS-205 (randomisation), DS-301 (regression).
+
 ### Session 1: From a question to an estimand
 
 #### [day1#s1] From a question to an estimand
@@ -70,9 +86,9 @@ Course map: Day 1 of 4, session 1 of 4
 
 The agency is the case organisation of the course and is fictional; all data are synthetic with known true effects, so every estimate this week can be set against the truth.
 
-#### [day1#two-outcomes-one-seen] Every job seeker has two outcomes, and we only ever see one
+#### [day1#two-outcomes-one-seen] Seeker A trained and found work. Did the training help?
 
-*Potential outcomes*
+*One seeker at a time*
 
 | Seeker | Trained | Employed if trained | Employed if not |
 | --- | --- | --- | --- |
@@ -83,24 +99,25 @@ The agency is the case organisation of the course and is fictional; all data are
 | E | no | ? | 1 |
 | F | yes | 0 | ? |
 
-- The effect for one seeker is the difference between the two columns
+- The two columns are a seeker's potential outcomes: with the training, and without it
+- The effect for one seeker is the difference between them
 - One of the two is always missing: this is a **missing-data problem**
 - Every method this week fills the question marks with an assumption
 
-#### [day1#ate-att-atu] Average effect, effect on the treated and on the untreated can all differ
+#### [day1#ate-att-atu] An effect can be averaged over three different groups
 
-*Lab 1.1, the six seekers with both outcomes shown*
+*The same six seekers, both outcomes known*
 
-- **0.33** ATE: all six
-- **0.67** ATT: the three trained
-- **0.00** ATU: the three untrained
-- **0.00** naive difference the data show
+- **0.33** average treatment effect (ATE): all six
+- **0.67** effect on the treated (ATT): the three trained
+- **0.00** effect on the untreated (ATU): the three untrained
+- **0.00** naive difference: trained minus untrained, as the data show them
 
-> **What goes wrong.** The naive comparison of trained and untrained seekers says the training did nothing, while it helped two of the three who took it.
+> **What goes wrong.** The naive comparison says the training did nothing, while it helped two of the three who took it.
 
-#### [day1#five-parts] An estimand names five things before any method is chosen
+#### [day1#five-parts] An estimand is the effect you want to know, stated in five parts
 
-*Step by step*
+*From a request to a quantity*
 
 1. **1 · Population** whose effect, when
 2. **2 · Contrast** treatment against what
@@ -110,29 +127,29 @@ The agency is the case organisation of the course and is fictional; all data are
 
 > **Takeaway.** The kind of effect (ATE, ATT, ATU, an effect at a cut-off) follows from the population.
 
-#### [day1#three-requests] The director's three requests ask for three different kinds of effect
+#### [day1#three-requests] Three requests, to be turned into estimands
 
-*Lab 1.1*
+*The director's questions*
 
 | Request | Who it is about | Kind |
 | --- | --- | --- |
 | R1 · Did training raise employment for those who took it? | the trained seekers | ATT |
 | R2 · How much would placement rise if the three regions without the subsidy got it? | regions R11, R12, R13 | ATU |
-| R3 · Does offering training help seekers right at the line of 60? | seekers at a score of 60 | ITT at the cut-off |
+| R3 · Does offering training help seekers right at the line of 60? | seekers at a score of 60 | effect of the offer, taken up or not: intention to treat (ITT), at the cut-off |
 
 Each answer also needs an assumption: no file shows a trained seeker untrained, a subsidy in a region that never had one, or the effect at 55.
 
-#### [day1#estimand-before-estimator] Question, estimand, assumptions, then the estimator
+#### [day1#estimand-before-estimator] Five steps, from the request to the report
 
 *The order of work*
 
 1. The question in the requester's words
 2. The estimand: five parts and a kind
-3. The identifying assumption, from a graph or a design
-4. The estimator and its diagnostic
-5. The sensitivity of the answer to the assumption
+3. The assumption that makes it computable, from a graph or a design
+4. The estimator, the method that computes it, and its checks
+5. How far the answer depends on the assumption
 
-- **This week.** Day 1 does steps 1 to 3. Days 2 to 4 add estimators and diagnostics. Day 4 ends with sensitivity and a design memo that holds all five.
+- **This week.** Day 1 does steps 1 to 3. Days 2 to 4 add estimators and their checks. Day 4 ends with step 5 and a design memo that holds all five.
 
 > **What goes wrong.** Starting from "which method should I use?" lets the method choose the question.
 
@@ -176,62 +193,69 @@ Course map: Day 1 of 4, session 2 of 4
 
 #### [day1#arrows-are-claims] Every arrow is a claim, and every missing arrow is a stronger one
 
-*Causal graphs*
+*Drawing a programme*
 
 - A **node** is a variable; an **arrow** says it can change the variable it points to
-- No cycles: a directed acyclic graph (DAG)
-- A missing arrow says "no effect at all", which is the strongest claim on the page
+- Nothing loops back to itself. The drawing is a causal graph, or directed acyclic graph (DAG)
+- A missing arrow says "no effect at all"
 - The graph comes from knowledge of the programme, not from the data
 
-- **At the agency.** The evaluation unit drew the training graph from the eligibility rules, caseworker practice and the labour market: 14 variables, 28 arrows (data/dags.json).
+- **At the agency.** The evaluation unit drew the training graph from the eligibility rules, caseworker practice and the labour market: 14 variables, 28 arrows.
 
-#### [day1#three-junctions] A path is open through chains and forks, and closed at a collider
+#### [day1#three-junctions] Three shapes, and what adjusting for the middle does to each
 
-*The three building blocks*
+*The building blocks of a path*
+
+A path is any route along arrows, in either direction. An open path makes its two ends move together.
 
 - **Chain.** `trained → interviews → employed` Open. Adjusting for the middle closes it.
 - **Fork.** `trained ← months → employed` Open. Adjusting for the middle closes it.
-- **Collider.** `trained → survey ← employed` Closed. Adjusting for the middle, or a descendant of it, opens it.
+- **Collider: two arrows meet.** `trained → survey ← employed` Closed. Adjusting for the middle, or anything it causes, opens it.
 
-> **Takeaway.** Adjustment closes chains and forks and opens colliders.
+#### [day1#training-graph] What role does each variable play between training and employment?
 
-#### [day1#training-graph] The training graph: confounders, a mediator, a collider and an instrument
-
-*data/dags.json, simplified*
+*The agency's graph, simplified*
 
 Figure: The full graph also has the need score (caused by five of the covariates) leading to the offer.
 
-#### [day1#seventy-paths] Seventy paths join training and employment; two of them are the effect
+- The six covariates point to both: confounders
+- Interviews carry part of the effect: a mediator
+- The survey reply is caused by both: a collider
+- Distance changes training, shares no cause with employment and reaches it only through training: an instrument. So is the offer, among seekers alike on the covariates
 
-*Lab 1.2, counted by code*
+#### [day1#seventy-paths] Seventy paths join training and employment. How many are the effect?
+
+*Paths, counted by code*
 
 - **70** paths in all
 - **2** causal: direct and through interviews
-- **58** backdoor: start with an arrow into training
+- **58** backdoor paths: the first arrow points into training
 - **10** other: turn at a collider
 
-A **backdoor path** starts with an arrow into the treatment. It carries association from common causes, not effect.
+A backdoor path carries association from common causes, not effect.
 
-#### [day1#open-backdoors] Nineteen backdoor paths are open, so the naive comparison is confounded
+#### [day1#open-backdoors] Which of the 70 paths are open before we adjust for anything?
 
-*Lab 1.2, with nothing adjusted*
+*With nothing adjusted*
 
 | Kind of path | Open | Blocked |
 | --- | --- | --- |
 | Causal | 2 | 0 |
-| Backdoor | 19 | 39 |
 | Other (through a collider) | 0 | 10 |
+| Backdoor | 19 | 39 |
+
+Nineteen open backdoor paths: the naive comparison is confounded.
 
 The need score blocks 46 paths by itself, as a collider of the covariates that make it up. Adjusting for it alone would open them.
 
 #### [day1#paths-by-hand] Two questions sort any path: where does the first arrow point, and do arrowheads meet?
 
-*Lab 1.2, worked*
+*Sorting paths by hand*
 
-1. `trained ← months_unemployed → employed_12m`: the first arrow points into training, so it is a backdoor path. Nothing meets, so it is open. Adjust for months unemployed to block it.
-2. `trained → interviews_6m → employed_12m`: every arrow points forward, so it is causal. Leave it open.
-3. `trained → survey_responded ← employed_12m`: two arrowheads meet at the reply, a collider, so it is blocked. Adjusting for the reply opens it.
-4. `trained ← age → need_score ← education → employed_12m`: a backdoor path, blocked at the need score. The need score is a collider on 46 paths.
+1. `trained ← months_unemployed → employed_12m` The first arrow points into training: a backdoor path. Nothing meets: open. Adjust for months unemployed to block it.
+2. `trained → interviews_6m → employed_12m` Every arrow points forward: causal. Leave it open.
+3. `trained → survey_responded ← employed_12m` Two arrowheads meet at the reply, a collider: blocked. Adjusting for the reply opens it.
+4. `trained ← age → need_score ← education → employed_12m` A backdoor path, blocked at the need score, a collider on 46 paths.
 
 #### [day1#graphs-in-code] A graph in code can be tested, not only drawn
 
@@ -251,9 +275,9 @@ def kind(path):
     return "other"
 ```
 
-- **DAGitty**: draw in the browser, read adjustment sets
-- **DoWhy**: a graph, an estimand and refutation tests in Python
-- **networkx**: d-separation as one function call
+- **DAGitty**: draw in the browser, read what to adjust for
+- **DoWhy**: a graph, an estimand and tests of it in Python
+- **networkx**: tests whether a set of variables blocks every path
 - All three give the same sets for the same graph
 
 #### [day1#check-collider] What happens on this path when you adjust?
@@ -294,12 +318,12 @@ Draw the graph for the training track from the evaluation unit's note and compar
 
 Course map: Day 1 of 4, session 3 of 4
 
-#### [day1#backdoor-criterion] A set is valid when it blocks every backdoor path and holds no descendant of the treatment
+#### [day1#backdoor-criterion] When is a set of variables safe to adjust for?
 
-*The backdoor criterion*
+*The test*
 
-- **1 · No descendants.** Nothing the treatment causes: no mediator, no collider downstream, no outcome proxy.
-- **2 · Every backdoor path blocked.** Remove the arrows out of the treatment; the set must d-separate treatment and outcome in what is left.
+- **1 · It holds no descendant.** Nothing the treatment causes, directly or through others: no mediator, no collider downstream.
+- **2 · It blocks every backdoor path.** Remove the arrows out of the treatment; in what is left, the set must d-separate treatment and outcome: block every path between them.
 
 ```python
 # file: Lab 1.3
@@ -311,21 +335,23 @@ def backdoor_ok(g, X, Y, Z):
     return U.d_separated(g_cut, X, Y, Z)
 ```
 
-#### [day1#five-candidate-sets] Adding the wrong variable to a valid set makes it invalid
+This is the backdoor criterion; a set that passes is a valid adjustment set.
 
-*Lab 1.3, task 2*
+#### [day1#five-candidate-sets] Five candidate sets for the training question
 
-| Set | Verdict |
+*The test, applied*
+
+| Set | Does it pass? |
 | --- | --- |
-| A · nothing | invalid |
-| B · age, sex, education, months unemployed, prior wage, region | valid |
-| C · B + interviews_6m | invalid |
-| D · B + survey_responded | invalid |
-| E · B with region_unemployment for region | valid |
+| A · nothing | no: 19 backdoor paths stay open |
+| B · age, sex, education, months unemployed, prior wage, region | yes |
+| C · B + interviews_6m | no: a descendant of training |
+| D · B + survey_responded | no: a descendant, and a collider |
+| E · B with region_unemployment for region | yes |
 
-#### [day1#minimal-sets] Each question has its own minimal sets
+#### [day1#minimal-sets] Each question has its own smallest adjustment sets
 
-*Lab 1.3, task 3*
+*The smallest sets*
 
 | Question | Minimal adjustment sets |
 | --- | --- |
@@ -339,10 +365,12 @@ Minimal: no smaller part of the set is valid. Any valid set will do in theory; i
 
 *What stays out*
 
-- **Mediator: interviews_6m.** Training causes it. Adjusting removes the part of the effect that runs through it.
-- **Collider: survey_responded.** Training and employment both cause it. Adjusting opens a non-causal path.
-- **Instrument: distance_km, offered.** Valid to add but needless; adds variance, and amplifies bias if a confounder is hidden.
+- **Mediator: interviews_6m.** Adjusting removes the part of the effect that runs through it.
+- **Collider: survey_responded.** Adjusting opens a path that is not causal.
+- **Instrument: distance_km, offered.** Valid to add but needless: more noise, and more bias if a confounder is hidden.
 - **Collider of covariates: need_score.** Predicts training strongly, but its only road to employment is through the offer.
+
+A bad control is a variable whose adjustment adds bias: the first two are.
 
 #### [day1#other-graphs-traps] Every graph has a mediator and a collider waiting
 
@@ -360,9 +388,8 @@ Minimal: no smaller part of the set is valid. Any valid set will do in theory; i
 *A common rule of thumb*
 
 - Set D (six covariates plus the survey) adjusts for more, and is biased
-- Set C (plus interviews) adjusts for more, and estimates a different effect
-- Pre-treatment variables are usually safe; post-treatment ones almost never are
-- The graph, not the column list, decides
+- Set C (plus interviews) adjusts for more, and misses part of the effect
+- What is measured before treatment is usually safe; what comes after almost never is
 
 - **A working rule.** Adjust for the causes of treatment or outcome measured before treatment, leave out pure instruments, and never adjust for anything the treatment can change.
 
@@ -404,19 +431,19 @@ Write the backdoor test, derive the minimal adjustment sets for three programme 
 
 Course map: Day 1 of 4, session 4 of 4
 
-#### [day1#randomisation-recap] Randomisation cuts every arrow into the treatment
+#### [day1#randomisation-recap] What would a coin flip do to the training graph?
 
-*Recap from DS-205*
+*The graph with a coin in it*
 
-- A coin decides who is treated, so nothing else can
-- No arrow into treatment means no backdoor path
+- The coin alone decides who is treated: every other arrow into treatment is cut
+- No arrow into treatment, no backdoor path
 - The naive difference then estimates the average effect
 
 - **This course.** No coin was tossed at the agency. Every method this week replaces the coin with an assumption you must state and test.
 
 #### [day1#world-you-wrote] A world you wrote is the only place where the truth is known
 
-*Lab 1.4, task 1*
+*A simulated programme*
 
 ```python
 # file: Lab 1.4
@@ -427,11 +454,11 @@ y = 2 + EFFECT * t - 2 * x + g.normal(size=n)
 c = t + y + g.normal(size=n)                       # a collider
 ```
 
-Simulation before analysis: if a method cannot recover an effect you planted, it will not recover one you do not know.
+Simulate before you analyse: if a method cannot recover an effect you planted, it will not recover one you do not know.
 
-#### [day1#sim-three-estimates] The naive estimate has the wrong sign; adjusting for the collider erases the effect
+#### [day1#sim-three-estimates] The true effect is 1.0. What does each estimate say?
 
-*Lab 1.4, 5,000 simulated people, true effect 1.0*
+*5,000 simulated people*
 
 - **-1.08** naive difference
 - **1.04** adjusted for x
@@ -439,20 +466,20 @@ Simulation before analysis: if a method cannot recover an effect you planted, it
 
 > **What goes wrong.** Adjusting for x does not protect you: the collider adds its own bias on top of a correct adjustment.
 
-#### [day1#records-four-estimates] On the agency's records the naive comparison says training hurt
+#### [day1#records-four-estimates] The same comparisons on the agency's 60,000 records
 
-*Lab 1.4, the agency's 60,000 records, true ATE 10.2 points*
+*True average effect: 10.2 points*
 
-| Estimate (linear probability model) | Effect | Bias |
+| Estimate (regression of a yes-or-no outcome) | Effect | Bias |
 | --- | --- | --- |
 | Naive difference | -4.2 points | -14.4 |
 | Adjusted for set B | 11.7 points | 1.5 |
-| Set B + interviews (bad control) | 6.4 points | -3.8 |
-| Set B, survey responders only (collider) | 4.5 points | -5.7 |
+| Set B + interviews | 6.4 points | -3.8 |
+| Set B, survey responders only | 4.5 points | -5.7 |
 
-#### [day1#hardest-cases] The training goes to the hardest cases
+#### [day1#hardest-cases] Who takes the training, and who does not?
 
-*Why the sign flips*
+*Behind the -4.2 points*
 
 | Item | Value |
 | --- | --- |
@@ -461,7 +488,7 @@ Simulation before analysis: if a method cannot recover an effect you planted, it
 | Prior wage, trained (SAR thousand) | 2.8 |
 | Prior wage, untrained (SAR thousand) | 5.9 |
 
-Both traits lower the chance of a job with or without training, so the untrained are a flattering comparison.
+The training goes to the hardest cases. Both traits lower the chance of a job with or without training, so the untrained are a flattering comparison.
 
 #### [day1#what-adjustment-cannot] Adjustment fixes only the confounders in the graph and in the file
 
@@ -469,7 +496,7 @@ Both traits lower the chance of a job with or without training, so the untrained
 
 - A confounder nobody measured (motivation, a family network) stays in the estimate
 - No test in the data can prove it is absent
-- Two answers: a design that does not need it (Days 3 and 4), or a sensitivity analysis (Day 4)
+- Two answers: a design that does not need it (Days 3 and 4), or a sensitivity analysis, which asks how strong it would have to be (Day 4)
 
 - **Data rules.** Prior wages sit with another agency. Adding them takes a data-sharing agreement; the data governance officer checks it against the national Data Sharing Policy before anyone joins files.
 
@@ -507,11 +534,11 @@ Simulate a confounded programme with a known effect, set naive, adjusted and col
 - **The graph decides.** Block every backdoor path; adjust for nothing the treatment causes.
 - **Naive can flip the sign.** -4.2 points naive, +10.2 true: the training goes to the hardest cases.
 
-#### [day1#next] Day 2: Selection on observables
+#### [day1#next] Day 2: A fair comparison group
 
 *Next*
 
-Tomorrow the six covariates of set B go into propensity scores, matching and weighting. Finish any lab at home; each starts from the supplied files.
+Tomorrow the six covariates of set B build a comparison group for the trained. Finish any lab at home; each starts from the supplied files.
 
 ## Day 2: Selection on observables
 
@@ -564,15 +591,17 @@ Course map: Day 2 of 4, session 1 of 4
 - **No unmeasured confounding**: set B blocks every backdoor path
 - **Overlap**: every kind of seeker could have been trained or not
 - **Consistency**: "trained" means the same programme for everyone
-- The first cannot be tested; the second can, and is today's first check
+- The data can check only the second: it is today's first check
 
 - **At the agency.** Day 1's graph says the six covariates of set B are enough. Day 4 asks what happens if the graph missed something.
 
-#### [day2#propensity-score] One number, the chance of training given the covariates, balances them all
+#### [day2#propensity-score] The propensity score is the chance of training given the covariates
 
 *Rosenbaum and Rubin, 1983*
 
-- **The balancing property.** Seekers with the same propensity score have the same distribution of covariates, trained or not.
+> **Recap.** Logistic regression models the chance of a yes-or-no outcome.
+
+- **Same score, same mix.** Among seekers with equal scores, the trained and the untrained have the same mix of covariates: balance.
 - **What it does not do.** Balance a covariate that is not in the model.
 
 ```python
@@ -585,25 +614,31 @@ fit = smf.logit(PS_FORMULA, rec).fit()
 ps = fit.predict(rec)
 ```
 
-#### [day2#trained-score-higher] Trained seekers had three times the score of the untrained
+#### [day2#trained-score-higher] How far apart are the scores of the two groups?
 
-*Lab 2.1, 60,000 seekers*
+*60,000 scores*
 
 - **0.32** mean score of the 7,567 trained
 - **0.10** mean score of the 52,433 untrained
-- **-0.24** log odds of training per 1,000 riyals of prior wage
+- **-0.24** change in the log odds of training per 1,000 riyals of prior wage
 
-Months unemployed raise the score (+0.11 per month on the log-odds scale before the square term); prior wages lower it.
+> **Recap.** The log odds, or logit, of a chance is the logarithm of yes over no. Each month unemployed adds about 0.11 to it, before the square term.
 
-#### [day2#overlap-plot] Many untrained seekers sit where almost no trained seeker does
+#### [day2#overlap-plot] Where does one group have almost no counterparts?
 
-*Lab 2.1, task 3*
+*Both groups on one axis*
 
-Figure: From the solution run of Lab 2.1 on the 60,000 seekers.
+Figure: The 60,000 seekers of Lab 2.1.
 
-#### [day2#who-lacks-overlap] Four seekers in ten fall outside the 0.05 to 0.95 band
+At the left edge: many untrained seekers, almost no trained ones.
 
-*Lab 2.1, tasks 4 and 5*
+#### [day2#who-lacks-overlap] Who has a score outside 0.05 to 0.95?
+
+*Outside the overlap*
+
+- Four in ten: 23,727 below 0.05, of whom 614 trained; 23 above 0.95
+- Above 15,000 riyals of prior wage: 2,716 seekers, 27 trained
+- By region, from 35.7% (R07) to 44.3% (R12)
 
 |  | Outside | Inside |
 | --- | --- | --- |
@@ -612,15 +647,11 @@ Figure: From the solution run of Lab 2.1 on the 60,000 seekers.
 | Share of men outside | 45.0% |  |
 | Share of women outside | 32.9% |  |
 
-- 23,727 below 0.05, of whom 614 trained; 23 above 0.95
-- Above 15,000 riyals of prior wage: 2,716 seekers, 27 trained
-- By region from 35.7% (R07) to 44.3% (R12)
-
-> **What goes wrong.** An average effect "for the intake" quietly extrapolates to recently employed, better-paid men the training almost never reached.
+> **What goes wrong.** An average effect "for the intake" quietly extends to recently employed, better-paid men the training almost never reached.
 
 #### [day2#score-tails-worked] Count the counterparts in each tail before you choose the estimand
 
-*Lab 2.1, worked*
+*The two tails, worked*
 
 | Score band | Seekers | Trained | Untrained |
 | --- | --- | --- | --- |
@@ -629,8 +660,8 @@ Figure: From the solution run of Lab 2.1 on the 60,000 seekers.
 
 1. Half the trained score above 0.25; half the untrained below 0.06.
 2. Below 0.05, each trained seeker has about 38 untrained like them: 23,113 / 614.
-3. For the average effect, those 614 stand for all 23,727, each with a weight above 1 / 0.05 = 20.
-4. Above 0.95, 20 trained seekers share 3 controls, so matching must reuse them.
+3. For the average effect, those 614 stand for all 23,727: each counts more than 1 / 0.05 = 20 times.
+4. Above 0.95, 20 trained seekers share 3 untrained ones, who must be used again and again.
 
 > **The estimand decides which tail hurts.** The effect on the trained needs controls only where the trained are.
 
@@ -639,9 +670,9 @@ Figure: From the solution run of Lab 2.1 on the 60,000 seekers.
 *What goes into the model*
 
 - **In.** The covariates of the adjustment set, with enough flexibility (squares, indicators) to balance them.
-- **Out.** Instruments (distance, need score, offer), mediators, colliders and anything measured after training.
+- **Out.** Instruments (distance, the offer), the need score, mediators, colliders and anything measured after training.
 
-Adding distance to a centre, a pure instrument, pushes the share outside the band from 39.6% to 42.3% (Lab 2.1 stretch) and buys no bias reduction.
+Adding distance to a centre, a pure instrument, pushes the share outside the band from 39.6% to 42.3% and removes no bias.
 
 #### [day2#check-overlap] What does a score near zero mean for the estimate?
 
@@ -681,21 +712,21 @@ Fit a logistic propensity model for the training track on the Day 1 adjustment s
 
 Course map: Day 2 of 4, session 2 of 4
 
-#### [day2#matching-idea] Give each trained seeker an untrained twin with the same score
+#### [day2#matching-idea] Matching gives each trained seeker an untrained twin with the same score
 
-*Matching*
+*Like with like*
 
 1. **1 · Score** logit of the propensity score
-2. **2 · Nearest** closest untrained seeker
+2. **2 · Nearest** closest untrained seeker, the control
 3. **3 · Caliper** drop pairs further than 0.2 SD
 4. **4 · Balance** check every covariate
-5. **5 · Estimate** mean difference in pairs
+5. **5 · Estimate** mean difference in pairs: the ATT
 
-> **Takeaway.** Matching answers for the trained: it estimates the ATT, request R1.
+> **Recap.** The standard deviation (SD) is the typical distance of values from their mean.
 
 #### [day2#nearest-in-code] Sorting once finds 7,567 nearest neighbours without a loop
 
-*Lab 2.2, task 1*
+*Nearest neighbours*
 
 ```python
 # file: Lab 2.2
@@ -707,11 +738,13 @@ best = np.where(abs(logit[left] - logit[ti]) <= abs(logit[right] - logit[ti]),
 ok = abs(logit[best] - logit[ti]) <= 0.2 * logit.std()
 ```
 
-Every trained seeker found a control within the caliper; 5,338 distinct controls serve 7,567 pairs, and one control serves 22.
+Every trained seeker found a control within the caliper. A control may serve again (matching **with replacement**): 5,338 serve 7,567 pairs, and one serves 22.
 
-#### [day2#balance-table] After matching, no covariate differs by more than 0.03 standard deviations
+#### [day2#balance-table] Did matching make the two groups alike?
 
-*Lab 2.2, task 2*
+*Before and after matching*
+
+Standardised mean difference (SMD): the difference in means over the pooled standard deviation; below 0.1 counts as balanced (Austin 2009).
 
 | Covariate | SMD before | SMD after |
 | --- | --- | --- |
@@ -721,21 +754,21 @@ Every trained seeker found a control within the caliper; 5,338 distinct controls
 | Education: diploma | -0.09 | -0.01 |
 | Largest of any level | 0.92 | 0.03 |
 
-Standardised mean difference: difference in means over the pooled standard deviation; below 0.1 counts as balanced (Austin 2009).
+#### [day2#matched-estimate] How close does the matched estimate come to the truth?
 
-#### [day2#matched-estimate] The matched effect on the trained is 11.7 points; the truth is 11.0
+*The effect on the trained*
 
-*Lab 2.2, tasks 3 and 4*
+> **Recap.** A 95% interval is the range of effects the data are compatible with. The bootstrap builds one by re-estimating on resampled rows.
 
 - **11.7** matched ATT, points
 - **10.1 to 13.4** bootstrap 95% interval
 - **11.0** true ATT
 
-The bootstrap held the propensity model fixed, so the interval is a little too narrow. Matching without replacement (stretch): 6,285 pairs, 11.1 points.
+The bootstrap held the propensity model fixed, so the interval is a little too narrow.
 
-#### [day2#reused-controls-worked] Five controls carry 88 pairs, so a few seekers weigh heavily
+#### [day2#reused-controls-worked] What does it cost to use a control many times?
 
-*Lab 2.2, worked*
+*The five busiest controls, worked*
 
 | Control | Months unemployed | Score | Pairs |
 | --- | --- | --- | --- |
@@ -747,19 +780,18 @@ The bootstrap held the propensity model fixed, so the interval is a little too n
 
 1. 7,567 pairs use 5,338 controls; 4,165 controls serve one pair each.
 2. So 3,402 pairs share 1,173 controls, about 3 each.
-3. The five above serve 22 + 21 + 16 + 15 + 14 = 88 pairs.
-4. If one of them is unusual, 22 pairs move together. The bootstrap, 10.1 to 13.4, carries that risk.
+3. The five here serve 22 + 21 + 16 + 15 + 14 = 88 pairs.
+4. If one of them is unusual, up to 22 pairs move together. The bootstrap, 10.1 to 13.4, carries that risk.
 5. Without reuse: 6,285 pairs and 11.1 points, but 1,282 trained seekers lose their match.
 
-#### [day2#balance-is-not-proof] Balance on measured covariates says nothing about unmeasured ones
+#### [day2#balance-is-not-proof] What does a perfect balance table leave open?
 
-*The limit of a balance table*
+*After a good table*
 
-- A perfect balance table is compatible with a large hidden confounder
-- Balance checks the propensity model, not the graph
-- The graph of Day 1 is the argument for set B; Day 4 tests how much it matters
+- A large hidden confounder: balance on measured covariates says nothing about the others
+- The graph: balance checks the propensity model, not the choice of set B
 
-- **Report both.** The balance table shows the comparison is fair on what was measured. The sensitivity analysis says how unfair it would have to be on the rest.
+- **Report both.** The balance table shows the comparison is fair on what was measured. The sensitivity analysis (Day 4) says how unfair it would have to be on the rest.
 
 #### [day2#check-matching] What does the matched estimate describe?
 
@@ -801,7 +833,7 @@ Course map: Day 2 of 4, session 3 of 4
 
 #### [day2#weights-rebuild] Weights make each group stand in for the whole intake
 
-*Inverse probability weighting*
+*Some seekers count more than once*
 
 | Seeker | Score | Weight |
 | --- | --- | --- |
@@ -810,25 +842,24 @@ Course map: Day 2 of 4, session 3 of 4
 | Untrained | 0.20 | 1 / 0.80 = 1.25 |
 | Untrained | 0.80 | 1 / 0.20 = 5 |
 
-- A rare kind of trainee counts for many
-- Weighted, both groups have the intake's covariate mix
-- The Hájek estimate: each group's weighted mean over its own weights
+- A rare kind of trainee counts for many, so both groups get the intake's mix of covariates
+- This is inverse probability weighting (IPW): each group's weighted mean, over the sum of its own weights (the Hájek estimate)
 - Target: the average effect over everyone (ATE)
 
-#### [day2#weights-explode] One trained seeker stands for 1,993, and the estimate misses by five points
+#### [day2#weights-explode] What happens when some scores are close to zero?
 
-*Lab 2.3, tasks 1 to 3*
+*The whole intake, weighted*
 
 - **1,993** largest weight
-- **370** effective size of 7,567 trained
+- **370** effective sample size: how many equally weighted seekers the 7,567 trained are worth
 - **0.50** weighted SMD of prior wage
 - **15.1** weighted ATE, points (truth 10.2)
 
 > **What goes wrong.** Poor overlap turns into a handful of enormous weights; balance fails and the estimate follows a few seekers.
 
-#### [day2#weight-spread-worked] Half the trained weigh 4 or less, and a few weigh hundreds
+#### [day2#weight-spread-worked] Read the spread of the weights, not only the largest
 
-*Lab 2.3, worked*
+*The trained seekers' weights, worked*
 
 | Weights of the 7,567 trained | Value |
 | --- | --- |
@@ -838,27 +869,29 @@ Course map: Day 2 of 4, session 3 of 4
 | Mean | 9.4 |
 | Largest | 1,993 |
 
-1. A trained seeker's weight is 1 / score: the median, 4.0, means a score of 0.25.
+1. A weight is 1 / score: the median, 4.0, means a score of 0.25.
 2. The largest, 1,993, means a score of about 0.0005.
 3. The mean is over twice the median: the tail pulls it up.
 4. Each group's weights should add up to about the intake, 60,000. The untrained reach 60,025; the trained 71,472, 19% too many.
-5. After trimming: largest weight 20, Kish's size 4,189 instead of 370.
 
-#### [day2#trimming] Trimming to 0.05 to 0.95 restores balance and changes the question
+#### [day2#trimming] What changes if we keep only scores from 0.05 to 0.95?
 
-*Lab 2.3, task 4*
+*Inside the band*
+
+Dropping the seekers outside the band is called trimming.
 
 |  | All seekers | Trimmed |
 | --- | --- | --- |
 | Seekers kept | 60,000 | 36,250 (60.4%) |
 | Largest weight | 1,993 | 20 |
+| Effective size of the trained | 370 | 4,189 |
 | Largest weighted \|SMD\| | 0.50 | 0.03 |
 | Weighted estimate, points | 15.1 | 11.0 |
-| Truth for that group, points | 10.2 | 11.1 |
+| Truth, points | 10.2 | 11.1, for the seekers kept |
 
 #### [day2#who-trimming-drops] Trimming drops men and the better paid more often
 
-*Lab 2.3, task 5*
+*The population of the answer*
 
 | Item | Value |
 | --- | --- |
@@ -867,17 +900,19 @@ Course map: Day 2 of 4, session 3 of 4
 | Region R12 dropped | 44.3% |
 | Region R07 dropped | 35.7% |
 
-Women are 37% of the dropped and 50% of the kept. The trimmed effect describes a poorer, longer-unemployed and more female population than the intake.
+Women are 37% of the dropped and 50% of the kept. Mean prior wage: 9.3 thousand riyals dropped, 3.1 kept. Mean months unemployed: 6.8 dropped, 14.0 kept.
+
+The trimmed effect describes a poorer, longer-unemployed and more female population than the intake.
 
 #### [day2#weights-for-att] Change the weights and you change the population the answer is about
 
 *Weights for each estimand*
 
-| Estimand | Trained weight | Untrained weight | Lab 2.3 estimate | Truth |
+| Estimand | Trained weight | Untrained weight | Estimate | Truth |
 | --- | --- | --- | --- | --- |
-| ATE, all seekers | 1 / ps | 1 / (1 - ps) | 15.1 | 10.2 |
-| ATE, trimmed seekers | 1 / ps | 1 / (1 - ps) | 11.0 | 11.1 |
-| ATT | 1 | ps / (1 - ps) | 12.8 | 11.0 |
+| ATE, all seekers | 1 / score | 1 / (1 - score) | 15.1 | 10.2 |
+| ATE, trimmed seekers | 1 / score | 1 / (1 - score) | 11.0 | 11.1 |
+| ATT | 1 | score / (1 - score) | 12.8 | 11.0 |
 
 The ATT weights never divide by a tiny score for the trained, so the extreme weights disappear.
 
@@ -919,18 +954,18 @@ Estimate the average effect of training with inverse probability weights, check 
 
 Course map: Day 2 of 4, session 4 of 4
 
-#### [day2#two-models] An outcome model predicts both potential outcomes; weights correct its mistakes
+#### [day2#two-models] Two routes to the average effect, and one that uses both
 
-*Two routes to one effect*
+*Who trains, or who finds work*
 
-- **Outcome model (g-computation).** Fit employment on the covariates in each arm; predict every seeker trained and untrained; average the difference. 9.9 points.
-- **Treatment model (weighting).** Model who trains; reweight. 15.1 points untrimmed.
+- **Model who trains, then weight.** 15.1 points untrimmed; the truth is 10.2.
+- **Model who finds work.** Fit employment on the covariates in each arm; predict every seeker trained and untrained; average the difference: an outcome model, or g-computation. 9.9 points.
 
-Augmented weighting (AIPW) adds to the outcome model's prediction a weighted average of its own residuals (Robins, Rotnitzky and Zhao 1994).
+Augmented inverse probability weighting (AIPW) adds to the outcome model's prediction a weighted average of its own errors (Robins, Rotnitzky and Zhao 1994).
 
-#### [day2#aipw-formula] AIPW is right when either model is right
+#### [day2#aipw-formula] What if one of the two models is wrong?
 
-*Lab 2.4, task 2*
+*Prediction plus correction*
 
 ```python
 # file: Lab 2.4
@@ -941,15 +976,18 @@ est = psi.mean()                      # 9.4 points
 se = psi.std(ddof=1) / np.sqrt(len(psi))   # 95% interval 6.3 to 12.5
 ```
 
-- Outcome model right: the residuals average to zero, whatever the weights
-- Propensity model right: the weighted residuals repair the outcome model's bias
+- Outcome model right: its errors average to zero, whatever the weights
+- Propensity model right: the weighted errors repair the outcome model's bias
+- Right when either model is right: the estimate is doubly robust
 
-#### [day2#aipw-worked] The correction moves the estimate by half a point; the weights widen the interval
+> **Recap.** The standard error is how far an estimate typically moves from sample to sample.
 
-*Lab 2.4, worked*
+#### [day2#aipw-worked] From the outcome model to an estimate with an interval
 
-1. The outcome model alone gives 9.9 points.
-2. AIPW adds the weighted mean of that model's errors: 9.4 - 9.9, about -0.5 points.
+*One estimate, worked*
+
+1. The outcome model alone gives 9.9 points; AIPW gives 9.4.
+2. So the weighted mean of that model's errors is 9.4 - 9.9, about -0.5 points.
 3. The spread of the per-seeker values psi gives the standard error: 1.6 points.
 4. The interval is 9.4 ± 1.96 × 1.6 = 9.4 ± 3.1, so 6.3 to 12.5.
 5. A bootstrap that refits both models gives 6.1 to 11.9, about as wide.
@@ -959,30 +997,30 @@ se = psi.std(ddof=1) / np.sqrt(len(psi))   # 95% interval 6.3 to 12.5
 
 #### [day2#ranking] Five estimates, each set against the truth of its own estimand
 
-*Lab 2.4, task 3*
+*Two days of estimates*
 
 | Estimator | Target | Estimate | Truth | Error |
 | --- | --- | --- | --- | --- |
-| Outcome model | ATE | 9.9 | 10.2 | 0.3 |
-| Matching | ATT | 11.7 | 11.0 | 0.7 |
-| Augmented weighting | ATE | 9.4 | 10.2 | 0.8 |
-| Inverse probability weights | ATE | 15.1 | 10.2 | 4.9 |
 | Naive difference | ATE | -4.2 | 10.2 | 14.4 |
+| Matching | ATT | 11.7 | 11.0 | 0.7 |
+| Inverse probability weights | ATE | 15.1 | 10.2 | 4.9 |
+| Outcome model | ATE | 9.9 | 10.2 | 0.3 |
+| Augmented weighting | ATE | 9.4 | 10.2 | 0.8 |
 
-#### [day2#break-a-model] Break one model and AIPW holds, as long as overlap does
+#### [day2#break-a-model] Break one model on purpose. Does AIPW hold?
 
-*Lab 2.4, task 4*
+*True effect: 10.2 points*
 
 | Weak model (sex and region only) | Single-model estimate | AIPW |
 | --- | --- | --- |
 | Weak propensity model | IPW: -3.8 | 9.9 |
 | Weak outcome model | outcome model: -3.8 | 18.2 |
 
-> **What goes wrong.** With the outcome model broken, AIPW leans on the weights, and the extreme weights of Lab 2.3 throw it 8 points off. Double robustness does not repair poor overlap.
+> **What goes wrong.** With the outcome model broken, AIPW leans on the weights, and the extreme ones throw it 8 points off. Double robustness does not repair poor overlap.
 
 #### [day2#for-the-director] Two sentences a director can repeat
 
-*Lab 2.4, task 5*
+*For the director*
 
 - "Across the 2024 and 2025 intakes, taking the training track raised the chance of finding a job within 12 months by about 9 percentage points (95% interval 6 to 13). This holds if age, sex, education, months unemployed, prior wage and region capture why seekers took the training."
 
@@ -1023,7 +1061,7 @@ Estimate the training effect with augmented inverse probability weighting, break
 - **Balance, not accuracy.** Judge the propensity model by the SMD table. Print the largest weight and the effective sample size.
 - **One right model.** AIPW needs one of two, and overlap. None of them fixes a confounder outside the file.
 
-#### [day2#next] Day 3: Panels and timing
+#### [day2#next] Day 3: Regions over time
 
 *Next*
 
@@ -1073,34 +1111,34 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 Course map: Day 3 of 4, session 1 of 4
 
-#### [day3#compare-changes] Compare changes, not levels, and a fixed difference between regions drops out
+#### [day3#compare-changes] The first adopters place 5.11 points more from 2021. Is that the subsidy?
 
-*Difference-in-differences*
+*The first adopters of the subsidy*
 
 | Mean placement, % | 2018 to 2020 | 2021 to 2026 | Change |
 | --- | --- | --- | --- |
 | First adopters (R01, R02) | 34.32 | 42.90 | 8.58 |
-| Never treated (R11, R12, R13) | 33.42 | 37.79 | 4.37 |
+| Never treated (R11, R12, R13) | 33.42 | 37.78 | 4.36 |
 | Difference | 0.90 | 5.11 | 4.21 |
 
-- The first adopters placed more already before 2021
 - Both groups rose after 2020: the national recovery
+- The first adopters placed more already before 2021
 - The difference of the changes is the estimate: 4.21 percentage points
 
-> **In plain words.** Subtract each group's before from its after, then subtract the two changes. Fixed gaps and shared shocks cancel.
+> This is difference-in-differences: subtract each group's before from its after, then subtract the two changes. Fixed gaps and shared shocks cancel.
 
 #### [day3#parallel-trends] Parallel trends: without the subsidy, both groups would have changed alike
 
 *The assumption*
 
 - **What it allows.** Any fixed difference in levels between regions; any shock that hits all regions alike, such as the 2020 dip.
-- **What breaks it.** A region chosen because its placement was falling; a local boom; employers who wait for an announced subsidy.
+- **What breaks it.** A region chosen because its placement was falling; a boom or a rule change in one group only.
 
 It is about the years after adoption, which nobody observes untreated. The years before give evidence, never proof.
 
-#### [day3#did-regression] The regression gives the same 4.21, and its standard error needs care
+#### [day3#did-regression] The comparison can be written as one regression
 
-*Lab 3.1, task 4*
+*The same estimate in code*
 
 ```python
 # file: Lab 3.1
@@ -1109,13 +1147,15 @@ fit = smf.ols("placement_rate ~ treated:post + C(region) + C(year)", d) \
 fit.params["treated:post"]   # 4.21, clustered standard error 0.12
 ```
 
-This is a two-way fixed-effects regression: one term per region, one per year. The term treated:post is 1 for a first adopter from 2021 on.
+Two-way fixed effects: one term per region, one per year. The term treated:post is 1 for a first adopter from 2021 on.
 
-> **What goes wrong.** Five regions are five clusters. The usual clustered standard error is unreliable with so few; report it with that caveat, or use a wild cluster bootstrap or randomisation inference.
+A clustered standard error allows for the years of one region moving together.
 
-#### [day3#pre-trends-first] The gap was flat before 2021 and grew every year after
+> **What goes wrong.** Five regions are five clusters, too few for the usual formula. Report the error with that caveat, or use a wild cluster bootstrap or randomisation inference.
 
-*Lab 3.1, task 5*
+#### [day3#pre-trends-first] How did the gap between the two groups move, year by year?
+
+*First adopters minus never treated, points*
 
 | Item | Value |
 | --- | --- |
@@ -1126,11 +1166,11 @@ This is a two-way fixed-effects regression: one term per region, one per year. T
 | 2023 | 4.68 |
 | 2026 | 7.38 |
 
-Gap in placement, first adopters minus never treated, points. Slope before adoption: -0.14 a year. The estimate (4.21) against the truth for these regions (4.10).
+Slope before adoption: -0.14 a year. The estimate (4.21) is close to the truth for these regions (4.10).
 
-#### [day3#did-by-year-worked] The 4.21 averages six yearly gaps, each above the gap before 2021
+#### [day3#did-by-year-worked] One estimate, rebuilt from six yearly gaps
 
-*Lab 3.1, worked*
+*The 4.21, worked*
 
 | Year | Gap | Gap minus 0.90 |
 | --- | --- | --- |
@@ -1144,10 +1184,9 @@ Gap in placement, first adopters minus never treated, points. Slope before adopt
 
 1. Before 2021 the gap was 0.83, 1.32 and 0.55: a mean of 2.70 / 3 = 0.90.
 2. Subtract 0.90 from each later gap: that removes the fixed difference between the groups.
-3. The six results run from 1.67 in 2021 to 6.48 in 2026.
-4. Their mean is 25.28 / 6 = 4.21, the estimate of the last two slides.
+3. The mean of the six results is 25.28 / 6 = 4.21, the estimate.
 
-> **In plain words.** One estimate hides an effect that grew almost fourfold; a director needs the path too.
+> **In plain words.** One estimate hides an effect that grew almost fourfold, from 1.67 to 6.48; a director needs the path too.
 
 #### [day3#did-by-sex] Report the effect for women and men, not only the total
 
@@ -1157,7 +1196,7 @@ Gap in placement, first adopters minus never treated, points. Slope before adopt
 - **5.58** women, points
 - **3.10** men, points
 
-Lab 3.1 stretch, first adopters against the never treated. A subsidy that helps women more is a finding the programme team needs, and an average hides it.
+First adopters against the never treated. A subsidy that helps women more is a finding the programme team needs, and an average hides it.
 
 #### [day3#check-did] What does difference-in-differences remove?
 
@@ -1197,9 +1236,11 @@ Estimate the wage subsidy's effect for the two regions that adopted first agains
 
 Course map: Day 3 of 4, session 2 of 4
 
-#### [day3#group-time] One effect for each cohort and each year, each against the never-treated
+#### [day3#group-time] One effect for each adoption year and each calendar year, against the never-treated regions
 
 *Building blocks*
+
+A cohort is the regions that adopted in the same year. Each cell is a group-time effect, in points.
 
 | Cohort | 2020 | 2021 | 2022 | 2023 | 2024 | 2026 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -1208,21 +1249,21 @@ Course map: Day 3 of 4, session 2 of 4
 | 2023 | -0.09 | 0.09 | -0.07 | 1.48 | 2.49 | 4.68 |
 | 2024 | 0.06 | 0.45 | 0.04 | -1.76 | 2.84 | 4.58 |
 
-Before adoption each cell compares a year with the one before it (a lead); after, with the year before adoption. Callaway and Sant'Anna (2021) build their estimator from these cells.
+Before adoption, a cell compares a year with the one before it: a lead. It should be near zero.
 
-A cohort is the regions that adopted in the same year. A cell after adoption is a lag.
+After adoption, it compares a year with the year before adoption: a lag.
 
-#### [day3#event-study-plot] The event study: flat before adoption, except the year just before
+#### [day3#event-study-plot] An event study averages the group-time effects by years since adoption
 
-*Lab 3.2, task 2*
+*The whole rollout in one picture*
 
-Figure: Group-time effects averaged by event time, intervals from resampling regions within cohorts; crosses mark the truth.
+Figure: Intervals from resampling regions within cohorts. Event time 0 is the adoption year, -1 the year before.
 
-Event time counts years from adoption: 0 is the adoption year, -1 the year before.
+Before adoption: near zero, except -0.54 in the last year. After: from 1.9 up to 6.8.
 
-#### [day3#event-time-by-cohort] Each point of the event study averages the cohorts, weighted by their regions
+#### [day3#event-time-by-cohort] Each point averages the cohorts, weighted by their regions
 
-*Lab 3.2, worked*
+*Two points of the plot, worked*
 
 | Cohort | Regions | Year before adoption | Adoption year |
 | --- | --- | --- | --- |
@@ -1237,12 +1278,14 @@ Event time counts years from adoption: 0 is the adoption year, -1 the year befor
 3. Event time 0: 19.29 / 10 = 1.93; the 2024 cell starts from its dip year.
 4. Event time 5 is the 2021 cohort alone: two regions.
 
-#### [day3#anticipation] Employers waited for the announced subsidy: the 2024 cohort dipped in 2023
+#### [day3#anticipation] Why did placement dip in the 2024 regions a year before the subsidy?
 
-*Lab 3.2, tasks 3 and 4*
+*One lead out of line*
 
-- The 2024 regions' lead in 2023: **-1.76 points**; every other lead within 0.8 of zero
-- The subsidy was announced a year ahead; hiring waited
+Their lead in 2023 is **-1.76 points**; every other lead is within 0.8 of zero.
+
+- The subsidy was announced a year ahead, and employers waited to hire
+- This is anticipation: people react to an expected policy before it starts
 - A dip in the base year inflates every later difference
 - Fix: allow one year of anticipation, so each cohort's base is two years before adoption
 
@@ -1252,26 +1295,24 @@ Event time counts years from adoption: 0 is the adoption year, -1 the year befor
 | One year | 3.26 |
 | Truth | 3.45 |
 
-> **In plain words.** Anticipation means people react to an expected policy before it starts.
-
-#### [day3#leads-limits] Flat leads support parallel trends; they never prove them
+#### [day3#leads-limits] What do flat leads show, and what can they not show?
 
 *Reading leads*
 
 - **They show.** Before adoption, adopters and never-treated regions moved together, within the precision 13 regions allow.
 - **They cannot show.** That the trends stayed parallel after adoption; and wide intervals can hide a drift that matters.
 
-Methods exist that bound how far post-period trends may depart from the pre-period ones; the synthesis by Roth and colleagues (2023) is the place to start.
+Some methods bound how far the trends may depart after adoption; Roth and colleagues (2023) is the place to start.
 
-#### [day3#twfe-leads-trap] Lead and lag dummies in a fixed-effects regression can mislead under staggered adoption
+#### [day3#twfe-leads-trap] Leads and lags read from one regression can mislead
 
 *A common shortcut*
 
+The shortcut: two-way fixed effects with one indicator for each year since adoption. Here adoption is staggered: regions start in different years, 2021 to 2024.
+
 - Each coefficient mixes effects of other cohorts and other event times
 - With effects that grow, the leads can look non-zero, or flat, for the wrong reason
-- Build the event study from group-time effects (as in the lab) or an interacted regression (Sun and Abraham 2021)
-
-> **Term.** Staggered adoption: regions start the treatment in different years, here from 2021 to 2024.
+- Build the event study from group-time effects, as in the lab, or from an interacted regression (Sun and Abraham 2021)
 
 #### [day3#check-leads] What should you do about this lead?
 
@@ -1323,23 +1364,23 @@ Course map: Day 3 of 4, session 3 of 4
 | 2024 | R09, R10 | 3 |
 | never | R11, R12, R13 | 0 |
 
-The effect grows by about one point a year after adoption. That growth is what misleads the usual regression.
+After adoption, the effect grows by about one point a year.
 
-#### [day3#twfe-vs-staggered] Two-way fixed effects misses by a point; the group-time estimator by 0.2
+#### [day3#twfe-vs-staggered] Where does the usual regression land?
 
-*Lab 3.3, tasks 1 to 3*
+*The overall effect of the subsidy, in points*
 
-- **2.49** two-way fixed effects, points
-- **3.26** group-time, one year of anticipation
 - **3.45** truth
+- **3.26** group-time effects, one year of anticipation
+- **2.49** two-way fixed effects
 
-Interval: resample regions within each adoption cohort, so every draw keeps all three never-treated regions: 3.07 to 3.41. Not-yet-treated comparison (stretch): 3.23.
+Interval of the 3.26: resample regions within each cohort, so every draw keeps all three never-treated regions: 3.07 to 3.41.
 
 With two or three regions per cohort, that interval is too narrow: the truth sits just outside it.
 
-#### [day3#overall-from-cohorts] The overall 3.26 weights each cohort by its regions and its years since adoption
+#### [day3#overall-from-cohorts] The overall effect weights each cohort by its regions and its years since adoption
 
-*Lab 3.3, worked*
+*The 3.26, worked*
 
 | Cohort | Regions | Years | Cells | Effect |
 | --- | --- | --- | --- | --- |
@@ -1350,22 +1391,22 @@ With two or three regions per cohort, that interval is too narrow: the truth sit
 
 1. Each region-year after adoption is one cell: 12 + 15 + 12 + 6 = 45.
 2. Overall: (12 × 3.79 + 15 × 3.57 + 12 × 2.98 + 6 × 1.97) / 45 = 3.26.
-3. The 2021 cohort's six years, with their larger late effects, fill 12 cells; the 2024 cohort fills 6.
-4. So a new region's first year brings about 1.9 points (Lab 3.2), not 3.26.
+3. The 2021 cohort's larger late effects fill 12 cells; the 2024 cohort fills 6.
+4. So a new region's first year brings about 1.4 points, not 3.26 (both allow a year of anticipation).
 
-#### [day3#forbidden-comparisons] Using early adopters as controls erases the late adopters' effect
+#### [day3#forbidden-comparisons] The 2023 cohort, compared with two sets of regions
 
-*Lab 3.3, task 4*
+*One cohort, two controls*
 
 | 2023 cohort compared with | Estimate |
 | --- | --- |
-| Never-treated regions | 2.98 |
-| 2021 cohort, already treated | 0.00 |
 | Truth for the 2023 cohort | 3.08 |
+| Never-treated regions | 2.98 |
+| 2021 cohort | 0.00 |
 
 Over the years compared, the 2021 cohort's own effect kept growing by about a point a year. As a control, that growth is subtracted from the 2023 cohort.
 
-> **Term.** A forbidden comparison uses an already-treated region as the control. The estimators on the next slide avoid it.
+> A forbidden comparison uses an already-treated region as the control. Two-way fixed effects averages some of them in.
 
 #### [day3#staggered-tools] Several estimators avoid the forbidden comparisons
 
@@ -1379,7 +1420,7 @@ Recommended estimators change as the literature settles: check the current guida
 
 #### [day3#explain-gap] Three sentences that explain the gap
 
-*Lab 3.3, task 5*
+*For the director*
 
 - "The usual regression gives 2.5 points because part of it compares regions that adopted later with regions that had adopted earlier, whose placement was still rising as their effect grew. The group-time estimator compares each cohort only with regions that never had the subsidy and gives 3.3 points. Both still assume that, without the subsidy, adopting regions would have moved in parallel with the never-treated ones."
 
@@ -1421,46 +1462,48 @@ Estimate the wage subsidy rollout with two-way fixed effects and with a group-ti
 
 Course map: Day 3 of 4, session 4 of 4
 
-#### [day3#one-treated-region] With one treated region, build its comparison from a mix of the others
+#### [day3#one-treated-region] Region R11 started alone. What can it be compared with?
 
-*Synthetic control*
+*The graduate apprenticeship*
 
 1. **1 · Donors** the 12 regions without the apprenticeship
 2. **2 · Weights** non-negative, adding to 1, fitted on 20 quarters before 2023
 3. **3 · Gap** R11 minus its synthetic after 2023
-4. **4 · Placebos** the same for every donor
+4. **4 · Placebos** pretend each donor started too, and repeat
 
 The donor pool is the untreated regions the mix may use. It must exclude regions with a similar programme or a shock of their own.
 
-> **Takeaway.** No extrapolation: the synthetic region is inside the range of real ones (Abadie, Diamond and Hainmueller 2010).
+> The weighted mix is R11's synthetic control. It stays inside the range of real regions (Abadie, Diamond and Hainmueller 2010).
 
-#### [day3#synthetic-fit] Synthetic R11 tracks the real region within 0.26 points for five years
+#### [day3#synthetic-fit] Does synthetic R11 follow the real region before 2023?
 
-*Lab 3.4, tasks 1 and 2*
+*The real region and its mix*
 
-Figure: Weights: R07 0.29, R12 0.26, R13 0.19, R10 0.10, others below 0.08. Mean gap after 2023: 2.89 points.
+Figure: Left: region R11's graduate employment and its synthetic control overlap closely until 2023 and then separate, while the plain average of the donors runs about 3 points lower throughout the pre-period. Right: the gap is near zero before 2023 and rises to about 3 points within four quarters.
 
-Pre-period fit is how closely the synthetic tracks the real region before 2023. A close fit makes the later gap believable.
+Pre-period fit: the synthetic stays within about 0.26 points of R11 for five years. A close fit makes the later gap believable.
 
-#### [day3#placebos] Region R11's post-to-pre error ratio is four times the next region's
+Mean gap after 2023: 2.89 points. Weights: R07 0.29, R12 0.26, R13 0.19, R10 0.10, others below 0.08.
 
-*Lab 3.4, tasks 3 and 4*
+#### [day3#placebos] Is a gap like R11's unusual?
+
+*The same method on every region*
+
+Each donor is treated as if it had started in 2023 too: an **in-space placebo**. Error ratio: the misfit after 2023 divided by the misfit before. Shown: the three largest donor ratios, the smallest, and R11's.
 
 | Item | Value |
 | --- | --- |
-| R11 | 11.65 |
 | R10 | 2.58 |
 | R03 | 2.07 |
 | R01 | 1.99 |
-| R13 (lowest) | 0.73 |
+| R13 | 0.73 |
+| R11 | 11.65 |
 
-Rank 1 of 13: p = 1/13 = 0.077, the smallest this design can give.
+> **Recap.** A p-value is how often a result this extreme would arise with no effect. Rank 1 of 13: p = 1/13 = 0.077.
 
-> **In plain words.** A placebo pretends a donor region got the programme and runs the same method on it. The ratio divides the misfit after 2023 by the misfit before.
+#### [day3#rank-test-worked] The placebo p-value is a count of regions
 
-#### [day3#rank-test-worked] The placebo p-value is a count of regions, so the design sets its floor
-
-*Lab 3.4, worked*
+*The rank test, worked*
 
 1. Before 2023, synthetic R11 misses the real region by 0.26 points.
 2. After 2023 the ratio is 11.65, so the misfit is about 11.65 × 0.26 = 3.0 points.
@@ -1471,17 +1514,19 @@ Rank 1 of 13: p = 1/13 = 0.077, the smallest this design can give.
 
 > **With 13 regions, 0.077 is the strongest result the design allows.**
 
-#### [day3#scm-truth] The gap is 2.89 points; the truth is 2.72, and a false start shows nothing
+#### [day3#scm-truth] How far is the gap from the truth, and what does a false start show?
 
-*Lab 3.4, task 5 and stretch*
+*Two more checks*
 
 - **2.89** mean gap after 2023, points
 - **2.72** true mean effect
 - **+0.16** gap in 2021 and 2022 with a false start in 2021
 
-The in-time placebo fits on 2018 to 2020 only and pretends the programme began in 2021. A large gap there would mean the method finds effects where none exist.
+The false start, or in-time placebo, fits on 2018 to 2020 only and pretends the programme began in 2021.
 
-#### [day3#scm-when] Synthetic control needs a long, well-fitted past and an untouched donor pool
+A large gap there would mean the method finds effects where none exist.
+
+#### [day3#scm-when] What must be true before you choose synthetic control?
 
 *When to use it*
 
@@ -1489,7 +1534,7 @@ The in-time placebo fits on 2018 to 2020 only and pretends the programme began i
 - Donors free of the programme and of large shocks of their own
 - A treated unit inside the range of the donors, not an outlier
 
-- **What goes wrong.** A treated region with the highest graduate employment of all cannot be matched by any mix: the pre-fit fails and the gap means nothing.
+- **What goes wrong.** A treated region with the highest graduate employment of all cannot be matched by any mix: the pre-period fit fails and the gap means nothing.
 
 #### [day3#check-scm] What does the placebo rank tell you?
 
@@ -1529,7 +1574,7 @@ Build a synthetic control for region R11, the only region with the graduate appr
 
 *Next*
 
-Tomorrow the need score line of 60, the checks a discontinuity must pass, how strong a hidden confounder must be, and the design memo that starts your capstone.
+Tomorrow the need score line of 60, the checks it must pass, how strong a hidden confounder must be, and the design memo that starts your capstone.
 
 ## Day 4: Thresholds and credibility
 
@@ -1575,47 +1620,55 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 Course map: Day 4 of 4, session 1 of 4
 
-#### [day4#the-line] Seekers at 59.9 and 60.1 differ in the offer and in almost nothing else
+#### [day4#the-line] Seekers at 59.9 and 60.1: what differs between them?
 
-*Regression discontinuity*
+*The line of 60*
 
 - A public employment agency (the case organisation) offers the training track at a need score of **60 or more**
 - Just either side of the line, seekers are alike on average, measured or not
-- A jump in employment at the line is the effect of the offer, for seekers at the line
+- So a jump in employment at the line is the effect of the offer, for seekers at the line: a regression discontinuity
 - The assumption: nothing else changes at 60, and nobody chose their side
 
-- **Request R3.** "Does offering the training help the seekers who sit right at the line?" This is the design that answers it.
+- **Request R3.** "Does offering the training help the seekers who sit right at the line?"
 
-#### [day4#rd-picture] Training jumps at 60; employment jumps less
+#### [day4#rd-picture] What happens at 60?
 
-*Lab 4.1, task 1*
+*Plot before you estimate*
 
 Figure: One-point bins, 60,000 seekers. Grey below the line, teal above.
 
-#### [day4#sharp-and-fuzzy] Sharp answers for the offer; fuzzy divides by the jump in training
+Training jumps from about one in ten to two thirds; employment steps up by a few points.
 
-*Lab 4.1, tasks 2 and 3*
+#### [day4#sharp-and-fuzzy] Two effects at one line: of the offer, and of the training
 
-| Design | Effect of | Estimate | Robust 95% interval | Truth |
+*Points of employment within 12 months*
+
+| Design | Effect of | Estimate | 95% interval | Truth |
 | --- | --- | --- | --- | --- |
 | Sharp | the offer | 5.3 | 0.9 to 8.9 | 6.2 |
 | First stage | the offer on training | 58.1 |  | 56.3 |
-| Fuzzy | training, for compliers | 9.1 | 1.8 to 14.1 | 11.1 |
+| Fuzzy | training, for those whose training followed the offer, the compliers | 9.1 | 1.8 to 14.1 | 11.1 |
 
-Points of employment within 12 months. rdrobust: local linear fits, triangular kernel, MSE-optimal bandwidth (10.6 score points), bias-corrected robust intervals (Calonico, Cattaneo and Titiunik 2014).
+Fuzzy divides the first jump by the second: 5.3 / 0.581 = 9.1.
 
-#### [day4#bandwidths] Halving the bandwidth keeps the estimate and widens the interval by about 40%
+rdrobust fits a line on each side of 60; seekers nearest the line count most (Calonico, Cattaneo and Titiunik 2014).
 
-*Lab 4.1, task 4*
+#### [day4#bandwidths] What changes if we look only half as far from the line?
+
+*How near is near?*
+
+The bandwidth is how far from the line a seeker may be and still count.
 
 | Bandwidth (score points) | Seekers | Sharp | Interval | Fuzzy | Interval |
 | --- | --- | --- | --- | --- | --- |
 | Chosen, 10.6 | 15,611 | 5.3 | 0.4 to 10.4 | 9.1 | 0.9 to 17.9 |
 | Half, 5.3 | 7,324 | 5.3 | -1.3 to 12.8 | 9.3 | -1.9 to 22.5 |
 
-A narrower window compares seekers closer to the line: less bias, more noise. A stable estimate across bandwidths is the diagnostic; an interval that crosses zero at half the bandwidth is reported, not hidden.
+Closer to the line: less bias, more noise. The estimate holds and the interval widens by about 40%.
 
-#### [day4#whom-rd-speaks-for] A discontinuity estimate speaks for seekers near the line, and they are not typical
+A stable estimate is the diagnostic. An interval that crosses zero at half the bandwidth is reported, not hidden.
+
+#### [day4#whom-rd-speaks-for] Whom does the estimate at the line speak for?
 
 *Responsible use*
 
@@ -1637,7 +1690,7 @@ fuzzy = rdrobust(y, score, c=60, fuzzy=trained)  # effect of training
 sharp.coef, sharp.ci, sharp.bws                  # estimate, intervals, bandwidths
 ```
 
-rdrobust exists for Python, R and Stata (rdpackages.github.io); rddensity tests the density in session 2. Global high-order polynomials are discouraged; use local fits.
+rdrobust exists for Python, R and Stata (rdpackages.github.io). Use fits near the line; one high-order curve through all scores is discouraged.
 
 #### [day4#check-rd] Why is the fuzzy estimate larger?
 
@@ -1681,13 +1734,13 @@ Course map: Day 4 of 4, session 2 of 4
 
 *What a discontinuity must pass*
 
-- **Density.** No bunching of the score just above (or below) the line: nobody chose their side.
+- **Density.** No bunching of seekers just above (or below) the line: nobody chose their side. A density test looks for it.
 - **Covariates.** No jump in characteristics the offer cannot change: the two sides are alike.
 - **Placebo lines.** No jump in the outcome where no rule applies.
 
-#### [day4#bunching] Seekers pile up just above 60
+#### [day4#bunching] Was the line of 60 respected?
 
-*Lab 4.2, tasks 1 and 2*
+*The first check*
 
 Figure: Seekers per half point of the score.
 
@@ -1696,7 +1749,7 @@ Figure: Seekers per half point of the score.
 
 #### [day4#density-worked] The density test puts a number on the step in the histogram
 
-*Lab 4.2, worked*
+*The density test, worked*
 
 | Half points from | Seekers |
 | --- | --- |
@@ -1706,43 +1759,44 @@ Figure: Seekers per half point of the score.
 
 1. rddensity estimates the density at 60 from each side: 0.0098 below, 0.0172 above.
 2. As counts: 0.0098 × 60,000 = 588 a score point, about 294 a half point, like the bins below.
-3. Above, it is 0.0172 / 0.0098 = 1.76 times as high.
-4. If nobody sorted, the two would meet; the test gives p = 2 × 10⁻⁹.
-5. The stretch counts about 532 extra seekers just above 60.
+3. Above, it is 0.0172 / 0.0098 = 1.76 times as high. If nobody sorted, the two would meet: p = 2 × 10⁻⁹.
+4. The stretch of the lab counts about 532 extra seekers just above 60.
 
 > **What the test cannot say:** why the scores moved.
 
-#### [day4#covariate-jumps] Seekers just above the line have been unemployed two months longer
+#### [day4#covariate-jumps] Are the seekers on the two sides alike?
 
-*Lab 4.2, task 3*
+*The second check*
 
-| Covariate | Jump at 60 | Robust p-value |
+| Covariate | Jump at 60 | p-value |
 | --- | --- | --- |
 | Age (years) | 0.09 | 0.73 |
 | Women (share) | -0.03 | 0.11 |
-| Months unemployed | 2.20 | below 0.001 |
 | Prior wage (SAR thousand) | 0.23 | 0.25 |
+| Months unemployed | 2.20 | below 0.001 |
 
 Just below the line 58% had 12 or more months of unemployment; just above, 80%. Caseworkers lifted long-unemployed seekers over the line.
 
-#### [day4#placebo-lines] No jump where no rule applies
+#### [day4#placebo-lines] Placebo lines at 50 and at 70
 
-*Lab 4.2, task 4*
+*The third check*
 
-- **-1.5** points at a placebo line of 50 (p = 0.36), seekers below 60 only
-- **6.7** points at a placebo line of 70 (p = 0.13), seekers above 60 only
+- **-1.5** points at 50, seekers below 60 only (p = 0.36)
+- **6.7** points at 70, seekers above 60 only (p = 0.13: few seekers score that high)
 
 Each placebo uses only one side of the real line, so the real jump cannot leak in through the bandwidth.
 
-#### [day4#donut] Leaving out seekers near the line removes the downward pull and widens the interval
+#### [day4#donut] What if we leave out the seekers nearest the line?
 
-*Lab 4.2, task 5*
+*After a failed check*
 
-| Sample | Sharp estimate | Robust 95% interval |
+| Sample | Sharp estimate | 95% interval |
 | --- | --- | --- |
 | All seekers | 5.3 | 0.9 to 8.9 |
 | Donut: without seekers within 1.5 points of 60 | 7.1 | -2.5 to 16.4 |
 | Truth for the offer at the line | 6.2 |  |
+
+The lifted seekers are gone, and their downward pull with them; the price is a far wider interval.
 
 > **Verdict.** The offer helps, by an amount the data cannot pin down; ask the programme team how scores near 60 were set.
 
@@ -1786,17 +1840,21 @@ Course map: Day 4 of 4, session 3 of 4
 
 #### [day4#how-wrong] Every estimate from selection on observables ends with: how wrong could it be?
 
-*Sensitivity*
-
-- No test in the data can rule out an unmeasured confounder
-- A sensitivity analysis asks how strong one would have to be to overturn the finding
-- Benchmarks make that strength concrete: "as strong as months unemployed"
+*A missing column*
 
 - **The supplied estimate.** An earlier analyst matched 3,315 pairs of the 2025 intake without an education column: the education records sat with another agency and no data-sharing agreement existed.
 
-#### [day4#rosenbaum] The matched estimate survives hidden bias up to a gamma of 1.3
+- No test in the data can rule out an unmeasured confounder
+- A sensitivity analysis asks how strong one would have to be to overturn the finding
+- A benchmark makes that strength concrete: "as strong as months unemployed"
 
-*Lab 4.3, task 2*
+#### [day4#rosenbaum] How much hidden bias can the matched estimate survive?
+
+*8.3 points from 3,315 matched pairs*
+
+- Discordant pairs are those where only one of the two found work: 916 favour the trained seeker, 641 the control
+- Gamma: how many times one seeker of a pair may have the other's odds of training, for a hidden reason
+- The Rosenbaum bound is the largest p-value possible at that gamma
 
 | Gamma | Largest p-value |
 | --- | --- |
@@ -1805,13 +1863,9 @@ Course map: Day 4 of 4, session 3 of 4
 | 1.3 | 0.035 |
 | 1.32 | 0.065 |
 
-- Estimate: 8.3 points from 3,315 pairs
-- 916 discordant pairs favour the trained seeker, 641 the control
-- Gamma: how many times one seeker of a pair may have the other's odds of training
+#### [day4#rosenbaum-worked] Where does the bound at a gamma of 1.32 come from?
 
-#### [day4#rosenbaum-worked] At a gamma of 1.32, hidden bias could give the trained 886 of 1,557 wins
-
-*Lab 4.3, worked*
+*One gamma, worked*
 
 1. Only discordant pairs count: 916 where only the trained seeker found work, 641 where only the control did.
 2. With no hidden bias, each is a coin toss: expect 1,557 × 0.5 = 778.5, give or take 19.7.
@@ -1820,9 +1874,9 @@ Course map: Day 4 of 4, session 3 of 4
 5. Then expect up to 1,557 × 0.569 = 886, give or take 19.5.
 6. 916 is only 1.5 standard deviations above, and the bound on p is 0.065.
 
-#### [day4#robustness-value] A confounder must explain 6.2% of both training and employment to erase the effect
+#### [day4#robustness-value] How strong must a confounder be to erase a regression estimate?
 
-*Lab 4.3, tasks 3 and 4*
+*The regression version: 10.3 points (SE 0.9)*
 
 ```python
 # file: Lab 4.3
@@ -1831,27 +1885,27 @@ rv = (np.sqrt(f**4 + 4 * f**2) - f**2) / 2
 # rv = 0.062
 ```
 
+The robustness value: a confounder must explain 6.2% of the remaining variation in both training and employment (Cinelli and Hazlett 2020).
+
 | Benchmark: months unemployed | Partial R2 |
 | --- | --- |
-| with employment | 2.1% |
-| with training | 13.9% |
+| share of remaining variation in employment | 2.1% |
+| share of remaining variation in training | 13.9% |
 | could move the estimate | 10.3 → 0.9 |
 
-Regression version: 10.3 points (SE 0.9). Robustness value from Cinelli and Hazlett (2020); sensemakr does the formal benchmarking.
+#### [day4#education-arrives] Education arrives. Was the worry justified?
 
-#### [day4#education-arrives] When education arrived, it was far too weak to matter
-
-*Lab 4.3 stretch*
+*The agreement is signed*
 
 - **1.2%** education's partial R2 with employment
-- **0.1%** with training (the RV is 6.2%)
+- **0.1%** with training (the robustness value is 6.2%)
 - **10.3 → 10.0** estimate without and with education
 
-The truth for trained seekers of the 2025 intake is 11.0 points. The worry was right in direction and wrong in size, which is what the sensitivity analysis lets you say before the data arrive.
+The truth for trained seekers of the 2025 intake is 11.0 points. Education is a confounder, but far too weak to matter; the sensitivity analysis lets you say what it would take before the data arrive.
 
 #### [day4#sensitivity-paragraph] The sensitivity paragraph says what it would take, in plain words
 
-*Lab 4.3, task 5*
+*For the report*
 
 - "The analyst's matched estimate is 8.3 percentage points. It would stop being statistically significant if an unmeasured trait could give one seeker of a pair 1.32 times the other's odds of being trained. In the regression version, a confounder would have to explain 6% of the remaining variation in both training and employment to bring the effect to zero; a hidden confounder as strong as months unemployed could move it by at most 9.3 points."
 
@@ -1863,7 +1917,7 @@ The truth for trained seekers of the 2025 intake is 11.0 points. The worry was r
 | --- | --- | --- |
 | Matched pairs | Rosenbaum bounds (gamma) | course functions; rbounds and sensitivitymw for R |
 | Regression | Robustness value, partial R2 bounds | sensemakr for R; the course's U.robustness_value |
-| Risk ratio | E-value | VanderWeele and Ding (2017) |
+| Risk ratio | E-value: the same question as a risk ratio | VanderWeele and Ding (2017) |
 | Difference-in-differences | How large a trend departure would erase it | course capstone brief C1 |
 
 #### [day4#check-sensitivity] What does a gamma of 1.3 tell the director?
@@ -1906,7 +1960,7 @@ Course map: Day 4 of 4, session 4 of 4
 
 #### [day4#design-menu] The design follows the question, the data and the access rules
 
-*Choosing a design*
+*The week on one page*
 
 | If the treatment was assigned by | Consider | Key assumption |
 | --- | --- | --- |
@@ -1915,9 +1969,9 @@ Course map: Day 4 of 4, session 4 of 4
 | One unit changing alone | Synthetic control | A donor mix tracks the past; no donor shock |
 | A score and a line | Regression discontinuity, sharp or fuzzy | No sorting at the line |
 
-#### [day4#stipend-question] The stipend: women in three regions from July 2025, and only aggregates allowed
+#### [day4#stipend-question] The stipend: women in three regions from July 2025. What may we use?
 
-*Lab 4.4, task 1*
+*A new question from the director*
 
 | Source | Access |
 | --- | --- |
@@ -1938,25 +1992,25 @@ Course map: Day 4 of 4, session 4 of 4
 4. At least two alternatives, each rejected or kept as a check
 
 5. Key assumption, in one sentence
-6. Falsification tests, with their results
+6. Falsification tests, which should find nothing, with their results
 7. Data rules that apply
 8. Whom the estimate speaks for
 
-#### [day4#alternatives] Defend the choice against the alternatives the data rule out
+#### [day4#alternatives] Five candidate strategies for the stipend
 
-*Lab 4.4, task 2*
+*Fields 3 and 4 of the memo*
 
-| Alternative | Verdict |
+| Strategy | Verdict |
 | --- | --- |
 | Difference-in-differences, women in three regions against women in ten | chosen: one start date, 30 months before, aggregates suffice |
 | Matching or weighting on individuals | rejected: needs person-level data the limits refuse |
 | Regression discontinuity | rejected: no score, no line |
 | Synthetic control per region | kept as a check |
-| Triple difference with men | kept as a check |
+| Triple difference: subtract the same change among men | kept as a check |
 
 #### [day4#alternatives-worked] Test every alternative against the inventory with the same three questions
 
-*Lab 4.4, worked*
+*The verdicts, worked*
 
 1. Ask: what does it need, what is granted, and what would change the verdict?
 2. Matching needs person-level records, refused until an agreement is signed. Even then, take-up is not the question: every registered woman was eligible.
@@ -1965,18 +2019,20 @@ Course map: Day 4 of 4, session 4 of 4
 5. Triple difference: men in the same regions, if the stipend missed them. Kept as a check.
 6. The 2024 household survey ends before the stipend: it cannot measure the outcome.
 
-#### [day4#falsification] A false start finds nothing, which is what a credible design must do
+#### [day4#falsification] Two tests that should find nothing
 
-*Lab 4.4, task 3*
+*Field 6 of the memo*
 
 - **-0.02** points: placebo start in July 2024, pre-stipend months only (SE 0.12)
 - **-0.19** points: men in the same regions, real start (SE 0.06)
 
-The placebo date supports parallel trends before the stipend. Men, who received nothing, show -0.19 with an interval that excludes zero, yet the generator planted no shock: with three stipend regions, an error of 0.06 is too small.
+The placebo date supports parallel trends before the stipend.
+
+Men received nothing, yet the interval excludes zero. The generator planted no shock: with three stipend regions, an error of 0.06 is too small.
 
 #### [day4#capstone-briefs] Choose your capstone brief today
 
-*Lab 4.4, task 5*
+*The capstone*
 
 - **C1 · Subsidy and women's placement.** Staggered estimator and a synthetic control; effects by sex and cohort.
 - **C2 · Caseworker follow-up calls.** Matching, weighting, sensitivity; one column is a trap.

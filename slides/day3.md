@@ -1,7 +1,7 @@
 ---
 course: "Causal Inference from Observational Data"
 code: "DS-303"
-version: "2027.3.1"
+version: "2027.4.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -55,34 +55,34 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 Course map: Day 3 of 4, session 1 of 4
 
-#### [day3#compare-changes] Compare changes, not levels, and a fixed difference between regions drops out
+#### [day3#compare-changes] The first adopters place 5.11 points more from 2021. Is that the subsidy?
 
-*Difference-in-differences*
+*The first adopters of the subsidy*
 
 | Mean placement, % | 2018 to 2020 | 2021 to 2026 | Change |
 | --- | --- | --- | --- |
 | First adopters (R01, R02) | 34.32 | 42.90 | 8.58 |
-| Never treated (R11, R12, R13) | 33.42 | 37.79 | 4.37 |
+| Never treated (R11, R12, R13) | 33.42 | 37.78 | 4.36 |
 | Difference | 0.90 | 5.11 | 4.21 |
 
-- The first adopters placed more already before 2021
 - Both groups rose after 2020: the national recovery
+- The first adopters placed more already before 2021
 - The difference of the changes is the estimate: 4.21 percentage points
 
-> **In plain words.** Subtract each group's before from its after, then subtract the two changes. Fixed gaps and shared shocks cancel.
+> This is difference-in-differences: subtract each group's before from its after, then subtract the two changes. Fixed gaps and shared shocks cancel.
 
 #### [day3#parallel-trends] Parallel trends: without the subsidy, both groups would have changed alike
 
 *The assumption*
 
 - **What it allows.** Any fixed difference in levels between regions; any shock that hits all regions alike, such as the 2020 dip.
-- **What breaks it.** A region chosen because its placement was falling; a local boom; employers who wait for an announced subsidy.
+- **What breaks it.** A region chosen because its placement was falling; a boom or a rule change in one group only.
 
 It is about the years after adoption, which nobody observes untreated. The years before give evidence, never proof.
 
-#### [day3#did-regression] The regression gives the same 4.21, and its standard error needs care
+#### [day3#did-regression] The comparison can be written as one regression
 
-*Lab 3.1, task 4*
+*The same estimate in code*
 
 ```python
 # file: Lab 3.1
@@ -91,13 +91,15 @@ fit = smf.ols("placement_rate ~ treated:post + C(region) + C(year)", d) \
 fit.params["treated:post"]   # 4.21, clustered standard error 0.12
 ```
 
-This is a two-way fixed-effects regression: one term per region, one per year. The term treated:post is 1 for a first adopter from 2021 on.
+Two-way fixed effects: one term per region, one per year. The term treated:post is 1 for a first adopter from 2021 on.
 
-> **What goes wrong.** Five regions are five clusters. The usual clustered standard error is unreliable with so few; report it with that caveat, or use a wild cluster bootstrap or randomisation inference.
+A clustered standard error allows for the years of one region moving together.
 
-#### [day3#pre-trends-first] The gap was flat before 2021 and grew every year after
+> **What goes wrong.** Five regions are five clusters, too few for the usual formula. Report the error with that caveat, or use a wild cluster bootstrap or randomisation inference.
 
-*Lab 3.1, task 5*
+#### [day3#pre-trends-first] How did the gap between the two groups move, year by year?
+
+*First adopters minus never treated, points*
 
 | Item | Value |
 | --- | --- |
@@ -108,11 +110,11 @@ This is a two-way fixed-effects regression: one term per region, one per year. T
 | 2023 | 4.68 |
 | 2026 | 7.38 |
 
-Gap in placement, first adopters minus never treated, points. Slope before adoption: -0.14 a year. The estimate (4.21) against the truth for these regions (4.10).
+Slope before adoption: -0.14 a year. The estimate (4.21) is close to the truth for these regions (4.10).
 
-#### [day3#did-by-year-worked] The 4.21 averages six yearly gaps, each above the gap before 2021
+#### [day3#did-by-year-worked] One estimate, rebuilt from six yearly gaps
 
-*Lab 3.1, worked*
+*The 4.21, worked*
 
 | Year | Gap | Gap minus 0.90 |
 | --- | --- | --- |
@@ -126,10 +128,9 @@ Gap in placement, first adopters minus never treated, points. Slope before adopt
 
 1. Before 2021 the gap was 0.83, 1.32 and 0.55: a mean of 2.70 / 3 = 0.90.
 2. Subtract 0.90 from each later gap: that removes the fixed difference between the groups.
-3. The six results run from 1.67 in 2021 to 6.48 in 2026.
-4. Their mean is 25.28 / 6 = 4.21, the estimate of the last two slides.
+3. The mean of the six results is 25.28 / 6 = 4.21, the estimate.
 
-> **In plain words.** One estimate hides an effect that grew almost fourfold; a director needs the path too.
+> **In plain words.** One estimate hides an effect that grew almost fourfold, from 1.67 to 6.48; a director needs the path too.
 
 #### [day3#did-by-sex] Report the effect for women and men, not only the total
 
@@ -139,7 +140,7 @@ Gap in placement, first adopters minus never treated, points. Slope before adopt
 - **5.58** women, points
 - **3.10** men, points
 
-Lab 3.1 stretch, first adopters against the never treated. A subsidy that helps women more is a finding the programme team needs, and an average hides it.
+First adopters against the never treated. A subsidy that helps women more is a finding the programme team needs, and an average hides it.
 
 #### [day3#check-did] What does difference-in-differences remove?
 
@@ -179,9 +180,11 @@ Estimate the wage subsidy's effect for the two regions that adopted first agains
 
 Course map: Day 3 of 4, session 2 of 4
 
-#### [day3#group-time] One effect for each cohort and each year, each against the never-treated
+#### [day3#group-time] One effect for each adoption year and each calendar year, against the never-treated regions
 
 *Building blocks*
+
+A cohort is the regions that adopted in the same year. Each cell is a group-time effect, in points.
 
 | Cohort | 2020 | 2021 | 2022 | 2023 | 2024 | 2026 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -190,21 +193,21 @@ Course map: Day 3 of 4, session 2 of 4
 | 2023 | -0.09 | 0.09 | -0.07 | 1.48 | 2.49 | 4.68 |
 | 2024 | 0.06 | 0.45 | 0.04 | -1.76 | 2.84 | 4.58 |
 
-Before adoption each cell compares a year with the one before it (a lead); after, with the year before adoption. Callaway and Sant'Anna (2021) build their estimator from these cells.
+Before adoption, a cell compares a year with the one before it: a lead. It should be near zero.
 
-A cohort is the regions that adopted in the same year. A cell after adoption is a lag.
+After adoption, it compares a year with the year before adoption: a lag.
 
-#### [day3#event-study-plot] The event study: flat before adoption, except the year just before
+#### [day3#event-study-plot] An event study averages the group-time effects by years since adoption
 
-*Lab 3.2, task 2*
+*The whole rollout in one picture*
 
-Figure: Group-time effects averaged by event time, intervals from resampling regions within cohorts; crosses mark the truth.
+Figure: Intervals from resampling regions within cohorts. Event time 0 is the adoption year, -1 the year before.
 
-Event time counts years from adoption: 0 is the adoption year, -1 the year before.
+Before adoption: near zero, except -0.54 in the last year. After: from 1.9 up to 6.8.
 
-#### [day3#event-time-by-cohort] Each point of the event study averages the cohorts, weighted by their regions
+#### [day3#event-time-by-cohort] Each point averages the cohorts, weighted by their regions
 
-*Lab 3.2, worked*
+*Two points of the plot, worked*
 
 | Cohort | Regions | Year before adoption | Adoption year |
 | --- | --- | --- | --- |
@@ -219,12 +222,14 @@ Event time counts years from adoption: 0 is the adoption year, -1 the year befor
 3. Event time 0: 19.29 / 10 = 1.93; the 2024 cell starts from its dip year.
 4. Event time 5 is the 2021 cohort alone: two regions.
 
-#### [day3#anticipation] Employers waited for the announced subsidy: the 2024 cohort dipped in 2023
+#### [day3#anticipation] Why did placement dip in the 2024 regions a year before the subsidy?
 
-*Lab 3.2, tasks 3 and 4*
+*One lead out of line*
 
-- The 2024 regions' lead in 2023: **-1.76 points**; every other lead within 0.8 of zero
-- The subsidy was announced a year ahead; hiring waited
+Their lead in 2023 is **-1.76 points**; every other lead is within 0.8 of zero.
+
+- The subsidy was announced a year ahead, and employers waited to hire
+- This is anticipation: people react to an expected policy before it starts
 - A dip in the base year inflates every later difference
 - Fix: allow one year of anticipation, so each cohort's base is two years before adoption
 
@@ -234,26 +239,24 @@ Event time counts years from adoption: 0 is the adoption year, -1 the year befor
 | One year | 3.26 |
 | Truth | 3.45 |
 
-> **In plain words.** Anticipation means people react to an expected policy before it starts.
-
-#### [day3#leads-limits] Flat leads support parallel trends; they never prove them
+#### [day3#leads-limits] What do flat leads show, and what can they not show?
 
 *Reading leads*
 
 - **They show.** Before adoption, adopters and never-treated regions moved together, within the precision 13 regions allow.
 - **They cannot show.** That the trends stayed parallel after adoption; and wide intervals can hide a drift that matters.
 
-Methods exist that bound how far post-period trends may depart from the pre-period ones; the synthesis by Roth and colleagues (2023) is the place to start.
+Some methods bound how far the trends may depart after adoption; Roth and colleagues (2023) is the place to start.
 
-#### [day3#twfe-leads-trap] Lead and lag dummies in a fixed-effects regression can mislead under staggered adoption
+#### [day3#twfe-leads-trap] Leads and lags read from one regression can mislead
 
 *A common shortcut*
 
+The shortcut: two-way fixed effects with one indicator for each year since adoption. Here adoption is staggered: regions start in different years, 2021 to 2024.
+
 - Each coefficient mixes effects of other cohorts and other event times
 - With effects that grow, the leads can look non-zero, or flat, for the wrong reason
-- Build the event study from group-time effects (as in the lab) or an interacted regression (Sun and Abraham 2021)
-
-> **Term.** Staggered adoption: regions start the treatment in different years, here from 2021 to 2024.
+- Build the event study from group-time effects, as in the lab, or from an interacted regression (Sun and Abraham 2021)
 
 #### [day3#check-leads] What should you do about this lead?
 
@@ -305,23 +308,23 @@ Course map: Day 3 of 4, session 3 of 4
 | 2024 | R09, R10 | 3 |
 | never | R11, R12, R13 | 0 |
 
-The effect grows by about one point a year after adoption. That growth is what misleads the usual regression.
+After adoption, the effect grows by about one point a year.
 
-#### [day3#twfe-vs-staggered] Two-way fixed effects misses by a point; the group-time estimator by 0.2
+#### [day3#twfe-vs-staggered] Where does the usual regression land?
 
-*Lab 3.3, tasks 1 to 3*
+*The overall effect of the subsidy, in points*
 
-- **2.49** two-way fixed effects, points
-- **3.26** group-time, one year of anticipation
 - **3.45** truth
+- **3.26** group-time effects, one year of anticipation
+- **2.49** two-way fixed effects
 
-Interval: resample regions within each adoption cohort, so every draw keeps all three never-treated regions: 3.07 to 3.41. Not-yet-treated comparison (stretch): 3.23.
+Interval of the 3.26: resample regions within each cohort, so every draw keeps all three never-treated regions: 3.07 to 3.41.
 
 With two or three regions per cohort, that interval is too narrow: the truth sits just outside it.
 
-#### [day3#overall-from-cohorts] The overall 3.26 weights each cohort by its regions and its years since adoption
+#### [day3#overall-from-cohorts] The overall effect weights each cohort by its regions and its years since adoption
 
-*Lab 3.3, worked*
+*The 3.26, worked*
 
 | Cohort | Regions | Years | Cells | Effect |
 | --- | --- | --- | --- | --- |
@@ -332,22 +335,22 @@ With two or three regions per cohort, that interval is too narrow: the truth sit
 
 1. Each region-year after adoption is one cell: 12 + 15 + 12 + 6 = 45.
 2. Overall: (12 × 3.79 + 15 × 3.57 + 12 × 2.98 + 6 × 1.97) / 45 = 3.26.
-3. The 2021 cohort's six years, with their larger late effects, fill 12 cells; the 2024 cohort fills 6.
-4. So a new region's first year brings about 1.9 points (Lab 3.2), not 3.26.
+3. The 2021 cohort's larger late effects fill 12 cells; the 2024 cohort fills 6.
+4. So a new region's first year brings about 1.4 points, not 3.26 (both allow a year of anticipation).
 
-#### [day3#forbidden-comparisons] Using early adopters as controls erases the late adopters' effect
+#### [day3#forbidden-comparisons] The 2023 cohort, compared with two sets of regions
 
-*Lab 3.3, task 4*
+*One cohort, two controls*
 
 | 2023 cohort compared with | Estimate |
 | --- | --- |
-| Never-treated regions | 2.98 |
-| 2021 cohort, already treated | 0.00 |
 | Truth for the 2023 cohort | 3.08 |
+| Never-treated regions | 2.98 |
+| 2021 cohort | 0.00 |
 
 Over the years compared, the 2021 cohort's own effect kept growing by about a point a year. As a control, that growth is subtracted from the 2023 cohort.
 
-> **Term.** A forbidden comparison uses an already-treated region as the control. The estimators on the next slide avoid it.
+> A forbidden comparison uses an already-treated region as the control. Two-way fixed effects averages some of them in.
 
 #### [day3#staggered-tools] Several estimators avoid the forbidden comparisons
 
@@ -361,7 +364,7 @@ Recommended estimators change as the literature settles: check the current guida
 
 #### [day3#explain-gap] Three sentences that explain the gap
 
-*Lab 3.3, task 5*
+*For the director*
 
 - "The usual regression gives 2.5 points because part of it compares regions that adopted later with regions that had adopted earlier, whose placement was still rising as their effect grew. The group-time estimator compares each cohort only with regions that never had the subsidy and gives 3.3 points. Both still assume that, without the subsidy, adopting regions would have moved in parallel with the never-treated ones."
 
@@ -403,46 +406,48 @@ Estimate the wage subsidy rollout with two-way fixed effects and with a group-ti
 
 Course map: Day 3 of 4, session 4 of 4
 
-#### [day3#one-treated-region] With one treated region, build its comparison from a mix of the others
+#### [day3#one-treated-region] Region R11 started alone. What can it be compared with?
 
-*Synthetic control*
+*The graduate apprenticeship*
 
 1. **1 · Donors** the 12 regions without the apprenticeship
 2. **2 · Weights** non-negative, adding to 1, fitted on 20 quarters before 2023
 3. **3 · Gap** R11 minus its synthetic after 2023
-4. **4 · Placebos** the same for every donor
+4. **4 · Placebos** pretend each donor started too, and repeat
 
 The donor pool is the untreated regions the mix may use. It must exclude regions with a similar programme or a shock of their own.
 
-> **Takeaway.** No extrapolation: the synthetic region is inside the range of real ones (Abadie, Diamond and Hainmueller 2010).
+> The weighted mix is R11's synthetic control. It stays inside the range of real regions (Abadie, Diamond and Hainmueller 2010).
 
-#### [day3#synthetic-fit] Synthetic R11 tracks the real region within 0.26 points for five years
+#### [day3#synthetic-fit] Does synthetic R11 follow the real region before 2023?
 
-*Lab 3.4, tasks 1 and 2*
+*The real region and its mix*
 
-Figure: Weights: R07 0.29, R12 0.26, R13 0.19, R10 0.10, others below 0.08. Mean gap after 2023: 2.89 points.
+Figure: Left: region R11's graduate employment and its synthetic control overlap closely until 2023 and then separate, while the plain average of the donors runs about 3 points lower throughout the pre-period. Right: the gap is near zero before 2023 and rises to about 3 points within four quarters.
 
-Pre-period fit is how closely the synthetic tracks the real region before 2023. A close fit makes the later gap believable.
+Pre-period fit: the synthetic stays within about 0.26 points of R11 for five years. A close fit makes the later gap believable.
 
-#### [day3#placebos] Region R11's post-to-pre error ratio is four times the next region's
+Mean gap after 2023: 2.89 points. Weights: R07 0.29, R12 0.26, R13 0.19, R10 0.10, others below 0.08.
 
-*Lab 3.4, tasks 3 and 4*
+#### [day3#placebos] Is a gap like R11's unusual?
+
+*The same method on every region*
+
+Each donor is treated as if it had started in 2023 too: an **in-space placebo**. Error ratio: the misfit after 2023 divided by the misfit before. Shown: the three largest donor ratios, the smallest, and R11's.
 
 | Item | Value |
 | --- | --- |
-| R11 | 11.65 |
 | R10 | 2.58 |
 | R03 | 2.07 |
 | R01 | 1.99 |
-| R13 (lowest) | 0.73 |
+| R13 | 0.73 |
+| R11 | 11.65 |
 
-Rank 1 of 13: p = 1/13 = 0.077, the smallest this design can give.
+> **Recap.** A p-value is how often a result this extreme would arise with no effect. Rank 1 of 13: p = 1/13 = 0.077.
 
-> **In plain words.** A placebo pretends a donor region got the programme and runs the same method on it. The ratio divides the misfit after 2023 by the misfit before.
+#### [day3#rank-test-worked] The placebo p-value is a count of regions
 
-#### [day3#rank-test-worked] The placebo p-value is a count of regions, so the design sets its floor
-
-*Lab 3.4, worked*
+*The rank test, worked*
 
 1. Before 2023, synthetic R11 misses the real region by 0.26 points.
 2. After 2023 the ratio is 11.65, so the misfit is about 11.65 × 0.26 = 3.0 points.
@@ -453,17 +458,19 @@ Rank 1 of 13: p = 1/13 = 0.077, the smallest this design can give.
 
 > **With 13 regions, 0.077 is the strongest result the design allows.**
 
-#### [day3#scm-truth] The gap is 2.89 points; the truth is 2.72, and a false start shows nothing
+#### [day3#scm-truth] How far is the gap from the truth, and what does a false start show?
 
-*Lab 3.4, task 5 and stretch*
+*Two more checks*
 
 - **2.89** mean gap after 2023, points
 - **2.72** true mean effect
 - **+0.16** gap in 2021 and 2022 with a false start in 2021
 
-The in-time placebo fits on 2018 to 2020 only and pretends the programme began in 2021. A large gap there would mean the method finds effects where none exist.
+The false start, or in-time placebo, fits on 2018 to 2020 only and pretends the programme began in 2021.
 
-#### [day3#scm-when] Synthetic control needs a long, well-fitted past and an untouched donor pool
+A large gap there would mean the method finds effects where none exist.
+
+#### [day3#scm-when] What must be true before you choose synthetic control?
 
 *When to use it*
 
@@ -471,7 +478,7 @@ The in-time placebo fits on 2018 to 2020 only and pretends the programme began i
 - Donors free of the programme and of large shocks of their own
 - A treated unit inside the range of the donors, not an outlier
 
-- **What goes wrong.** A treated region with the highest graduate employment of all cannot be matched by any mix: the pre-fit fails and the gap means nothing.
+- **What goes wrong.** A treated region with the highest graduate employment of all cannot be matched by any mix: the pre-period fit fails and the gap means nothing.
 
 #### [day3#check-scm] What does the placebo rank tell you?
 
@@ -511,4 +518,4 @@ Build a synthetic control for region R11, the only region with the graduate appr
 
 *Next*
 
-Tomorrow the need score line of 60, the checks a discontinuity must pass, how strong a hidden confounder must be, and the design memo that starts your capstone.
+Tomorrow the need score line of 60, the checks it must pass, how strong a hidden confounder must be, and the design memo that starts your capstone.
