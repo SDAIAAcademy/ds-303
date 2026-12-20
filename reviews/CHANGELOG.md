@@ -1,5 +1,12 @@
 # Changes
 
+## 2027.5.0 (2026-12-20)
+
+The course now promises only what it holds. Text only: no lab code, data, outcome, checkpoint key or practice question changed.
+
+- Assessment: the supervised entry and exit checks are no longer promised, because the course holds no items for them. Their 20% is shared between the other two parts: the capstone counts for 75% and the panel defence for 25%. Passing is 70% overall and at least 60% on the capstone rubric. Changed in the README, the labs' README, the tutor instruction and the notes of Day 4, which no longer schedule an exit check.
+- Pre-work: the notebook and its entry quiz of six questions stay. The quiz is a self-check, without marks, and the notes of Day 1 no longer ask for the scores.
+
 ## 2027.4.1 (2026-12-20)
 
 Source: a check of every figure and statement against full-mode runs of the labs and the documentation of the tools.

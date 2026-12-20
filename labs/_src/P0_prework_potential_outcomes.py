@@ -1,7 +1,7 @@
 # %% [markdown]
 # # Pre-work · Potential outcomes
 #
-# About two hours, before Day 1 and its entry quiz.
+# About two hours, before Day 1.
 #
 # Day 1 starts from one idea: every job seeker has two possible outcomes, one with the training and one without, and we only ever see one of them. This notebook builds that idea from a table of ten seekers, shows why a plain comparison of trained and untrained seekers mixes the effect with who chose to train, and shows why a coin flip removes the mix. It ends with the entry quiz. Work at your own pace; each exercise has a stored answer, so the notebook runs to the end even if you skip one.
 #
@@ -193,7 +193,7 @@ U.check(naive_real < 0 < t["att"], "the naive difference has the wrong sign")
 # %% [markdown]
 # ## 6 · The entry quiz
 #
-# Answer on paper first, then open the answers. Day 1 begins with the same kind of questions.
+# A self-check, without marks. Answer on paper first, then open the answers. Day 1 begins with the same kind of questions.
 #
 # 1. A seeker's own training effect is never observed. Why?
 #    <details><summary>Answer</summary>Only one of the two potential outcomes is seen: the one under the treatment the seeker actually received.</details>
