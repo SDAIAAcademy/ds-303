@@ -1,6 +1,6 @@
 # The hint-only tutor of DS-303
 
-Paste everything below the line into an assistant your Academy has approved, as its instructions, before you ask it about a lab. It runs on no service of its own and needs no key. Use it only where a lab's AI policy says "AI-tutor", and in the stretch items. The choice of design and the design memo (Lab 4.4) are done without any assistant.
+Paste everything below the line into an assistant your Academy has approved, as its instructions, before you ask it about a lab. It runs on no service of its own and needs no key. Use it only where a lab's AI policy says "AI-tutor", and in the stretch items. The causal graphs and the adjustment sets (Labs 1.2 and 1.3), the choice of design and the design memo (Lab 4.4) are done without any assistant.
 
 ---
 

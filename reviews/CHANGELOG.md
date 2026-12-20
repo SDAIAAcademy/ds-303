@@ -6,6 +6,7 @@ The course now promises only what it holds. Text only: no lab code, data, outcom
 
 - Assessment: the supervised entry and exit checks are no longer promised, because the course holds no items for them. Their 20% is shared between the other two parts: the capstone counts for 75% and the panel defence for 25%. Passing is 70% overall and at least 60% on the capstone rubric. Changed in the README, the labs' README, the tutor instruction and the notes of Day 4, which no longer schedule an exit check.
 - Pre-work: the notebook and its entry quiz of six questions stay. The quiz is a self-check, without marks, and the notes of Day 1 no longer ask for the scores.
+- AI policy: the README, the labs' README and the tutor instruction now name the same labs as done without an assistant: the causal graphs and the adjustment sets (Labs 1.2 and 1.3), and the choice of design and the design memo (Lab 4.4), as the notebooks say.
 
 ## 2027.4.1 (2026-12-20)
 

@@ -50,7 +50,7 @@ Exercises are marked **✏️ Exercise** and raise `NotImplementedError` until y
 
 **Every lab starts from a supplied reference state.** No lab needs the output of another. When an exercise is not done yet, the next cells use the stored result in `data/reference/` and say so (↪), so the notebook still runs to the end. Outputs go to `artifacts/<lab>/`, which is not committed; delete `artifacts/` before running the course's `academy check`.
 
-**AI policy.** Each lab states its own. In brief: no assistant in the choice of design and the design memo (Lab 4.4); a hint-only tutor elsewhere ([`tutor_instruction.md`](tutor_instruction.md) is its instruction, to paste into an approved assistant); any assistant in the capstone, which is defended live.
+**AI policy.** Each lab states its own. In brief: no assistant in the causal graphs and the adjustment sets (Labs 1.2 and 1.3), or in the choice of design and the design memo (Lab 4.4); a hint-only tutor elsewhere ([`tutor_instruction.md`](tutor_instruction.md) is its instruction, to paste into an approved assistant); any assistant in the capstone, which is defended live.
 
 ## The case study: a public employment agency
 
