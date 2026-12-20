@@ -21,7 +21,7 @@ Python 3.12. The main packages: pandas, statsmodels, scipy, networkx (causal gra
 
 ## Before and after the course
 
-- **Pre-work (two hours).** [`P0_prework_potential_outcomes.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/P0_prework_potential_outcomes.ipynb): potential outcomes, the three averages of an effect, the identity naive difference = ATT + selection bias, and why a coin flip removes the bias. It ends with the entry quiz. Its first cell also checks your setup.
+- **Pre-work (two hours).** [`P0_prework_potential_outcomes.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-303/blob/main/labs/P0_prework_potential_outcomes.ipynb): potential outcomes, the three averages of an effect, the identity naive difference = ATT + selection bias, and why a coin flip removes the bias. It ends with the entry quiz, a self-check without marks. Its first cell also checks your setup.
 - **Follow-up (tracked).** Within the period your trainer sets, write the design memo of Lab 4.4 for a causal question from your own work: [`followup/README.md`](followup/README.md).
 
 ## The notebooks
@@ -50,7 +50,7 @@ Exercises are marked **✏️ Exercise** and raise `NotImplementedError` until y
 
 **Every lab starts from a supplied reference state.** No lab needs the output of another. When an exercise is not done yet, the next cells use the stored result in `data/reference/` and say so (↪), so the notebook still runs to the end. Outputs go to `artifacts/<lab>/`, which is not committed; delete `artifacts/` before running the course's `academy check`.
 
-**AI policy.** Each lab states its own. In brief: no assistant in the supervised checks, the choice of design and the design memo (Lab 4.4); a hint-only tutor elsewhere ([`tutor_instruction.md`](tutor_instruction.md) is its instruction, to paste into an approved assistant); any assistant in the capstone, which is defended live.
+**AI policy.** Each lab states its own. In brief: no assistant in the causal graphs and the adjustment sets (Labs 1.2 and 1.3), or in the choice of design and the design memo (Lab 4.4); a hint-only tutor elsewhere ([`tutor_instruction.md`](tutor_instruction.md) is its instruction, to paste into an approved assistant); any assistant in the capstone, which is defended live.
 
 ## The case study: a public employment agency
 
