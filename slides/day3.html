@@ -31,7 +31,7 @@
     <table class="t">
       <tr><th>Mean placement, %</th><th class="num">2018 to 2020</th><th class="num">2021 to 2026</th><th class="num frag" data-frag="a">Change</th></tr>
       <tr><td>First adopters (R01, R02)</td><td class="num">34.32</td><td class="num">42.90</td><td class="num frag" data-frag="a">8.58</td></tr>
-      <tr><td>Never treated (R11, R12, R13)</td><td class="num">33.42</td><td class="num">37.79</td><td class="num frag" data-frag="a">4.37</td></tr>
+      <tr><td>Never treated (R11, R12, R13)</td><td class="num">33.42</td><td class="num">37.78</td><td class="num frag" data-frag="a">4.36</td></tr>
       <tr class="frag" data-frag="b"><td>Difference</td><td class="num">0.90</td><td class="num">5.11</td><td class="num">4.21</td></tr>
     </table>
     <ul class="bullets small">
@@ -41,7 +41,7 @@
     </ul>
   </div>
   <div class="callout note mt frag" data-frag="c">This is <dfn data-term="difference-in-differences">difference-in-differences</dfn>: subtract each group's before from its after, then subtract the two changes. Fixed gaps and shared shocks cancel.</div>
-  <aside class="notes"><p>Four means are on the screen. Ask: what else, apart from the subsidy, is inside those 5.11 points? The agenda named fixed differences, so push for a number: how much of it was there in 2018 to 2020?</p><p>Press 1: the change in each group; even regions without the subsidy rose by 4.4 points. Press 2: the gap before (0.9) goes too, and 4.21 is left. Press 3: the name, and what cancels. What is left is the effect if the two groups would otherwise have risen alike.</p><p>Group means from Lab 3.1's solution run over the years shown.</p></aside>
+  <aside class="notes"><p>Four means are on the screen. Ask: what else, apart from the subsidy, is inside those 5.11 points? The agenda named fixed differences, so push for a number: how much of it was there in 2018 to 2020?</p><p>Press 1: the change in each group; even regions without the subsidy rose by 4.4 points. Press 2: the gap before (0.9) goes too, and 4.21 is left. Press 3: the name, and what cancels. What is left is the effect if the two groups would otherwise have risen alike.</p><p>Group means from Lab 3.1's solution run over the years shown. Each cell is rounded on its own, so last digits need not add up: the unrounded differences are 5.113 and 4.213.</p></aside>
 </section>
 
 <section class="slide" id="parallel-trends" data-lo="LO3">
@@ -302,10 +302,10 @@ fit.params["treated:post"]   # 4.21, clustered standard error 0.12</code></pre>
       <li class="frag" data-frag="a">Each region-year after adoption is one cell: 12 + 15 + 12 + 6 = 45.</li>
       <li class="frag" data-frag="b">Overall: (12 × 3.79 + 15 × 3.57 + 12 × 2.98 + 6 × 1.97) / 45 = 3.26.</li>
       <li class="frag" data-frag="b">The 2021 cohort's larger late effects fill 12 cells; the 2024 cohort fills 6.</li>
-      <li class="frag" data-frag="c">So a new region's first year brings about 1.9 points, not 3.26.</li>
+      <li class="frag" data-frag="c">So a new region's first year brings about 1.4 points, not 3.26 (both allow a year of anticipation).</li>
     </ol>
   </div>
-  <aside class="notes"><p>Press 1 counts the cells; press 2 does the average. Before press 3 ask: the director extends the subsidy to a new region next year; should she expect 3.26 points in the first year? The answer is the adoption-year point of the event study (1.93).</p><p>The cohort effects are printed by the solution run of Lab 3.3, task 2, with the overall 3.26. By hand: 45.48 + 53.55 + 35.76 + 11.82 = 146.61, and 146.61 / 45 = 3.258. Other weightings exist; Callaway and Sant'Anna also report effects by cohort and by event time, and the report should say which summary it gives. For request R2: regions that adopt next year should expect the event study's early years first, not the overall average.</p></aside>
+  <aside class="notes"><p>Press 1 counts the cells; press 2 does the average. Before press 3 ask: the director extends the subsidy to a new region next year; should she expect 3.26 points in the first year? No: with the same year of anticipation the adoption-year effect is 1.39, and the planted truth is 1.54. If someone quotes the 1.93 from the event-study plot: that one starts from the year before adoption, so the 2024 cohort's dip inflates it.</p><p>The cohort effects are printed by the solution run of Lab 3.3, task 2, with the overall 3.26. By hand: 45.48 + 53.55 + 35.76 + 11.82 = 146.61, and 146.61 / 45 = 3.258. Other weightings exist; Callaway and Sant'Anna also report effects by cohort and by event time, and the report should say which summary it gives. For request R2: regions that adopt next year should expect the event study's early years first, not the overall average.</p></aside>
 </section>
 
 <section class="slide" id="forbidden-comparisons" data-lo="LO3" data-label="Two controls">

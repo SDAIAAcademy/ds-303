@@ -352,9 +352,9 @@ ok = abs(logit[best] - logit[ti]) &lt;= 0.2 * logit.std()</code></pre>
     <div class="row"><span>Region R12 dropped</span><div class="bar c-coral" style="--w:44%"></div><span class="val">44.3%</span></div>
     <div class="row"><span>Region R07 dropped</span><div class="bar c-teal" style="--w:36%"></div><span class="val">35.7%</span></div>
   </div>
-  <p class="small mt frag">Women are 37% of the dropped and 50% of the kept.</p>
+  <p class="small mt frag">Women are 37% of the dropped and 50% of the kept. Mean prior wage: 9.3 thousand riyals dropped, 3.1 kept. Mean months unemployed: 6.8 dropped, 14.0 kept.</p>
   <p class="small frag">The trimmed effect describes a poorer, longer-unemployed and more female population than the intake.</p>
-  <aside class="notes"><p>These are the shares the room saw outside the band in session 1, now as people dropped from an answer. Women are 45% of the intake. Ask: what is their share among the seekers kept? Press 1. Then ask for one sentence that says whom the 11.0 points describe; press 2.</p><p>The report must carry that sentence. Programme evaluations shape who receives public support; a trimmed estimate presented as "the effect" hides who was left out.</p></aside>
+  <aside class="notes"><p>These are the shares the room saw outside the band in session 1, now as people dropped from an answer. Women are 45% of the intake. Ask: what is their share among the seekers kept? Press 1, with the wages and months from session 1. Then ask for one sentence that says whom the 11.0 points describe; press 2.</p><p>The report must carry that sentence. Programme evaluations shape who receives public support; a trimmed estimate presented as "the effect" hides who was left out.</p></aside>
 </section>
 
 <section class="slide" id="weights-for-att" data-lo="LO2">
@@ -362,9 +362,9 @@ ok = abs(logit[best] - logit[ti]) &lt;= 0.2 * logit.std()</code></pre>
   <h2>Change the weights and you change the population the answer is about</h2>
   <table class="t small">
     <tr><th>Estimand</th><th>Trained weight</th><th>Untrained weight</th><th class="num">Estimate</th><th class="num">Truth</th></tr>
-    <tr><td>ATE, all seekers</td><td>1 / ps</td><td>1 / (1 - ps)</td><td class="num">15.1</td><td class="num">10.2</td></tr>
-    <tr><td>ATE, trimmed seekers</td><td>1 / ps</td><td>1 / (1 - ps)</td><td class="num">11.0</td><td class="num">11.1</td></tr>
-    <tr><td>ATT</td><td class="frag" data-frag="a">1</td><td class="frag" data-frag="b">ps / (1 - ps)</td><td class="num frag" data-frag="c">12.8</td><td class="num frag" data-frag="c">11.0</td></tr>
+    <tr><td>ATE, all seekers</td><td>1 / score</td><td>1 / (1 - score)</td><td class="num">15.1</td><td class="num">10.2</td></tr>
+    <tr><td>ATE, trimmed seekers</td><td>1 / score</td><td>1 / (1 - score)</td><td class="num">11.0</td><td class="num">11.1</td></tr>
+    <tr><td>ATT</td><td class="frag" data-frag="a">1</td><td class="frag" data-frag="b">score / (1 - score)</td><td class="num frag" data-frag="c">12.8</td><td class="num frag" data-frag="c">11.0</td></tr>
   </table>
   <p class="small mt frag" data-frag="c">The ATT weights never divide by a tiny score for the trained, so the extreme weights disappear.</p>
   <aside class="notes"><p>Ask: if the answer is about the trained, how many times should each trained seeker count? Press 1: once. Press 2: the untrained are reweighted to look like them. Press 3: the result, and why it is calmer.</p><p>The ATT row comes from the stretch of Lab 2.3. It is 1.8 points off: weighting is noisier than matching here. Overlap weights (each seeker weighted by the chance of the other treatment) are a further option in the literature; not taught here.</p></aside>
