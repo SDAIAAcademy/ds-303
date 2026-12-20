@@ -1,7 +1,7 @@
 ---
 course: "Causal Inference from Observational Data"
 code: "DS-303"
-version: "2027.4.0"
+version: "2027.4.1"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -246,7 +246,7 @@ A backdoor path carries association from common causes, not effect.
 
 Nineteen open backdoor paths: the naive comparison is confounded.
 
-The need score blocks 46 paths by itself, as a collider of the covariates that make it up. Adjusting for it alone would open them.
+The need score, made up from the covariates, is a collider on 46 paths and the only block on 39 of them. Adjusting for it alone would open those 39.
 
 #### [day1#paths-by-hand] Two questions sort any path: where does the first arrow point, and do arrowheads meet?
 
@@ -678,7 +678,7 @@ Adding distance to a centre, a pure instrument, pushes the share outside the ban
 
 *Checkpoint*
 
-**Question:** 23,727 untrained seekers have a propensity score below 0.05; only 614 trained seekers do. You want the average effect over the whole intake. What follows?
+**Question:** 23,113 untrained seekers have a propensity score below 0.05; only 614 trained seekers do. You want the average effect over the whole intake. What follows?
 
 - A. For those seekers the effect is extrapolated from a handful of trained seekers or a model
 - B. The estimate is most precise for them because they are so many
@@ -1323,7 +1323,7 @@ The shortcut: two-way fixed effects with one indicator for each year since adopt
 - A. Allow one year of anticipation, so the cohort's base is two years before adoption
 - B. Keep the estimate, since the average of all leads is near zero
 - C. Drop difference-in-differences for the whole rollout
-- D. Count the year before adoption as treated
+- D. Keep the year before adoption as the base and count its dip as effect
 
 #### [day3#lab-3-2] Reading the leads
 
@@ -1885,7 +1885,7 @@ rv = (np.sqrt(f**4 + 4 * f**2) - f**2) / 2
 # rv = 0.062
 ```
 
-The robustness value: a confounder must explain 6.2% of the remaining variation in both training and employment (Cinelli and Hazlett 2020).
+The robustness value: a confounder that explains 6.2% of the remaining variation in both training and employment would erase the estimate (Cinelli and Hazlett 2020).
 
 | Benchmark: months unemployed | Partial R2 |
 | --- | --- |
@@ -1907,7 +1907,7 @@ The truth for trained seekers of the 2025 intake is 11.0 points. Education is a 
 
 *For the report*
 
-- "The analyst's matched estimate is 8.3 percentage points. It would stop being statistically significant if an unmeasured trait could give one seeker of a pair 1.32 times the other's odds of being trained. In the regression version, a confounder would have to explain 6% of the remaining variation in both training and employment to bring the effect to zero; a hidden confounder as strong as months unemployed could move it by at most 9.3 points."
+- "The analyst's matched estimate is 8.3 percentage points. It would stop being statistically significant if an unmeasured trait could give one seeker of a pair 1.32 times the other's odds of being trained. In the regression version, a confounder that explains about 6% of the remaining variation in both training and employment would bring the effect to zero; a hidden confounder as strong as months unemployed could move it by at most 9.3 points."
 
 #### [day4#sensitivity-tools] Pick the sensitivity analysis that matches the estimator
 

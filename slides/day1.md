@@ -1,7 +1,7 @@
 ---
 course: "Causal Inference from Observational Data"
 code: "DS-303"
-version: "2027.4.0"
+version: "2027.4.1"
 deck: "day1"
 day: 1
 language: "en"
@@ -230,7 +230,7 @@ A backdoor path carries association from common causes, not effect.
 
 Nineteen open backdoor paths: the naive comparison is confounded.
 
-The need score blocks 46 paths by itself, as a collider of the covariates that make it up. Adjusting for it alone would open them.
+The need score, made up from the covariates, is a collider on 46 paths and the only block on 39 of them. Adjusting for it alone would open those 39.
 
 #### [day1#paths-by-hand] Two questions sort any path: where does the first arrow point, and do arrowheads meet?
 

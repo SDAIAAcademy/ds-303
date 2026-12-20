@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.1.1",
+  "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T01:18:08Z",
-    "version": "2027.4.0",
-    "commit": "db7eeab"
+    "at": "2026-12-20T09:41:03Z",
+    "version": "2027.4.1",
+    "commit": "c921ec2"
   },
   "lang": "en",
   "dir": "ltr",
@@ -177,7 +177,7 @@
       "n": 19,
       "session": 2,
       "title": "Which of the 70 paths are open before we adjust for anything?",
-      "text": "With nothing adjusted Which of the 70 paths are open before we adjust for anything? Kind of path Open Blocked Causal 2 0 Other (through a collider) 0 10 Backdoor 19 39 Nineteen open backdoor paths: the naive comparison is confounded. The need score blocks 46 paths by itself, as a collider of the covariates that make it up. Adjusting for it alone would open them.",
+      "text": "With nothing adjusted Which of the 70 paths are open before we adjust for anything? Kind of path Open Blocked Causal 2 0 Other (through a collider) 0 10 Backdoor 19 39 Nineteen open backdoor paths: the naive comparison is confounded. The need score, made up from the covariates, is a collider on 46 paths and the only block on 39 of them. Adjusting for it alone would open those 39.",
       "href": "../slides/day1.html#open-backdoors"
     },
     {
@@ -501,7 +501,7 @@
       "n": 12,
       "session": 1,
       "title": "What does a score near zero mean for the estimate?",
-      "text": "Checkpoint What does a score near zero mean for the estimate? 23,727 untrained seekers have a propensity score below 0.05; only 614 trained seekers do. You want the average effect over the whole intake. What follows? For those seekers the effect is extrapolated from a handful of trained seekers or a model The estimate is most precise for them because they are so many A more flexible propensity model would fix it The covariates must be confounded by something unmeasured",
+      "text": "Checkpoint What does a score near zero mean for the estimate? 23,113 untrained seekers have a propensity score below 0.05; only 614 trained seekers do. You want the average effect over the whole intake. What follows? For those seekers the effect is extrapolated from a handful of trained seekers or a model The estimate is most precise for them because they are so many A more flexible propensity model would fix it The covariates must be confounded by something unmeasured",
       "href": "../slides/day2.html#check-overlap"
     },
     {
@@ -951,7 +951,7 @@
       "n": 20,
       "session": 2,
       "title": "What should you do about this lead?",
-      "text": "Checkpoint What should you do about this lead? One cohort's lead in the year before adoption is -1.8 points; its other leads are near zero. The subsidy was announced a year ahead. What should the analysis do? Allow one year of anticipation, so the cohort's base is two years before adoption Keep the estimate, since the average of all leads is near zero Drop difference-in-differences for the whole rollout Count the year before adoption as treated",
+      "text": "Checkpoint What should you do about this lead? One cohort's lead in the year before adoption is -1.8 points; its other leads are near zero. The subsidy was announced a year ahead. What should the analysis do? Allow one year of anticipation, so the cohort's base is two years before adoption Keep the estimate, since the average of all leads is near zero Drop difference-in-differences for the whole rollout Keep the year before adoption as the base and count its dip as effect",
       "href": "../slides/day3.html#check-leads"
     },
     {
@@ -1374,7 +1374,7 @@
       "n": 26,
       "session": 3,
       "title": "How strong must a confounder be to erase a regression estimate?",
-      "text": "The regression version: 10.3 points (SE 0.9) How strong must a confounder be to erase a regression estimate? f = abs(t) / np.sqrt(dof) # t = 11.1, dof = 30,044 rv = (np.sqrt(f**4 + 4 * f**2) - f**2) / 2 # rv = 0.062 The robustness value: a confounder must explain 6.2% of the remaining variation in both training and employment (Cinelli and Hazlett 2020). Benchmark: months unemployed Partial R2 share of remaining variation in employment 2.1% share of remaining variation in training 13.9% could move the estimate 10.3 → 0.9",
+      "text": "The regression version: 10.3 points (SE 0.9) How strong must a confounder be to erase a regression estimate? f = abs(t) / np.sqrt(dof) # t = 11.1, dof = 30,044 rv = (np.sqrt(f**4 + 4 * f**2) - f**2) / 2 # rv = 0.062 The robustness value: a confounder that explains 6.2% of the remaining variation in both training and employment would erase the estimate (Cinelli and Hazlett 2020). Benchmark: months unemployed Partial R2 share of remaining variation in employment 2.1% share of remaining variation in training 13.9% could move the estimate 10.3 → 0.9",
       "href": "../slides/day4.html#robustness-value"
     },
     {
@@ -1392,7 +1392,7 @@
       "n": 28,
       "session": 3,
       "title": "The sensitivity paragraph says what it would take, in plain words",
-      "text": "For the report The sensitivity paragraph says what it would take, in plain words \"The analyst's matched estimate is 8.3 percentage points. It would stop being statistically significant if an unmeasured trait could give one seeker of a pair 1.32 times the other's odds of being trained. In the regression version, a confounder would have to explain 6% of the remaining variation in both training and employment to bring the effect to zero; a hidden confounder as strong as months unemployed could move it by at most 9.3 points.\"",
+      "text": "For the report The sensitivity paragraph says what it would take, in plain words \"The analyst's matched estimate is 8.3 percentage points. It would stop being statistically significant if an unmeasured trait could give one seeker of a pair 1.32 times the other's odds of being trained. In the regression version, a confounder that explains about 6% of the remaining variation in both training and employment would bring the effect to zero; a hidden confounder as strong as months unemployed could move it by at most 9.3 points.\"",
       "href": "../slides/day4.html#sensitivity-paragraph"
     },
     {

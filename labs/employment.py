@@ -376,7 +376,7 @@ def partial_r2(t_value: float, dof: int) -> float:
 
 
 def robustness_value(t_value: float, dof: int, q: float = 1.0) -> float:
-    """The share of residual variance of both treatment and outcome that a confounder must explain to
+    """The share of residual variance of both treatment and outcome that is enough for a confounder to
     reduce the estimate by 100*q % (Cinelli and Hazlett 2020)."""
     f = q * abs(t_value) / np.sqrt(dof)
     return float(0.5 * (np.sqrt(f ** 4 + 4 * f ** 2) - f ** 2))

@@ -1,7 +1,7 @@
 ---
 course: "Causal Inference from Observational Data"
 code: "DS-303"
-version: "2027.4.0"
+version: "2027.4.1"
 deck: "day3"
 day: 3
 language: "en"
@@ -267,7 +267,7 @@ The shortcut: two-way fixed effects with one indicator for each year since adopt
 - A. Allow one year of anticipation, so the cohort's base is two years before adoption
 - B. Keep the estimate, since the average of all leads is near zero
 - C. Drop difference-in-differences for the whole rollout
-- D. Count the year before adoption as treated
+- D. Keep the year before adoption as the base and count its dip as effect
 
 #### [day3#lab-3-2] Reading the leads
 

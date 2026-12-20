@@ -1,7 +1,7 @@
 ---
 course: "Causal Inference from Observational Data"
 code: "DS-303"
-version: "2027.4.0"
+version: "2027.4.1"
 deck: "day2"
 day: 2
 language: "en"
@@ -149,7 +149,7 @@ Adding distance to a centre, a pure instrument, pushes the share outside the ban
 
 *Checkpoint*
 
-**Question:** 23,727 untrained seekers have a propensity score below 0.05; only 614 trained seekers do. You want the average effect over the whole intake. What follows?
+**Question:** 23,113 untrained seekers have a propensity score below 0.05; only 614 trained seekers do. You want the average effect over the whole intake. What follows?
 
 - A. For those seekers the effect is extrapolated from a handful of trained seekers or a model
 - B. The estimate is most precise for them because they are so many
