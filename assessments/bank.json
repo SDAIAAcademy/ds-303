@@ -346,17 +346,17 @@
     {
       "id": "q-sens-04",
       "type": "single",
-      "prompt": "A regression estimate says the training raised employment by 10.3 points (standard error 0.9). Its robustness value is 6.2%. A hidden confounder as strong as months unemployed, the strongest measured driver, could lower the estimate to 0.9 points but not to zero. Which sentence belongs in the sensitivity paragraph of the report to the director?",
+      "prompt": "A regression estimate says the training raised employment by 10.3 points (standard error 0.9). Its robustness value is 6.2%. A hidden confounder as strong as months unemployed, the strongest measured driver of training, could lower the estimate to 0.9 points but not to zero. Which sentence belongs in the sensitivity paragraph of the report to the director?",
       "options": [
         "Hidden bias could move the 10.3 points by at most 6.2%, so the effect is at least 9.7 points",
         "Unmeasured confounding can never be fully ruled out, so the report should draw no conclusion about training",
         "Every measured covariate was included in the regression, so the estimate of 10.3 points is free of bias",
-        "Erasing it needs a hidden trait explaining 6.2% of the remaining variation in training and in employment"
+        "A hidden trait explaining 6.2% of the remaining variation in training and in employment would erase it"
       ],
       "correct": [
         3
       ],
-      "explanation": "The paragraph states what it would take to overturn the finding, in the units of the problem: a hidden trait must explain 6.2% of the variation left in both training and employment to bring the effect to zero. It then adds the benchmark: one as strong as months unemployed would leave 0.9 points, about one standard error, so it would not erase the effect but could make it uncertain. The robustness value is the strength a confounder needs, not a share of the estimate, so 9.7 points is not a bound. Giving up does not quantify the threat, and adjusting for measured covariates cannot remove bias from unmeasured ones.",
+      "explanation": "The paragraph states what it would take to overturn the finding, in the units of the problem: a hidden trait that explains 6.2% of the variation left in both training and employment would bring the effect to zero. It then adds the benchmark: one as strong as months unemployed would leave 0.9 points, about one standard error, so it would not erase the effect but could make it uncertain. The robustness value is the strength a confounder needs, not a share of the estimate, so 9.7 points is not a bound. Giving up does not quantify the threat, and adjusting for measured covariates cannot remove bias from unmeasured ones.",
       "misconceptions": [
         "Reads the robustness value as a share of the estimate instead of the strength a confounder needs",
         "Gives up instead of quantifying the threat",
@@ -979,11 +979,11 @@
       ],
       "misconceptions": [
         "",
-        "Adds the two partial R-squared values, though each must reach the robustness value on its own",
+        "Adds the two partial R-squared values, though the robustness value is a share of each, not of their sum",
         "Treats a benchmark below the robustness value as proof that no hidden confounder can matter",
         "Reads the robustness value as the size of the bias instead of the strength a confounder needs"
       ],
-      "explanation": "The robustness value of 4.0% means a confounder must explain at least 4.0% of the remaining variation in both the call and employment to bring the estimate to zero. Prior wage explains 1.5% and 2.0%, both below 4.0%, so a confounder as strong as prior wage could not erase it. Three times as strong gives 3 × 1.5 = 4.5% and 3 × 2.0 = 6.0%, both above 4.0%, so it could. Whether education is that strong is then argued from what is known about it.",
+      "explanation": "The robustness value of 4.0% means that a confounder explaining 4.0% of the remaining variation in both the call and employment would bring the estimate to zero. Prior wage explains 1.5% and 2.0%, both below 4.0%, so a confounder as strong as prior wage could not erase it. Three times as strong gives 3 × 1.5 = 4.5% and 3 × 2.0 = 6.0%, both above 4.0%, so it could. Whether education is that strong is then argued from what is known about it.",
       "lo": [
         "LO6"
       ],
@@ -1039,7 +1039,7 @@
       "correct": [
         0
       ],
-      "explanation": "The benchmark says what a hidden confounder as strong as prior wage would do: lower the estimate by at most 1.2 points, so the estimate would stay at or above 5.0 - 1.2 = 3.8 points. The robustness value adds how strong a confounder must be to erase the effect: it must explain 3.9% of the remaining variation in both the invitation and employment. It is not a share of the estimate, so 4.8 to 5.2 is not a bound. A missing variable is the reason to write the sensitivity paragraph, not to leave the estimate out. The 1.2-point bound holds only for confounders up to prior wage's strength; nothing in the data says job-search effort is that weak, and a stronger confounder could move the estimate further.",
+      "explanation": "The benchmark says what a hidden confounder as strong as prior wage would do: lower the estimate by at most 1.2 points, so the estimate would stay at or above 5.0 - 1.2 = 3.8 points. The robustness value adds what would erase the effect: a confounder that explains 3.9% of the remaining variation in both the invitation and employment. It is not a share of the estimate, so 4.8 to 5.2 is not a bound. A missing variable is the reason to write the sensitivity paragraph, not to leave the estimate out. The 1.2-point bound holds only for confounders up to prior wage's strength; nothing in the data says job-search effort is that weak, and a stronger confounder could move the estimate further.",
       "misconceptions": [
         "",
         "Reads the robustness value as a share of the estimate instead of the strength a confounder needs",

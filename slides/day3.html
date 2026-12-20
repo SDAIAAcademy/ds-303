@@ -244,11 +244,11 @@ fit.params["treated:post"]   # 4.21, clustered standard error 0.12</code></pre>
       <div class="opt" data-ok>Allow one year of anticipation, so the cohort's base is two years before adoption</div>
       <div class="opt" data-why="Treats a pre-adoption dip as noise to be averaged away, though it sits in the base year">Keep the estimate, since the average of all leads is near zero</div>
       <div class="opt" data-why="Takes any non-zero lead as proof that the design is invalid for every cohort">Drop difference-in-differences for the whole rollout</div>
-      <div class="opt" data-why="Thinks adding the dip year to the post period fixes it, which counts the dip as effect">Count the year before adoption as treated</div>
+      <div class="opt" data-why="Thinks counting the dip as effect fixes it, though the distorted year is still the base">Keep the year before adoption as the base and count its dip as effect</div>
     </div>
     <div class="callout tip why"><b>Why.</b> Anticipation makes the year before adoption a distorted base. Moving the base back one year removes the distortion, under the assumption that nothing changed earlier.</div>
   </div>
-  <aside class="notes"><p>Answer: A. Option D is close to right in spirit (the year is affected) but counts a negative anticipation as part of the effect.</p></aside>
+  <aside class="notes"><p>Answer: A. Option D sees that the year is affected, but keeps it as the base, so every later effect is still measured from the dip.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-3-2" data-auto="lab" data-lab="3.2">

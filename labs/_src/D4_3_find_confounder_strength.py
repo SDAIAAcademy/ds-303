@@ -87,7 +87,7 @@ U.check(1.1 < gstar < 2.0, "a modest hidden bias erases the significance")
 # %% [markdown]
 # ## 3 · The regression version and its robustness value (6')
 #
-# The same question for a regression estimate (Cinelli and Hazlett 2020). Fit a linear probability model of employment on training and the analyst's covariates. The **robustness value** RV is the share of the residual variance of both training and employment that a confounder would have to explain to bring the estimate to zero:
+# The same question for a regression estimate (Cinelli and Hazlett 2020). Fit a linear probability model of employment on training and the analyst's covariates. The **robustness value** RV is a share of residual variance: a confounder that explains that share of both training and employment would bring the estimate to zero:
 #
 # `f = |t| / sqrt(dof)`, `RV = (sqrt(f**4 + 4 f**2) - f**2) / 2`
 #
@@ -141,7 +141,7 @@ print(f"a confounder that strong could move the estimate by up to {U.pp(bound)}:
 U.check(0 < b - bound < b / 2, "a confounder as strong as months unemployed would shrink the estimate by more than half, not erase it")
 
 # %% [markdown]
-# **Look at** where months unemployed sits against the RV. If a confounder as strong as months unemployed falls short of the RV, it could not erase the estimate. This uses the benchmark's strengths directly as the confounder's; `sensemakr` (R) does the formal version, which accounts for the benchmark being in the model.
+# **Look at** where months unemployed sits against the RV. A confounder below the RV on both could not erase the estimate. When one share is above the RV and the other below, the RV alone does not decide; the bound printed above does. This uses the benchmark's strengths directly as the confounder's; `sensemakr` (R) does the formal version, which accounts for the benchmark being in the model.
 
 # %% [markdown]
 # ## 5 · In plain language (3')
@@ -152,7 +152,7 @@ U.check(0 < b - bound < b / 2, "a confounder as strong as months unemployed woul
 def paragraph():
     # BEGIN SOLUTION
     return (f"The analyst's matched estimate is {100 * est:.1f} percentage points. It would stop being statistically significant if an unmeasured trait could give one seeker of a pair {gstar:.2f} times the other's odds of being trained. "
-            f"In the regression version, a confounder would have to explain {100 * rv:.0f}% of the remaining variation in both training and employment to bring the effect to zero; "
+            f"In the regression version, a confounder that explains about {100 * rv:.0f}% of the remaining variation in both training and employment would bring the effect to zero; "
             f"months unemployed, a strong measured driver of training, explains {100 * r2_d:.1f}% of training and {100 * r2_y:.1f}% of employment, and a hidden confounder that strong could move the estimate by at most {100 * bound:.1f} points. "
             "Education, which the file lacks, is the obvious candidate, and its strength should be checked before the estimate is used.")
     # END SOLUTION
@@ -195,7 +195,7 @@ except NotImplementedError:
 # 1. Gamma is 1.3. Does that mean the estimate is probably wrong?
 #    <details><summary>Answer</summary>No. It says how much hidden bias the finding can survive, not how much exists. Whether a confounder that strong is plausible is a judgement the report argues with benchmarks.</details>
 # 2. Why is the RV more useful to a reader than a p-value?
-#    <details><summary>Answer</summary>It is stated in the units of the problem (shares of variance a confounder must explain) and can be set against measured covariates.</details>
+#    <details><summary>Answer</summary>It is stated in the units of the problem (the share of variance that would be enough to erase the estimate) and can be set against measured covariates.</details>
 # 3. A sensitivity analysis shows the estimate is robust. Is it now unbiased?
 #    <details><summary>Answer</summary>No. It shows that only a strong confounder could overturn it. A strong one may still exist.</details>
 #

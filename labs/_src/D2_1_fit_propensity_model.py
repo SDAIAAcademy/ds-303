@@ -70,7 +70,7 @@ U.check(not {"interviews_6m", "survey_responded", "need_score", "offered", "dist
 # %% [markdown]
 # ## 2 · The propensity model (6')
 #
-# A logistic regression of `trained` on the covariates. Age, months unemployed and prior wage enter with a square term, and a seeker with no prior wage gets an indicator: the score must be flexible enough to balance them, not to predict well.
+# A logistic regression of `trained` on the covariates. Age and months unemployed enter with a square term. Prior wage enters as it is, and a seeker with no prior wage gets an indicator: the score must be flexible enough to balance them, not to predict well.
 #
 # ✏️ **Exercise** · Fit the model with the formula `U.PS_FORMULA` and return the fitted scores for every seeker.
 
@@ -172,7 +172,7 @@ print((100 * shares).round(1).astype(str).add(" %").to_string())
 U.check(shares.loc["sex"].loc["M"] > shares.loc["sex"].loc["F"], "men are left out more often than women")
 
 # %% [markdown]
-# **Look at** the regions. A region with high prior wages loses more seekers. An estimate that trims them describes the typical trainee of the case organisation, a public employment agency, not its whole intake.
+# **Look at** the regions. Regions with higher unemployment (`region_unemployment`) tend to lose more seekers: fewer of their seekers train, so more scores fall below 0.05. An estimate that trims them describes the typical trainee of the case organisation, a public employment agency, not its whole intake.
 
 # %% [markdown]
 # ## ✱ Stretch · Add distance to a centre

@@ -98,7 +98,7 @@ sharp = rdrobust(y, score, c=60)                 # effect of the offer
 fuzzy = rdrobust(y, score, c=60, fuzzy=trained)  # effect of training
 sharp.coef, sharp.ci, sharp.bws                  # estimate, intervals, bandwidths</code></pre>
   <p class="small mt frag">rdrobust exists for Python, R and Stata (rdpackages.github.io). Use fits near the line; one high-order curve through all scores is discouraged.</p>
-  <aside class="notes"><p>Ask the room to find what turns one design into the other: the argument fuzzy=trained. Then one press. rddensity, for session 2, comes from the same authors.</p><p>The Python package prints "Mass points detected" because scores are rounded to one decimal; that is expected. Report the conventional estimate with the robust interval.</p></aside>
+  <aside class="notes"><p>Ask the room to find what turns one design into the other: the argument fuzzy=trained. Then one press. rddensity, for session 2, comes from the same family of packages (rdpackages) and shares some of the authors.</p><p>The Python package prints "Mass points detected" because scores are rounded to one decimal; that is expected. Report the conventional estimate with the robust interval.</p></aside>
 </section>
 
 <section class="slide" id="check-rd" data-lo="LO4">
@@ -292,7 +292,7 @@ sharp.coef, sharp.ci, sharp.bws                  # estimate, intervals, bandwidt
     <pre class="code s" data-file="Lab 4.3"><code class="language-python">f = abs(t) / np.sqrt(dof)          # t = 11.1, dof = 30,044
 rv = (np.sqrt(f**4 + 4 * f**2) - f**2) / 2
 # rv = 0.062</code></pre>
-    <p class="small mt-s mb0">The <dfn>robustness value</dfn>: a confounder must explain 6.2% of the remaining variation in both training and employment (Cinelli and Hazlett 2020).</p>
+    <p class="small mt-s mb0">The <dfn>robustness value</dfn>: a confounder that explains 6.2% of the remaining variation in both training and employment would erase the estimate (Cinelli and Hazlett 2020).</p>
     </div>
     <table class="t small frag" data-frag="b">
       <tr><th>Benchmark: months unemployed</th><th class="num"><dfn>Partial R2</dfn></th></tr>
@@ -301,7 +301,7 @@ rv = (np.sqrt(f**4 + 4 * f**2) - f**2) / 2
       <tr class="frag" data-frag="c"><td>could move the estimate</td><td class="num">10.3 → 0.9</td></tr>
     </table>
   </div>
-  <aside class="notes"><p>SE is the standard error. Ask the heading as a share: how much of what is left unexplained would the confounder have to explain? Press 1. Press 2: the strongest measured driver, on the same scale. Ask: would a hidden confounder as strong as that erase the effect? Press 3: almost, but not quite.</p><p>The benchmark uses months unemployed's own strengths as the confounder's, a simplification of the formal benchmarking in sensemakr; say so if asked.</p></aside>
+  <aside class="notes"><p>SE is the standard error. Ask the heading as a share: how much of what is left unexplained would the confounder have to explain? Press 1. Press 2: the strongest measured driver of training, on the same scale. Ask: would a hidden confounder as strong as that erase the effect? Press 3: almost, but not quite.</p><p>The benchmark uses months unemployed's own strengths as the confounder's, a simplification of the formal benchmarking in sensemakr; say so if asked. The robustness value describes a confounder equally strong on both sides; an unequal one, such as 4% of employment and 10% of training, could erase the estimate too.</p></aside>
 </section>
 
 <section class="slide" id="education-arrives" data-lo="LO6">
@@ -313,13 +313,13 @@ rv = (np.sqrt(f**4 + 4 * f**2) - f**2) / 2
     <div class="stat"><div class="big frag" data-frag="b">10.3 → 10.0</div><div class="lbl">estimate without and with education</div></div>
   </div>
   <p class="small mt frag" data-frag="c">The truth for trained seekers of the 2025 intake is 11.0 points. Education is a confounder, but far too weak to matter; the sensitivity analysis lets you say what it would take before the data arrive.</p>
-  <aside class="notes"><p>Ask for a vote: will the estimate of 10.3 hold? Press 1: how strong education is, next to the 6.2% it would need. Ask what the new estimate will be; press 2. Press 3: the lesson.</p><p>Only a synthetic case lets you check this. In real work the sensitivity paragraph is what you report while the data-sharing agreement is pending.</p></aside>
+  <aside class="notes"><p>Ask for a vote: will the estimate of 10.3 hold? Press 1: how strong education is, next to the robustness value of 6.2%. Ask what the new estimate will be; press 2. Press 3: the lesson.</p><p>Only a synthetic case lets you check this. In real work the sensitivity paragraph is what you report while the data-sharing agreement is pending.</p></aside>
 </section>
 
 <section class="slide" id="sensitivity-paragraph" data-lo="LO6">
   <div class="kicker">For the report</div>
   <h2>The sensitivity paragraph says what it would take, in plain words</h2>
-  <div class="card c-navy flat frag"><p class="small mb0">"The analyst's matched estimate is 8.3 percentage points. It would stop being statistically significant if an unmeasured trait could give one seeker of a pair 1.32 times the other's odds of being trained. In the regression version, a confounder would have to explain 6% of the remaining variation in both training and employment to bring the effect to zero; a hidden confounder as strong as months unemployed could move it by at most 9.3 points."</p></div>
+  <div class="card c-navy flat frag"><p class="small mb0">"The analyst's matched estimate is 8.3 percentage points. It would stop being statistically significant if an unmeasured trait could give one seeker of a pair 1.32 times the other's odds of being trained. In the regression version, a confounder that explains about 6% of the remaining variation in both training and employment would bring the effect to zero; a hidden confounder as strong as months unemployed could move it by at most 9.3 points."</p></div>
   <aside class="notes"><p>Give the room two minutes to draft its own paragraph from the last four slides, then one press. Compare: does each draft give the estimate, what would overturn it, and a benchmark?</p><p>If someone subtracts 0.9 from 10.3 and gets 9.4: the 9.3 comes from the unrounded figures.</p><p>This is the shape of LO6's evidence: a sensitivity section with bounds in plain language. The capstone asks for the same on the participant's own estimate.</p></aside>
 </section>
 

@@ -1,5 +1,17 @@
 # Changes
 
+## 2027.4.1 (2026-12-20)
+
+Source: a check of every figure and statement against full-mode runs of the labs and the documentation of the tools.
+
+- Day 1, `open-backdoors`: the need score is a collider on 46 paths and the only block on 39 of them; adjusting for it alone opens those 39 (the slide said all 46).
+- Day 2, `check-overlap`: 23,113 untrained seekers score below 0.05 (the question said 23,727, which counts the trained too). The note of `trimming` gives the rule of thumb of Crump and colleagues, 0.1 to 0.9, beside the course's own band.
+- Day 3, `check-leads`: the last wrong option is reworded so that only the key can be defended.
+- Day 4, `robustness-value` and `sensitivity-paragraph`, Lab 4.3 and questions `q-sens-04`, `q-sens-21` and `q-sens-23`: a confounder that explains the robustness value's share of both training and employment would erase the estimate. The text said it must explain that share of both, but an unequal confounder can erase it too. Months unemployed is the strongest measured driver of training, not of employment.
+- Day 4, `rd-in-code`: rddensity shares some authors with rdrobust, not all.
+- Lab 2.1: prior wage has no square term in the propensity model; regions with higher unemployment, not higher prior wages, tend to lose more seekers outside the band.
+- No data, computation, figure in a lab result, checkpoint key or outcome tag changed.
+
 ## 2027.4.0 (2026-12-20)
 
 Source: the 15 Dec 2026 teaching standard (pace, terms, reveals).

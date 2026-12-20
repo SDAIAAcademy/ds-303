@@ -137,7 +137,7 @@ ps = fit.predict(rec)</code></pre>
   <div class="kicker">Checkpoint</div>
   <h2>What does a score near zero mean for the estimate?</h2>
   <div class="quiz" data-type="single" data-lo="LO2">
-    <p class="lead">23,727 untrained seekers have a propensity score below 0.05; only 614 trained seekers do. You want the average effect over the whole intake. What follows?</p>
+    <p class="lead">23,113 untrained seekers have a propensity score below 0.05; only 614 trained seekers do. You want the average effect over the whole intake. What follows?</p>
     <div class="opts">
       <div class="opt" data-ok>For those seekers the effect is extrapolated from a handful of trained seekers or a model</div>
       <div class="opt" data-why="Thinks a large group is well estimated because it is large, whatever its counterparts">The estimate is most precise for them because they are so many</div>
@@ -340,7 +340,7 @@ ok = abs(logit[best] - logit[ti]) &lt;= 0.2 * logit.std()</code></pre>
     <tr><td>Weighted estimate, points</td><td class="num">15.1</td><td class="num frag" data-frag="c">11.0</td></tr>
     <tr><td>Truth, points</td><td class="num">10.2</td><td class="num frag" data-frag="d">11.1, for the seekers kept</td></tr>
   </table>
-  <aside class="notes"><p>Ask what the largest weight can be once the band is applied (1 / 0.05 = 20); press 1. Ask whether balance will hold; press 2. Press 3 the estimate. Before press 4, recall the session slide: trimming changes whom the estimate describes. Ask: is the truth for the seekers kept still 10.2, or higher, or lower? Press 4: higher, 11.1, so the trimmed estimate is set against that.</p><p>The lab computes that truth from each synthetic seeker's true effect (U.true_effects). Real data never have that column: in real work the trimmed estimate is reported for the trimmed population, described in words. Source for the band: Crump and colleagues (2009).</p></aside>
+  <aside class="notes"><p>Ask what the largest weight can be once the band is applied (1 / 0.05 = 20); press 1. Ask whether balance will hold; press 2. Press 3 the estimate. Before press 4, recall the session slide: trimming changes whom the estimate describes. Ask: is the truth for the seekers kept still 10.2, or higher, or lower? Press 4: higher, 11.1, so the trimmed estimate is set against that.</p><p>The lab computes that truth from each synthetic seeker's true effect (U.true_effects). Real data never have that column: in real work the trimmed estimate is reported for the trimmed population, described in words. Source for the idea of a band: Crump and colleagues (2009), whose rule of thumb is 0.1 to 0.9; 0.05 to 0.95 is this course's choice.</p></aside>
 </section>
 
 <section class="slide" id="who-trimming-drops" data-lo="LO2">
