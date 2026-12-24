@@ -1,7 +1,7 @@
 ---
 course: "Causal Inference from Observational Data"
 code: "DS-303"
-version: "2027.5.0"
+version: "2027.5.1"
 deck: "day2"
 day: 2
 language: "en"

@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T13:47:28Z",
-    "version": "2027.5.0",
-    "commit": "db97278"
+    "at": "2026-12-24T03:03:15Z",
+    "version": "2027.5.1",
+    "commit": "169b341"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "ds-303",
     "code": "DS-303",
-    "version": "2027.5.0",
+    "version": "2027.5.1",
     "title": "Causal Inference from Observational Data",
     "tagline": "Turn a programme question into an estimand, decide from a causal graph what to adjust for, and estimate effects where no experiment was run, each with its diagnostic, a sensitivity analysis and the assumptions stated",
     "description": "Participants answer causal questions where no experiment was run. For a fictional public employment agency whose wage subsidy reached regions in different years, they write each question as an estimand, draw a causal graph to decide what to adjust for, and estimate effects with matching and weighting, staggered difference-in-differences, synthetic control and regression discontinuity. The synthetic data carry known true effects, and each analysis ends with a sensitivity analysis and a plain list of assumptions.",
@@ -26,7 +26,7 @@
       "name": "Data Science",
       "level": "Associate"
     },
-    "audience": "Specialists. Analysts and data scientists who have completed the level 200 set or can show equivalent work: an analysis or model they built, validated and can explain.",
+    "audience": "Practitioners. Analysts and data scientists who have completed the level 200 set or can show equivalent work: an analysis or model they built, validated and can explain.",
     "prerequisites": [
       "DS-205 Designing and Reading Experiments",
       "DS-301 Regression and Generalised Linear Modelling",

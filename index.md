@@ -1,7 +1,7 @@
 ---
 course: "Causal Inference from Observational Data"
 code: "DS-303"
-version: "2027.5.0"
+version: "2027.5.1"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ds-303/index.html"
@@ -17,7 +17,7 @@ Turn a programme question into an estimand, decide from a causal graph what to a
 
 Participants answer causal questions where no experiment was run. For a fictional public employment agency whose wage subsidy reached regions in different years, they write each question as an estimand, draw a causal graph to decide what to adjust for, and estimate effects with matching and weighting, staggered difference-in-differences, synthetic control and regression discontinuity. The synthetic data carry known true effects, and each analysis ends with a sensitivity analysis and a plain list of assumptions.
 
-**Who it is for:** Specialists. Analysts and data scientists who have completed the level 200 set or can show equivalent work: an analysis or model they built, validated and can explain.
+**Who it is for:** Practitioners. Analysts and data scientists who have completed the level 200 set or can show equivalent work: an analysis or model they built, validated and can explain.
 
 **Format:** Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task
 
@@ -229,4 +229,4 @@ An observational analysis of a supplied question or public dataset, in a public 
 
 SDAIA Academy · Data Science Track · Causal Inference from Observational Data
 
-Course version 2027.5.0 · engine 1.1.2 · built 2026-12-20 · commit db97278
+Course version 2027.5.1 · engine 1.1.2 · built 2026-12-24 · commit 169b341
