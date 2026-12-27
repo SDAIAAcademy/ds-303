@@ -229,4 +229,4 @@ An observational analysis of a supplied question or public dataset, in a public 
 
 SDAIA Academy · Data Science Track · Causal Inference from Observational Data
 
-Course version 2027.5.1 · engine 1.1.2 · built 2026-12-24 · commit 169b341
+Course version 2027.5.1 · engine 1.1.3 · built 2026-12-24 · commit 169b341
